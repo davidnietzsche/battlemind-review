@@ -74,7 +74,7 @@ const load = (p) => new Promise((done) => { const im = new Image(); im.onload = 
   im.onerror = () => { if (p.file === p.src) return done(); p.file = p.src; im.src = `${AS}${p.src}.webp`; }; im.src = `${AS}${p.file}.webp`; });   // a clay picture that cannot load falls back to the usual one, so the circle never has a gap
 
 // who goes where: the pieces nearest the bottom of the circle take the places in section 2, left to right in the order they already sit, so no paths cross
-const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), SWIRL = .42;
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), SWIRL = .42, SPINOUT = 1.75;   // SPINOUT (David, 7 Dec: "it should be spin out not only directly expand"): the circle turns about 100 degrees as it opens, each piece tumbling a little
 function cast() { const f = (p) => wrap(p.th + spin + SWIRL * .5 - Math.PI); P.forEach((p) => { p.slot = null; p.f0 = f(p) - spin; });
   [...P].sort((a, b) => Math.abs(f(a)) - Math.abs(f(b))).slice(0, slots.length).sort((a, b) => f(a) - f(b)).forEach((p, n) => { p.slot = slots[n]; }); S.casts = (S.casts || 0) + 1; }
 
@@ -116,13 +116,13 @@ function step(dt, t) { const s = Math.max(0, scrollY), uT = Math.min(1.3, s / fu
   if (!drag) { spin += ((RM ? 0 : .17) + sv) * still * dt; sv *= Math.exp(-dt * 1.5); } S.spin = spin; S.sv = sv;   // it stops turning by itself as it opens: one gentle turn (SWIRL) takes over
   calm = mix(calm, 1 - clamp(Math.abs(uv) * 4), 1 - Math.exp(-dt * (Math.abs(uv) * 4 > 1 - calm ? 14 : 3)));   // while the page moves, a resting mouse must not knock the pieces that pass it
   sx = mix(sx, tx, 1 - Math.exp(-dt * 5)); sy = mix(sy, ty, 1 - Math.exp(-dt * 5)); if (performance.now() - mt > 60) { mvx *= Math.exp(-dt * 12); mvy *= Math.exp(-dt * 12); }
-  const c0x = cx + sx * 8, c0y = cy - s + sy * 6, spd = Math.hypot(mvx, mvy), reach = Math.max(80, base * 1.25), turn = RM ? 0 : SWIRL * sm(0, .7, u);
-  for (const p of P) { const q = RM ? null : p.slot, th = p.th + spin - (1 - ik) * 2.2 + turn, grow = RM ? 1 : mix(1, away, Math.pow(E, 1.32)), intr = 1 + (1 - ik) * (1.2 + p.z * 1.6);
-    let an = th, rr = p.r * grow * intr, k = 1 + (RM ? 0 : E * .35), al = th, rot = p.rot, go = 0, out = 0, X, Y, ov = null;
+  const c0x = cx + sx * 8, c0y = cy - s + sy * 6, spd = Math.hypot(mvx, mvy), reach = Math.max(80, base * 1.25), turn = RM ? 0 : SWIRL * sm(0, .7, u), so = RM ? 0 : SPINOUT * Math.pow(sm(0, .8, u), 1.15);
+  for (const p of P) { const q = RM ? null : p.slot, th = p.th + spin - (1 - ik) * 2.2 + turn + so, grow = RM ? 1 : mix(1, away, Math.pow(E, 1.32)), intr = 1 + (1 - ik) * (1.2 + p.z * 1.6);
+    let an = th, rr = p.r * grow * intr, k = 1 + (RM ? 0 : E * .35), al = th, rot = p.rot + so * (.35 + rnd(p.i + 9) * .4), go = 0, out = 0, X, Y, ov = null;
     if (LINE) { ov = at(th); an = ov.an; al = ov.al; rr = (ov.r + p.lift) * grow * intr; }
     if (q) { const f = p.f0 + spin + turn - SWIRL * .5, g = sm(0, .58, u - Math.abs(f) * .02), ga = Math.pow(g, 1.9); go = g;   // the lowest pieces set off first; each moves out before it moves across, so they never bunch up
-      const o2 = LINE ? at(Math.PI + f) : null; an = Math.PI + mix(o2 ? wrap(o2.an - Math.PI) : f, q.f, ga); rr = mix((o2 ? o2.r + p.lift : p.r) * intr * (1 + .5 * E), q.r, g); k = mix(1, p.long ? .86 : p.host ? 1.5 : 1.04, g); out = sm(.92, 1.3, u);   // they stay round the title while the logos come in, and leave on the scroll after (David, 3 Dec: "they are gone too soon")
-      al = (o2 ? o2.al : wrap(Math.PI + f)) * (1 - g) + (rnd(p.i + 5) - .5) * .45 * g; rot *= 1 - go * .5; }
+      const o2 = LINE ? at(Math.PI + f) : null; an = Math.PI + mix(o2 ? wrap(o2.an - Math.PI) : f + so, q.f, ga); rr = mix((o2 ? o2.r + p.lift : p.r) * intr * (1 + .5 * E), q.r, g); k = mix(1, p.long ? .86 : p.host ? 1.5 : 1.04, g); out = sm(.92, 1.3, u);   // they stay round the title while the logos come in, and leave on the scroll after (David, 3 Dec: "they are gone too soon")
+      al = (o2 ? o2.al : wrap(Math.PI + f + so)) * (1 - g) + (rnd(p.i + 5) - .5) * .45 * g; rot = rot * (1 - go * .5) + so * (.35 + rnd(p.i + 9) * .4) * (1 - g); }   // a piece bound for section 2 leaves the spin as it heads to its place
     if (LINE && !p.long) rot = p.rot * (1 - go * .5) - al + .4 * Math.sin(th) * (1 - go) + (rnd(p.i + 5) - .5) * .45 * go;   // single pieces stay upright, with a slight lean to their side; only the long ones turn with the line
     const nx = Math.sin(an), ny = -Math.cos(an), persp = 1 + (nx * sx + ny * sy) * .06; X = c0x + nx * rr * persp; Y = c0y + ny * rr * persp;
     if (q) { const big = Math.max(p.w, p.hh) * k, bob = go * (1 - out); X += Math.cos(t * .7 + q.n) * 5 * bob; Y += Math.sin(t * .95 + q.n * 1.7) * 8 * bob;
