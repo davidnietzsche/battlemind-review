@@ -1,0 +1,85 @@
+/* Versions to compare (David, 1 Dec). Loaded only when the link asks for one: ?ring=line, ?crew=street|sleek|pro|race, ?wins=left, ?mat=clay. The current design is not touched. */
+
+/* ---- ?wins=left: Sue's slide 9, middle column. Flat blocks that all start at the left, each its own width (measured on the slide: 83, 62, 100, 83, 93%),
+   square corners, no gaps, the name at the top left and a light figure at the bottom right. Opening one fills the row and unfolds downwards. ---- */
+html[data-wins="left"] .wl{gap:0;--mw:min(100%,1080px)}
+html[data-wins="left"] .wr{--wf:1;margin-left:0;width:calc(var(--mw)*var(--wf));border-radius:0;box-shadow:16px 12px 34px -16px rgba(20,0,2,.75);animation:none;transition:width .7s var(--ease)}
+html[data-wins="left"] .wr:nth-child(5n+1){--wf:.833;--wc:#EC2427;--fc:#5E0008}html[data-wins="left"] .wr:nth-child(5n+2){--wf:.623;--wc:#980000;--fc:#fff}
+html[data-wins="left"] .wr:nth-child(5n+3){--wf:1;--wc:#434343;--fc:#fff}html[data-wins="left"] .wr:nth-child(5n+4){--wf:.833;--wc:#F5F6F5;--fc:#D7000F;color:#D7000F}html[data-wins="left"] .wr:nth-child(5n+5){--wf:.926;--wc:#B7B7B7;--fc:#2E2F33;color:#fff}
+html[data-wins="left"] .wr:nth-child(5n+5) .ig{color:#1d1e22}
+html[data-wins="left"] .wr.open{width:100%}
+html[data-wins="left"] .wh{position:relative;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:stretch;min-height:clamp(104px,8.2vw,132px);padding:clamp(14px,1.2vw,18px) clamp(18px,1.5vw,24px)}
+html[data-wins="left"] .wh .ig b,html[data-wins="left"] .wh .ig span{font:800 clamp(19px,1.75vw,27px)/1.06 var(--t);letter-spacing:-.005em;text-transform:uppercase;opacity:1;margin:0}
+html[data-wins="left"] .wh .v{align-self:end;min-width:0;margin-right:clamp(52px,4.4vw,68px);font:400 clamp(40px,4.1vw,64px)/.86 var(--t);letter-spacing:-.045em;color:var(--fc)}
+html[data-wins="left"] .wh .v small{font:700 12px/1 var(--t);letter-spacing:.04em;margin:0 0 6px;opacity:1}
+html[data-wins="left"] .wr .pm{position:absolute;right:clamp(16px,1.5vw,24px);bottom:clamp(14px,1.2vw,18px);top:auto;width:36px;height:36px;color:var(--fc);background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+html[data-wins="left"] .wh:focus-visible{border-radius:0}
+@media (hover:hover){html[data-wins="left"] .wr:not(.open):hover{width:min(100%,calc(var(--mw)*var(--wf) + 28px))}}
+/* the open card: words on the left, the picture filling the right side, folding out from its top edge */
+html[data-wins="left"] .wb{perspective:1600px}
+html[data-wins="left"] .wb>div{transform:rotateX(-82deg);transform-origin:50% 0;transition:transform .85s var(--ease)}html[data-wins="left"] .wr.open .wb>div{transform:none}
+html[data-wins="left"] .wbg{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:0;padding:0}
+html[data-wins="left"] .wb .wph{order:2;border-radius:0;aspect-ratio:16/10}
+html[data-wins="left"] .wbi{padding:clamp(18px,1.8vw,28px) clamp(18px,1.5vw,24px);justify-content:flex-end;gap:12px}
+html[data-wins="left"] .wl3{font:500 clamp(20px,1.9vw,30px)/1.08 var(--t);letter-spacing:-.03em;order:1}html[data-wins="left"] .wl3 b{display:block;font:400 clamp(44px,5vw,76px)/.95 var(--t);letter-spacing:-.05em;margin:0 0 4px}
+html[data-wins="left"] .wbi>*{order:2}html[data-wins="left"] .wbi .brand{order:0;opacity:1}html[data-wins="left"] .wbi p:not(.wl3){max-width:46ch}
+html[data-wins="left"] .wr.open .wh .v{visibility:hidden}
+html[data-wins="left"] .wr:nth-child(5n+4) .wb,html[data-wins="left"] .wr:nth-child(5n+5) .wb{--cm:#1d1e22;color:#1d1e22}
+html[data-wins="left"] .wr:nth-child(5n+4) .wbi :is(p,cite,span,b),html[data-wins="left"] .wr:nth-child(5n+5) .wbi :is(p,cite,span,b){color:#1d1e22}html[data-wins="left"] .wr:nth-child(5n+4) .wl3 b{color:#D7000F}
+html[data-wins="left"] .wr:not(:nth-child(5n+4)):not(:nth-child(5n+5)) .wbi p{color:#fff}
+html[data-wins="left"] .wr.open .wh{padding:clamp(14px,1.2vw,18px) clamp(18px,1.5vw,24px);align-items:stretch}
+@media (max-width:900px){
+  html[data-wins="left"] .wh,html[data-wins="left"] .wr.open .wh{grid-template-columns:minmax(0,1fr) auto;min-height:92px;padding:13px 14px}
+  html[data-wins="left"] .wh .ig b,html[data-wins="left"] .wh .ig span{font-size:15.5px}
+  html[data-wins="left"] .wh .v{font-size:34px;margin-right:0}html[data-wins="left"] .wh .v small{display:inline-block;font-size:11px;margin:0 7px 0 0;vertical-align:middle}
+  html[data-wins="left"] .wr .pm{top:12px;bottom:auto;right:12px;width:26px;height:26px}
+  html[data-wins="left"] .wr{--wf2:calc(.4 + var(--wf)*.6);width:calc(100%*var(--wf2))}html[data-wins="left"] .wr.open{width:100%}
+  html[data-wins="left"] .wbg{grid-template-columns:minmax(0,1fr)}html[data-wins="left"] .wb .wph{order:0}html[data-wins="left"] .wb .wph img{margin:0;width:100%;border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){html[data-wins="left"] .wr,html[data-wins="left"] .wb>div{transition:none;transform:none}}
+
+/* ---- ?ring=line: one thin oval line, no glow (Sue: "Remove the glowy ring"), the headline on one line across the middle, the characters at its two ends and below the buttons (slide 8) ---- */
+html[data-ring="line"] .hcopy{width:calc(var(--ex,500px)*1.5)}
+html[data-ring="line"] .h1 .a{font-size:clamp(17px,calc(var(--ex,500px)*.052),32px)}
+html[data-ring="line"] .h1 .b{font-size:calc(var(--ex,500px)*.162);white-space:nowrap}
+html[data-ring="line"] .ctas{margin-top:calc(var(--ey,280px)*.1)}
+html[data-ring="line"] .ctas .btn{height:clamp(42px,calc(var(--ey,280px)*.19),56px);font-size:clamp(14px,calc(var(--ey,280px)*.055),16px)}
+html[data-ring="line"] .ctas .btn .ar{width:calc(clamp(42px,var(--ey,280px)*.19,56px) - 10px);height:calc(clamp(42px,var(--ey,280px)*.19,56px) - 10px)}
+html[data-ring="line"] .r9m .perf{left:max(1.2vw,calc(50% - var(--ex,500px)*1.04 - min(12vw,21svh)));width:min(24vw,42svh)}
+html[data-ring="line"] .r9m .web{right:max(1.2vw,calc(50% - var(--ex,500px)*1.04 - min(12.5vw,22svh)));width:min(25vw,44svh)}
+html[data-ring="line"] .r9m .video{width:min(19vw,32svh);left:calc(50% - min(9.5vw,16svh));bottom:1.5svh}
+@media (max-aspect-ratio:4/5){
+  html[data-ring="line"] .hcopy{width:calc(var(--ex,160px)*1.72)}html[data-ring="line"] .h1 .a{font-size:calc(var(--ex,160px)*.092)}html[data-ring="line"] .h1 .b{font-size:calc(var(--ex,160px)*.27);white-space:normal}
+  html[data-ring="line"] .ctas .btn{height:40px;font-size:13px}html[data-ring="line"] .ctas .btn .ar{width:30px;height:30px}
+  html[data-ring="line"] .r9m .perf{width:38vw;left:-4vw;bottom:6svh}html[data-ring="line"] .r9m .web{width:40vw;right:-5vw;bottom:6svh}html[data-ring="line"] .r9m .video{width:33vw;left:33vw;bottom:3svh}
+}
+
+/* ---- ?crew=street|sleek|pro|race: these stand taller than they are wide, so they are sized by height ---- */
+html[data-crew] .r9m .m{width:auto}html[data-crew] .r9m .m>img{width:auto;height:var(--mh);max-width:none}
+html[data-crew] .r9m{--mhp:min(60svh,43vw);--mhw:min(56svh,40vw);--mhv:min(34svh,25vw)}
+html[data-crew] .r9m .perf{--mh:var(--mhp);left:auto;right:calc(50% + var(--rr,360px) - 2vw);bottom:3svh}html[data-crew] .r9m .web{--mh:var(--mhw);right:auto;left:calc(50% + var(--rr,360px) - 2vw);bottom:3svh}html[data-crew] .r9m .video{--mh:var(--mhv);left:calc(50% + var(--rr,360px)*.42);bottom:1.5svh}
+html[data-crew][data-ring="line"] .r9m{--mhp:min(60svh,39vw);--mhw:min(52svh,34vw);--mhv:min(33svh,24vw)}
+html[data-crew][data-ring="line"] .r9m .perf{width:auto;right:auto;left:max(1.4vw,calc(50% - var(--ex,500px) - var(--mhp)*.42))}html[data-crew][data-ring="line"] .r9m .web{width:auto;left:auto;right:max(1.4vw,calc(50% - var(--ex,500px) - var(--mhw)*.46))}
+html[data-crew][data-ring="line"] .r9m .video{width:auto;left:calc(50% - var(--mhv)*.46)}
+html[data-crew="sleek"][data-ring="line"] .r9m{--mhp:min(54svh,35vw)}
+/* Racing is the widest set */
+html[data-crew="race"] .r9m{--mhp:min(55svh,38vw);--mhw:min(45svh,31vw)}html[data-crew="race"][data-ring="line"] .r9m{--mhp:min(54svh,35vw);--mhw:min(42svh,28vw)}
+@media (max-aspect-ratio:4/5){
+  html[data-crew] .r9m,html[data-crew="sleek"][data-ring="line"] .r9m,html[data-crew][data-ring="line"] .r9m{--mhp:min(34svh,62vw);--mhw:min(31svh,56vw);--mhv:min(23svh,40vw)}
+  html[data-crew="race"] .r9m,html[data-crew="race"][data-ring="line"] .r9m{--mhp:min(30svh,54vw);--mhw:min(25svh,45vw)}
+  html[data-crew] .r9m .perf,html[data-crew][data-ring="line"] .r9m .perf{left:-1vw;right:auto;bottom:7svh}html[data-crew] .r9m .web,html[data-crew][data-ring="line"] .r9m .web{right:-2vw;left:auto;bottom:7svh}html[data-crew] .r9m .video,html[data-crew][data-ring="line"] .r9m .video{left:calc(50% - var(--mhv)*.45);bottom:2.5svh}
+}
+
+/* ---- ?mat=clay: the same circle with clay pieces and mascots, on the dark stage with the warm light (29 Nov look). The floor runs on into section 2's red ---- */
+html[data-mat="clay"] .r9bg{background:linear-gradient(180deg,#24040A 0,#34050B 56%,#6A0410 64%,#B4000D 70%,#D7000F 77%,#E2202C 100%)}
+html[data-mat="clay"] .r9bg::before{content:"";position:absolute;left:0;right:0;top:0;height:71%;background:url(/battlemind-review/assets9/clay_stage_wide.webp) 50% 100%/cover;-webkit-mask-image:linear-gradient(#000 80%,rgba(0,0,0,.75) 90%,transparent);mask-image:linear-gradient(#000 80%,rgba(0,0,0,.75) 90%,transparent)}
+@media (max-aspect-ratio:4/5){html[data-mat="clay"] .r9bg::before{background-image:url(/battlemind-review/assets9/clay_stage_tall.webp)}}
+html[data-mat="clay"] .r9m .m::before{background:radial-gradient(closest-side,rgba(14,1,3,.78),rgba(14,1,3,0))}
+
+/* ---- the small switch at the bottom left: only on these comparison links ---- */
+.try9{position:fixed;z-index:9000;left:14px;bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:calc(100vw - 110px);padding:9px 12px;border-radius:14px;background:rgba(14,14,17,.94);color:#fff;font:500 13px/1 var(--t);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.try9 div{display:flex;align-items:center;gap:2px}.try9 span{opacity:.7;margin-right:5px}
+.try9 a,.try9 button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 10px;border-radius:9px;color:#fff}.try9 a:hover,.try9 button:hover{background:rgba(255,255,255,.14)}.try9 a[aria-current]{background:#fff;color:#15161a;font-weight:700}
+.try9 .tg{display:none}
+.try9 a:focus-visible,.try9 button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media (max-width:900px){.try9{left:10px;top:70px;bottom:auto;max-width:calc(100vw - 20px);font-size:14px;padding:4px;gap:6px}.try9 div{flex-wrap:wrap;width:100%;padding:0 4px}.try9 span{width:100%;margin:4px 0 2px 8px}.try9 a{padding:11px 10px}.try9 .tg{display:block;padding:11px 12px;font-weight:700}.try9 .x{padding:11px 12px;margin-left:auto}.try9:not(.open)>:not(.tg){display:none}}

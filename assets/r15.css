@@ -1,0 +1,61 @@
+/* Inner pages in the Round 15 design language (the home page's r13.css): Schibsted Grotesk, no condensed capitals except figures,
+   a red gradient page header with a rounded edge and grain, pill buttons with the red arrow circle, rounded section cards, the same footer.
+   Loaded after site.css; it only restyles, the markup stays the same. */
+:root{--red:#D7000F;--hot:#FF2D3D;--deep:#8A000A;--wine:#5C0007;--ink:#0E0F12;--paper:#F3F2EF;--grey:#62656C;--line:rgba(14,15,18,.1);
+  --h:"Schibsted Grotesk",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--b:"Schibsted Grotesk",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--c:"Oswald","Barlow Condensed",Impact,sans-serif;--sr:clamp(26px,3.2vw,46px);
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body{font:16px/1.55 var(--b);letter-spacing:-.005em;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--h);text-transform:none;font-weight:500;letter-spacing:-.035em;line-height:1.04}
+h1{font-size:clamp(40px,5.6vw,84px);letter-spacing:-.045em;line-height:.98}h2,.h2{font-size:clamp(30px,3.7vw,56px)}h3,.h3{font-size:clamp(19px,1.6vw,24px);letter-spacing:-.02em;line-height:1.15;font-weight:600}
+h4{font:600 12px/1.3 var(--b);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.kick{font:600 12.5px/1.4 var(--b);letter-spacing:.14em}
+/* the nav: white, the red Battle wordmark, a pill button */
+.nav{background:rgba(255,255,255,.9)}.nav .wrap{height:78px}
+.logo{display:inline-flex;align-items:center}.logo img{height:26px;width:auto}.logo span{display:none}
+.nav nav>ul{font:500 15px var(--b);gap:30px}
+.cta{height:58px;padding:0 7px 0 26px;font:600 15.5px/1 var(--b);letter-spacing:-.01em;gap:16px}.cta span{width:44px;height:44px}
+.cta.sm{height:46px;padding:0 5px 0 20px;font-size:14.5px}.cta.sm span{width:36px;height:36px}
+.ghost{font:600 15.5px/1 var(--b);height:58px;padding:0 26px;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* the page header: the home hero's red, deep at the edges, a soft drift towards orange-red and wine (Sue, 24 Nov deck), grain, rounded bottom */
+.hd,.hero.red{position:relative;isolation:isolate;color:#fff;background:radial-gradient(120% 90% at 18% 0%,#FF3A2E 0%,rgba(255,58,46,0) 46%),radial-gradient(90% 120% at 100% 100%,#6E0016 0%,rgba(110,0,22,0) 58%),linear-gradient(160deg,#E0101A 0%,#C8000E 45%,#8A000A 100%);border-radius:0 0 var(--sr) var(--sr);overflow:hidden}
+.hd::after,.hero.red::after,.sec.red::after,.sec.ink::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--noise);opacity:.07;pointer-events:none}
+.hd .kick{color:#fff;opacity:.82}.hd .lede,.hd p{color:rgba(255,255,255,.9)}.hd h1{max-width:18ch}.hd .mute{color:rgba(255,255,255,.75)}
+.hd .tags span,.hd .tags a{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.hd .contact li{border-color:rgba(255,255,255,.35)}.hd .fig,.hd .hero-fig{color:#fff}.hd .fig small{color:rgba(255,255,255,.8)}
+main>.crumbs{position:relative;z-index:2;margin-bottom:-52px;padding-top:20px;color:rgba(255,255,255,.75)}main>.crumbs a:hover{color:#fff}
+main>.crumbs+.hd{padding-top:clamp(84px,8vw,120px)}
+/* sections: rounded colour blocks, as on the home page */
+.sec.red,.sec.ink{position:relative;isolation:isolate;border-radius:var(--sr);margin:0 clamp(8px,1vw,14px)}
+.sec.red{background:radial-gradient(90% 120% at 0% 0%,#FF3A2E 0%,rgba(255,58,46,0) 48%),linear-gradient(160deg,#DC0E18,#9A000C)}
+.sec.ink{background:radial-gradient(80% 90% at 100% 0%,rgba(215,0,15,.35),rgba(215,0,15,0) 60%),#0E0F12}
+.sec.pale{background:var(--paper)}
+.card{border-radius:24px;border-color:rgba(14,15,18,.08);box-shadow:0 1px 0 rgba(14,15,18,.04)}
+a.card:hover{border-color:rgba(14,15,18,.2);transform:translateY(-3px);box-shadow:0 22px 44px -28px rgba(14,15,18,.45)}
+.card .more{color:var(--red)}
+/* figures keep the condensed face, in red: the one place it stays */
+.fig,.figs b,.opt b,.beat b,.moves b{font-family:var(--c)!important;font-weight:700;letter-spacing:0}
+.figs b i{font-family:var(--b);letter-spacing:.1em}
+.tags span,.tags a{font:600 13px/1 var(--b);padding:8px 14px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(14,15,18,.22)}
+.tags.big a{box-shadow:none}
+.opt q{font-weight:500}.opt em{font:600 11.5px var(--b);letter-spacing:.12em}
+.row b{font:600 21px var(--b);text-transform:none;letter-spacing:-.02em}
+.prose{font-size:17px;line-height:1.7}.prose h2{font-size:clamp(24px,2.4vw,34px);font-weight:600}.prose h3{font-size:20px}
+.prose strong{font-weight:700}
+summary{font-weight:600;letter-spacing:-.01em}
+.form input:not([type=radio]):not([type=file]),.form textarea{font:16px var(--b);border-radius:16px}
+.chip span{font-weight:600}
+th{font:600 12px var(--b);letter-spacing:.1em}
+/* the footer, as on the home page */
+.foot{background:#fff;color:var(--ink);border-top:1px solid var(--line);position:relative;overflow:hidden;padding-top:clamp(56px,6vw,90px)}
+.foot .logo img{height:30px}.foot h4{opacity:.5}.foot a{color:var(--ink)}.foot a:hover{color:var(--red)}
+.foot .lk{display:flex;gap:22px;align-items:center;margin-bottom:16px}.foot .lk img{height:34px;width:auto}
+.foot .big{font:800 clamp(90px,21vw,330px)/.78 var(--b);letter-spacing:-.06em;color:var(--paper);text-align:center;margin:30px 0 -.12em;user-select:none;pointer-events:none}
+.fb{color:var(--grey)}
+/* the sitemap page */
+.smap{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.smap .card h2{font-size:clamp(22px,2vw,28px);margin:0 0 12px}.smap .card h2 a{text-decoration:none}.smap .card h2 a:hover{color:var(--red)}
+.smap ul{list-style:none;margin:0;padding:0}.smap li a{display:block;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:500}.smap li a:hover{color:var(--red)}
+.smap li li a{padding-left:16px;font-weight:400;color:#3a3f46;font-size:15px}.smap li li li a{padding-left:32px}
+@media (max-width:900px){.nav .wrap{height:66px}.logo img{height:22px}main>.crumbs{margin-bottom:-44px}.sec.red,.sec.ink{margin:0 6px;border-radius:24px}.hd,.hero.red{border-radius:0 0 26px 26px}}
+/* a word longer than the screen (an old blog post opens with a 40-letter "WOOOO…") breaks instead of pushing the page sideways */
+.prose,.hd h1,.hd .lede,.sxt,.sxp,.sxin{overflow-wrap:break-word}.prose img{max-width:100%;height:auto}

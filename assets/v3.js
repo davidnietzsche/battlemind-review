@@ -1,0 +1,10 @@
+/* Inner pages, third design. Bars: one open at a time (also where <details name> is not supported), and the one just opened stays in view.
+   A link to #part opens the bar that holds it. Blog: twelve more posts at a time; without this script every post shows. */
+(() => {
+  const bars = [...document.querySelectorAll("details.v3-bar")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  bars.forEach((b) => b.addEventListener("toggle", () => { if (!b.open) return; bars.forEach((o) => { if (o !== b && o.parentElement === b.parentElement) o.open = false; });
+    requestAnimationFrame(() => { const t = b.getBoundingClientRect().top; if (t < 78 || t > innerHeight * .6) scrollTo({ top: scrollY + t - 92, behavior: calm ? "instant" : "smooth" }); }); }));
+  const list = document.querySelector(".v3-posts"), more = document.querySelector(".v3-more");
+  if (list && more) { const all = [...list.children], step = 12; let n = step; const show = () => { all.forEach((x, i) => { x.hidden = i >= n; }); more.hidden = n >= all.length; };
+    more.querySelector("button").addEventListener("click", () => { const first = all[n]; n += step; show(); if (first) first.querySelector("a").focus({ preventScroll: true }); }); show(); }
+})();
