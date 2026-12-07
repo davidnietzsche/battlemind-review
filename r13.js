@@ -411,7 +411,7 @@ const viz = (k, i) => /^(line|bars)(up|down)$/.test(k) ? trend(k) : k === "bars"
     if (EM[i]) { const im = document.createElement("img"); im.className = "em"; im.src = EM[i]; im.alt = ""; im.draggable = false; sw.appendChild(im); cards.push({ el: im, em: true }); } });
   cards.forEach((c, i) => Object.assign(c, { i, a0: rnd(i + 3) * 6.28, rr: c.em ? .72 : CAST ? .6 + i / cards.length * .62 : .86 + rnd(i + 5) * .3, rot: (rnd(i + 8) - .5) * (CAST ? 6 : 14) }));
   // the three findings are a real deck of three cards: the front one tucks behind, the next comes forward
-  ft.innerHTML = `<div class="fdeck">${MV.map((m, i) => `<div class="fc">${CAST ? `<h4>${E(m.l)}</h4><div class="vz big">${viz(m.vz, i + 20)}</div>` : `<small>${E(m.l)}</small><b>${E(m.b)}</b><p>${E(m.s)}</p><div class="vz">${viz(m.vz, i + 20)}</div>`}</div>`).join("")}</div><i class="fline" aria-hidden="true"></i><div class="ft"><span class="n"></span><h3></h3><p></p></div>`;
+  ft.innerHTML = `<div class="fdeck">${MV.map((m, i) => `<div class="fc">${CAST ? `<h3>${E(m.l)}</h3><div class="vz big">${viz(m.vz, i + 20)}</div>` : `<small>${E(m.l)}</small><b>${E(m.b)}</b><p>${E(m.s)}</p><div class="vz">${viz(m.vz, i + 20)}</div>`}</div>`).join("")}</div><i class="fline" aria-hidden="true"></i><div class="ft"><span class="n"></span><h3></h3><p></p></div>`;
   dots.innerHTML = MV.map((_, i) => `<button type="button" aria-label="Finding ${i + 1}"></button>`).join("");
   const fc = $(".fdeck", ft), fcs = $$(".fc", ft), NF = MV.length, fx = $(".ft", ft), fl = $(".fline", ft), db = $$("button", dots); let cur = 0, st = { k: RM || !G ? 2 : 0, spin: 0, dr: 0 }, played = false, tm = null, inView = false, hold = false, swap = null;
   if (st.k === 2) stage.style.setProperty("--tp", 1);

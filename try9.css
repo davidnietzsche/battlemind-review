@@ -93,3 +93,5 @@ html[data-mat="clay"] .r9m .m::before{background:radial-gradient(closest-side,rg
 .vsw a:focus-visible,.vsw button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .msw{position:relative;z-index:6;margin-top:clamp(12px,1.6svh,18px)}
 .cfoot .wsw{align-self:center}
+
+@media (hover:none),(max-width:900px){.vsw a,.vsw button{min-height:40px;display:inline-flex;align-items:center;font-size:14px;padding:0 16px}}   /* a finger needs 40px */

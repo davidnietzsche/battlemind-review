@@ -1,0 +1,34 @@
+/* The parts every page shares (7 Dec 2026): ONE footer, written by lib/chrome.mjs and styled only here, for the home page and every inner page.
+   The WhatsApp button's look for the inner pages is here too (the home page's r13.js adds its own, same look, in r13.css).
+   tools/standard-check.mjs compares every page's footer links and menu with the home page's. Loaded after the page's own styles. */
+.foot.fx{--ff:var(--b,var(--t,"Schibsted Grotesk",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif));--fe:var(--ease,cubic-bezier(.2,.8,.2,1))}
+body .foot.fx{background:#fff;color:var(--ink,#0D131A);border:0;padding:clamp(56px,6vw,92px) 0 22px;font:400 15px/1.5 var(--ff);overflow:hidden;position:relative}
+body:not(:has(#hero.hero)) .foot.fx{margin:0}
+body .foot.fx>.wrap{display:flex;flex-direction:column;max-width:1320px;width:auto;margin:0 auto;padding:0 var(--gut,clamp(18px,4vw,64px));height:auto}
+body .foot.fx .fmain{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}
+body .foot.fx .lk{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;margin:0}body .foot.fx .lk a{display:inline-flex;min-height:0}body .foot.fx .lk img{height:clamp(38px,3.2vw,48px);width:auto}
+body .foot.fx .fmain>div:first-child .plain{display:none}
+body .foot.fx .plain{color:#5f636b;font-size:14px;line-height:1.55;max-width:38ch;margin:0;opacity:1}
+body .foot.fx b{display:block;font:700 12px/1.3 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#5f636b;margin:0 0 16px}
+body .foot.fx ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15px}
+body .foot.fx li a{display:inline;padding:0 0 2px;color:var(--ink,#0D131A);font-weight:600;font-size:15px;white-space:normal;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:color .25s}
+body .foot.fx ul a::after{content:"\2197";display:inline-block;margin-left:6px;font-size:.82em;color:var(--red,#D7000F);transition:transform .3s var(--fe)}
+body .foot.fx ul a:hover{color:var(--red,#D7000F)}body .foot.fx ul a:hover::after{transform:translate(2px,-2px)}
+body .foot.fx .addr{margin-top:14px;max-width:30ch}body .foot.fx .map{display:inline-block;margin-top:8px;font-weight:600;font-size:14px;color:var(--red,#D7000F);text-underline-offset:3px}
+body .foot.fx .fbot{order:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin:0;padding-top:6px;border:0;font-size:14px}
+body .foot.fx .fbot a{font-weight:600;text-decoration:none;color:var(--ink,#0D131A)}body .foot.fx .fbot a:hover{color:var(--red,#D7000F)}
+body .foot.fx .big{order:2;max-width:none;padding:0!important;margin:40px 0 0;font:900 21.5vw/.78 var(--ff);letter-spacing:-.07em;text-align:center;white-space:nowrap;user-select:none;pointer-events:none;overflow:visible;
+  background:linear-gradient(180deg,rgba(215,0,15,.22),rgba(215,0,15,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot.fx a:focus-visible,.wafab:focus-visible{outline:2px solid var(--red,#D7000F);outline-offset:3px;border-radius:2px}
+@media (max-width:900px){
+  body .foot.fx{padding:44px 0 18px}body .foot.fx .fmain{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}body .foot.fx .fmain>div:first-child,body .foot.fx .fmain>div:last-child{grid-column:1/-1}
+  body .foot.fx .lk img{height:30px}body .foot.fx .lk a{min-height:44px;align-items:center}
+  body .foot.fx b{font-size:14px;letter-spacing:.1em;margin-bottom:8px}
+  body .foot.fx ul{gap:2px}body .foot.fx li{overflow-wrap:anywhere}body .foot.fx li a{display:inline-block;padding:11px 0;background-position:0 calc(100% - 9px)}
+  body .foot.fx .fbot{font-size:14px}body .foot.fx .fbot a{display:inline-flex;align-items:center;min-height:44px}body .foot.fx .big{margin-top:20px}
+}
+body:not(:has(#hero.hero)) .wafab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .3s var(--ease,ease)}
+body:not(:has(#hero.hero)) .wafab:hover{transform:scale(1.08)}body:not(:has(#hero.hero)) .wafab svg{width:30px;height:30px}
+@media (max-width:900px){body:not(:has(#hero.hero)) .wafab{display:none}}   /* as on the home page: on a phone the menu and the footer carry the WhatsApp link, and nothing floats over the page */
+@media print{.wafab{display:none}}
+body .foot.fx .fbot .plain{max-width:60ch;text-wrap:pretty}
