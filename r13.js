@@ -266,7 +266,23 @@ let openSvc = () => {};
     pn.forEach((p, j) => { const o = on && j === i; p.classList.toggle("open", o); p.classList.remove("t0", "t1", "t2"); if (on && !o) p.classList.add("t" + t++); $(".pb", p).setAttribute("aria-expanded", o); $(".pd", p).inert = !o; });
     acc.classList.toggle("has", on);
     if (reveal && on) { if (PHONE()) setTimeout(() => { const r = pn[i].getBoundingClientRect(); showBlock(r.top + scrollY, r.height); }, 640); else { const r = acc.getBoundingClientRect(); showBlock(r.top + scrollY, r.height); } } };
-  pn.forEach((p, i) => $(".pb", p).addEventListener("click", () => openSvc(i, true))); window.R13.openSvc = openSvc;
+  let svcClick = null; pn.forEach((p, i) => $(".pb", p).addEventListener("click", () => (svcClick ? svcClick(i) : openSvc(i, true)))); window.R13.openSvc = openSvc;
+  // ---- the services open by themselves (8 Dec. Ian: "Currently have to click the "+" button then only able to see our services", "Or we force them to scroll this part, so they know our sub-services").
+  //      Desktop: the block holds in place while the page scrolls on and the services open one after another; the white line along the bottom is how far through you are.
+  //      A click on a closed one scrolls to it, so the scroll and what is open never disagree. Phone: all of them are simply open, and each still folds on a tap.
+  //      html[data-svc="click"] (the review switch beside the heading) gives click-to-open back. Only on pages that carry the switch.
+  { const sv = $("#services"), box = sv && $(".wrap", sv), H = document.documentElement;
+    if (sv && box && $(".ssw")) { let mode = "", y0 = 0, step = 1, cur = -2, raf = 0; const LEAD = .35, bar = document.createElement("i"); bar.className = "sprog"; bar.setAttribute("aria-hidden", "true"); acc.appendChild(bar);
+      const mark = (p, o) => { p.classList.toggle("open", o); $(".pb", p).setAttribute("aria-expanded", o); $(".pd", p).inert = !o; };
+      const set = (i) => { if (i === cur) return; cur = i; let t = 0; pn.forEach((p, j) => { mark(p, j === i); p.classList.remove("t0", "t1", "t2"); if (i >= 0 && j !== i) p.classList.add("t" + t++); }); acc.classList.toggle("has", i >= 0); };
+      const read = () => { raf = 0; if (mode !== "scroll") return; const v = (scrollY - y0) / step; set(v < LEAD ? -1 : Math.min(pn.length - 1, Math.floor(v - LEAD))); bar.style.transform = `scaleX(${Math.max(0, Math.min(1, (v - LEAD) / pn.length)).toFixed(4)})`; };
+      const lay = () => { const want = H.dataset.svc === "click" ? "click" : PHONE() ? "all" : "scroll"; sv.style.minHeight = ""; box.style.top = "";
+        if (want !== mode) { mode = want; H.dataset.svcm = mode; cur = -2; set(-1); if (mode === "all") { cur = -2; pn.forEach((p) => mark(p, true)); }
+          svcClick = mode === "scroll" ? (i) => { if (i !== cur) glideTo(y0 + (LEAD + i + .5) * step); } : mode === "all" ? (i) => mark(pn[i], !pn[i].classList.contains("open")) : null; }
+        if (mode !== "scroll") return;
+        const cs = getComputedStyle(sv), pt = parseFloat(cs.paddingTop) || 0, B = box.offsetHeight, vh = innerHeight, nh = (nav ? nav.offsetHeight : 0) + 14, T = Math.round(B <= vh - nh - 14 ? nh + (vh - nh - 14 - B) / 2 : vh - 14 - B);   // centred under the menu; on a short window the red block is kept whole and the heading gives way
+        step = Math.round(Math.max(260, Math.min(460, vh * .5))); sv.style.minHeight = Math.round(sv.offsetHeight + (LEAD + pn.length) * step) + "px"; box.style.top = T + "px"; y0 = sv.getBoundingClientRect().top + scrollY + pt - T; read(); };
+      addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(read); }, { passive: true }); addEventListener("resize", lay); addEventListener("load", lay); addEventListener("bm-svc", lay); if (document.fonts) document.fonts.ready.then(lay); lay(); window.R13.svc = () => ({ mode, cur, y0, step }); } }
   // team version: the four people step up into their tiles when the banner is first seen (a solid rise from the tile's edge, in the stylesheet)
   if (CAST === "team") { if (RM) acc.classList.add("seen"); else { const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { acc.classList.add("seen"); io.disconnect(); } }, { threshold: .3 }); io.observe(acc); } } } }
 

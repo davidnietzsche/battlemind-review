@@ -74,7 +74,7 @@ const load = (p) => new Promise((done) => { const im = new Image(); im.onload = 
   im.onerror = () => { if (p.file === p.src) return done(); p.file = p.src; im.src = `${AS}${p.src}.webp`; }; im.src = `${AS}${p.file}.webp`; });   // a clay picture that cannot load falls back to the usual one, so the circle never has a gap
 
 // who goes where: the pieces nearest the bottom of the circle take the places in section 2, left to right in the order they already sit, so no paths cross
-const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), SWIRL = .42, SPINOUT = 1.75;   // SPINOUT (David, 7 Dec: "it should be spin out not only directly expand"): the circle turns about 100 degrees as it opens, each piece tumbling a little
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), SWIRL = .42, SPINOUT = 1.75, ZOOM0 = .3, ZOOM1 = .82;   // SPINOUT (David, 7 Dec: "it should be spin out not only directly expand"): the circle turns about 100 degrees as it opens, each piece tumbling a little
 function cast() { const f = (p) => wrap(p.th + spin + SWIRL * .5 - Math.PI); P.forEach((p) => { p.slot = null; p.f0 = f(p) - spin; });
   [...P].sort((a, b) => Math.abs(f(a)) - Math.abs(f(b))).slice(0, slots.length).sort((a, b) => f(a) - f(b)).forEach((p, n) => { p.slot = slots[n]; }); S.casts = (S.casts || 0) + 1; }
 
@@ -133,7 +133,11 @@ function step(dt, t) { const s = Math.max(0, scrollY), uT = Math.min(1.3, s / fu
     if (!RM && !drag && dd < reach + p.w * .3) { const f = Math.pow(1 - dd / (reach + p.w * .3), 1.4) * calm; p.vx += (dx / dd * (2600 + spd * 5) + mvx * 5) * f * dt; p.vy += (dy / dd * (2600 + spd * 5) + mvy * 5) * f * dt; p.vo += (dx * mvy - dy * mvx) * .0009 * f * dt * 60 / 10; }
     const damp = Math.exp(-dt * 4.2); p.vx = (p.vx - p.ox * 34 * dt) * damp; p.vy = (p.vy - p.oy * 34 * dt) * damp; p.vo = (p.vo - p.o * 30 * dt) * damp; p.ox += p.vx * dt; p.oy += p.vy * dt; p.o += p.vo * dt;
     const off = clamp(Math.hypot(p.ox, p.oy) / (base * 1.4));
-    p.x = X + p.ox; p.y = Y + p.oy; p.al = al; p.k = k * persp * mix(.55, 1, ik); p.rho = ov ? Math.max(p.w * .62, ov.rho * grow * (p.long ? 1 : .42)) : Math.max(Rm * .8, rr); p.rr = rot + p.o; p.blur = blur; p.go = go;
+    // Ian, 8 Dec: "those elements can zoom out smoothly? Now macam suddenly disappear". Every piece now leaves by getting smaller until it is gone:
+    // the ones that open away with the circle shrink as they go (on a short window the scroll used to bring them back over the logos, and the canvas was then put away with them still on it),
+    // and the ones round the title shrink as they leave on the next scroll. Nothing is on the canvas when it is put away.
+    const zo = RM ? 0 : q ? Math.pow(out, 1.25) : sm(ZOOM0, ZOOM1, u);
+    p.x = X + p.ox; p.y = Y + p.oy; p.al = al; p.k = k * persp * mix(.55, 1, ik) * (1 - zo); p.rho = ov ? Math.max(p.w * .62, ov.rho * grow * (p.long ? 1 : .42)) : Math.max(Rm * .8, rr); p.rr = rot + p.o; p.blur = blur; p.go = go;
     p.warp = 1.12 * (1 - E * .3) * (1 - go * (p.long ? .35 : 1)) * (1 - off); p.st = p.long ? 1 + Math.sin(Math.PI * clamp(E)) * .22 * (1 - go) : 1; p.yaw = sx * .5 * (p.z - .3) + p.o * .5; p.lit = 1 - clamp((nx * .6 + ny * .8) * .07 + .03, 0, .12); }
   S.E = E; if (LINE) { P.forEach((p) => { p.warp /= 1.12; }); const g = RM ? 1 : mix(1, away, Math.pow(E, 1.32)); S.line = { x: c0x, y: c0y, rx: ex * g, ry: ey * g, k: ik, a: RM ? 1 : 1 - sm(.12, .8, E) }; }   // the line opens with its pieces, from the same middle
   // the characters: lean to the pointer, and step aside as the circle opens
