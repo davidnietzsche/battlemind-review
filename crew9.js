@@ -4,7 +4,7 @@
    Chameleon: curls its tail, the film ripples, dabs its brush. All three breathe, blink, glance about and look at the pointer.
    ring9.js still moves the whole character on scroll; this only draws inside it. With reduced motion, or without WebGL2, the plain pictures stay. window.CREW9 is for the check. */
 (() => {
-const root = document.documentElement, RM = matchMedia("(prefers-reduced-motion: reduce)").matches, box = document.querySelector(".r9m"); if (!box || RM || root.classList.contains("nogl")) return;
+const root = document.documentElement, RM = matchMedia("(prefers-reduced-motion: reduce)").matches, box = document.querySelector(".r9m"); if (RM || root.classList.contains("nogl")) return;
 const AS = window.R13_ASSETS || "", PAD = .1, sin = Math.sin, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (v) => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
 const rnd = (i) => { const g = sin(i * 91.7 + 47.3) * 43758.5453; return g - Math.floor(g); };
 // a gesture now and then: rises and falls smoothly once every "every" seconds, never exactly on the beat
@@ -44,9 +44,11 @@ const image = (src) => new Promise((ok, no) => { const i = new Image(); i.onload
 // clay (?mat=clay): the same poses and moving parts as the usual three, with its own pictures, eye places and lid colours; its eyes are part of the picture, so they only blink (xp2/bake36.py)
 const CLAY = { perf: { lid: [.25, .165, .12], eyes: [[.398, .4105, .1127, .0967, 0, 0, 0, 0], [.704, .346, .0965, .098, 0, 0, 0, 0]] }, web: { lid: [.2, .165, .13], eyes: [[.2715, .279, .056, .053, 0, 0, 0, 0], [.452, .24, .041, .037, 0, 0, 0, 0]] }, video: { lid: [.74, .13, .07], eyes: [[.3121, .6104, .0858, .078, 0, 0, 0, 0]] } };
 const CK = root.dataset.mat === "clay" ? "clay" : root.dataset.crew && window.CREW9_RIGS && window.CREW9_RIGS[root.dataset.crew] ? root.dataset.crew : "", SET = CK === "clay" ? Object.fromEntries(Object.entries(RIGS).map(([k, r]) => [k, { ...r, ...CLAY[k] }])) : CK ? window.CREW9_RIGS[CK] : RIGS;   // the cool mascots bring their own rigs (crew9c.js)
-async function make(el, key) { const R = SET[key], nm = CK ? `c34_${CK}_${key}` : `lv_${key}`, img = el.querySelector("img"), [pic, map, eye] = await Promise.all([image(`${nm}.webp`), image(`${nm}_map.png`), image(`${nm}_eye.png`)]), ar = pic.naturalHeight / pic.naturalWidth;
-  const cv = document.createElement("canvas"), gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return; cv.className = "lv";
-  Object.assign(cv.style, { width: (1 + 2 * PAD) * 100 + "%", left: -PAD * 100 + "%", marginTop: -PAD * 100 + "%", aspectRatio: `${1 + 2 * PAD} / ${ar + 2 * PAD}` });
+// free (8 Dec, David: "make these 3 with some movements", the home page's service tiles): el is the picture itself, anywhere on a page. The moving one is put right after it and
+// follows its box every frame, so the page's own layout, hover and open and close moves keep working; it is only drawn while it can be seen.
+async function make(el, key, free) { const R = SET[key]; if (!R) return; const nm = CK ? `c34_${CK}_${key}` : `lv_${key}`, img = free ? el : el.querySelector("img"), [pic, map, eye] = await Promise.all([image(`${nm}.webp`), image(`${nm}_map.png`), image(`${nm}_eye.png`)]), ar = pic.naturalHeight / pic.naturalWidth;
+  const cv = document.createElement("canvas"), gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return; cv.className = free ? "lv lvf" : "lv";
+  if (!free) Object.assign(cv.style, { width: (1 + 2 * PAD) * 100 + "%", left: -PAD * 100 + "%", marginTop: -PAD * 100 + "%", aspectRatio: `${1 + 2 * PAD} / ${ar + 2 * PAD}` });
   const sh = (ty, s) => { const x = gl.createShader(ty); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, "a"); gl.linkProgram(pr); gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -54,8 +56,11 @@ async function make(el, key) { const R = SET[key], nm = CK ? `c34_${CK}_${key}` 
     if (mip) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.uniform1i(gl.getUniformLocation(pr, n), i); });
   const u = (n) => gl.getUniformLocation(pr, n), U = { br: u("br"), lid: u("lid"), mv: u("mv"), pu: u("pu") }, f32 = (a) => new Float32Array(a.flat());
   gl.uniform1f(u("ar"), ar); gl.uniform1f(u("pad"), PAD); gl.uniform1i(u("ne"), R.eyes.length); gl.uniform3fv(u("lc"), R.lid); gl.uniform2fv(u("piv"), f32(R.piv.map(([x, y]) => [x, y * ar]))); gl.uniform4fv(u("eye"), f32([0, 1].map((i) => (R.eyes[i] || [9, 9, 1, 1]).slice(0, 4))));
-  const m = { key, cv, img, gl, lid: 0, gx: 0, gy: 0, lx: 0, ly: 0, mv: [] };
-  m.size = () => { const r = img.offsetWidth, d = Math.min(2, devicePixelRatio || 1), w = Math.round(r * (1 + 2 * PAD) * d), h = Math.round(r * (ar + 2 * PAD) * d); if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } };
+  const m = { key, cv, img, gl, free: !!free, lid: 0, gx: 0, gy: 0, lx: 0, ly: 0, mv: [] };
+  m.shown = () => !free || (img.offsetWidth > 0 && !img.classList.contains("away") && +getComputedStyle(cv).opacity > .01 && +getComputedStyle(cv.parentElement).opacity > .01);
+  m.size = () => { const r = img.offsetWidth; if (free && r) { const tr = getComputedStyle(img).translate !== "none", st = `${(r * (1 + 2 * PAD)).toFixed(1)}|${(r * (ar + 2 * PAD)).toFixed(1)}|${(img.offsetLeft + (tr ? 0 : r / 2)).toFixed(1)}|${(img.offsetTop + (tr ? 0 : img.offsetHeight / 2)).toFixed(1)}`;
+      if (st !== m.st) { m.st = st; const [w, h, l, t] = st.split("|"); Object.assign(cv.style, { width: w + "px", height: h + "px", left: l + "px", top: t + "px" }); } }
+    const d = Math.min(2, devicePixelRatio || 1), w = Math.round(r * (1 + 2 * PAD) * d), h = Math.round(r * (ar + 2 * PAD) * d); if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } };
   m.draw = (t, dt) => { const T = t + R.seed * 13.7, r = cv.getBoundingClientRect(), near = performance.now() - mt < 2600;
     // where it looks: at the pointer while it moves; otherwise mostly at its work, with a glance elsewhere every few seconds
     const n = Math.floor(T / 2.3), away = rnd(n + R.seed * 31) < .42, dx = (mx - (r.left + r.width * .42)) / (innerWidth * .28), dy = (my - (r.top + r.height * .42)) / (innerHeight * .4), dl = Math.max(1, Math.hypot(dx, dy));
@@ -64,13 +69,17 @@ async function make(el, key) { const R = SET[key], nm = CK ? `c34_${CK}_${key}` 
     const bn = Math.floor(T / 3.4), bt = T - bn * 3.4 - rnd(bn + R.seed * 17) * 2.4, shut = (x) => (x > 0 && x < .26 ? Math.min(ease(x / .09), ease((.26 - x) / .14)) : 0); m.lid = Math.max(shut(bt), rnd(bn * 3 + R.seed) < .25 ? shut(bt - .34) : 0);
     m.mv = R.pose(T, m.lx, 0); const pu = [0, 1].map((i) => { const e = R.eyes[i]; if (!e || !e[4]) return [0, 0, 0, 0]; const rx = (e[2] - e[4] * .72), ry = (e[3] - e[5] * .72), gx = e[6] * (1 - m.gw) + m.gx * m.gw, gy = e[7] * (1 - m.gw) + m.gy * m.gw; return [e[0] + gx * rx, e[1] + gy * ry, e[4], e[5]]; }); m.pu = pu;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.br, R.breathe * (.5 + .5 * sin(T * 1.75))); gl.uniform1f(U.lid, m.lid); gl.uniform3fv(U.mv, f32(m.mv)); gl.uniform4fv(U.pu, f32(pu)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-  cv.addEventListener("webglcontextlost", () => { m.dead = true; cv.remove(); img.style.visibility = ""; });
+  cv.addEventListener("webglcontextlost", () => { m.dead = true; cv.remove(); img.style.visibility = ""; img.classList.remove("lvd"); });
   // the moving one takes over in one step, on the frame it is first drawn, so there is no fade
-  el.append(cv); m.size(); m.draw(0, .016); img.style.visibility = "hidden"; C.list.push(m); C.ready++; }
+  if (free) img.after(cv); else el.append(cv); m.size(); m.draw(0, .016); if (free) img.classList.add("lvd"); else img.style.visibility = "hidden"; watch(m, free ? cv.parentElement : document.querySelector("#hero") || el); C.list.push(m); C.ready++; }
 
-let seen = false, raf = 0, pt = 0; const loop = (n) => { raf = 0; if (!seen || document.hidden) { pt = 0; C.on = false; return; } const t = n / 1000, dt = pt ? Math.min(.05, t - pt) : .016; pt = t; C.on = true; C.frames++; C.list.forEach((m) => { if (!m.dead) m.draw(t, dt); }); raf = requestAnimationFrame(loop); };
-const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
-new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; wake(); }).observe(document.querySelector("#hero")); document.addEventListener("visibilitychange", wake);
+// it runs only while one of them is on screen
+let raf = 0, pt = 0; const vis = new Map(), wake = () => { if (!raf) raf = requestAnimationFrame(loop); }, io = new IntersectionObserver((es) => { es.forEach((e) => vis.set(e.target, e.isIntersecting)); wake(); });
+function watch(m, at) { m.at = at; if (!vis.has(at)) { vis.set(at, false); io.observe(at); } }
+const loop = (n) => { raf = 0; const live = document.hidden ? [] : C.list.filter((m) => !m.dead && vis.get(m.at)); if (!live.length) { pt = 0; C.on = false; return; } const t = n / 1000, dt = pt ? Math.min(.05, t - pt) : .016; pt = t; C.on = true; C.frames++; C.drawn = 0;
+  live.forEach((m) => { if (m.free) { m.size(); if (!m.shown()) return; } m.draw(t, dt); C.drawn++; }); raf = requestAnimationFrame(loop); };
+document.addEventListener("visibilitychange", wake);
 addEventListener("resize", () => C.list.forEach((m) => m.size()));
-for (const el of box.children) make(el, el.classList[1]).catch((e) => console.warn("crew9", e));   // if one cannot load, its plain picture stays
+C.add = (img, key) => make(img, key, true).catch((e) => console.warn("crew9", e));
+if (box) for (const el of box.children) make(el, el.classList[1]).catch((e) => console.warn("crew9", e));   // if one cannot load, its plain picture stays
 })();

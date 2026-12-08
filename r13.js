@@ -266,6 +266,8 @@ let openSvc = () => {};
     pn.forEach((p, j) => { const o = on && j === i; p.classList.toggle("open", o); p.classList.remove("t0", "t1", "t2"); if (on && !o) p.classList.add("t" + t++); $(".pb", p).setAttribute("aria-expanded", o); $(".pd", p).inert = !o; });
     acc.classList.toggle("has", on);
     if (reveal && on) { if (PHONE()) setTimeout(() => { const r = pn[i].getBoundingClientRect(); showBlock(r.top + scrollY, r.height); }, 640); else { const r = acc.getBoundingClientRect(); showBlock(r.top + scrollY, r.height); } } };
+  // the three characters in the tiles move a little, as on the group pages (8 Dec, David: "make these 3 with some movements"): crew9.js draws over each picture. Only for the pictures it has a rig for.
+  if (window.CREW9 && window.CREW9.add) pn.forEach((p) => $$(".pch img, .pstage img", p).forEach((im) => { if (/\/(ch31|c34_clay)_(perf|video|web)\.webp/.test(im.getAttribute("src") || "")) window.CREW9.add(im, p.dataset.k); }));
   let svcClick = null; pn.forEach((p, i) => $(".pb", p).addEventListener("click", () => (svcClick ? svcClick(i) : openSvc(i, true)))); window.R13.openSvc = openSvc;
   // ---- the services open by themselves (8 Dec. Ian: "Currently have to click the "+" button then only able to see our services", "Or we force them to scroll this part, so they know our sub-services").
   //      Desktop: the block holds in place while the page scrolls on and the services open one after another; the white line along the bottom is how far through you are.
