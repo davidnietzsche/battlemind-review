@@ -205,3 +205,5 @@ body.bx :is(.bx-th span,.bx-form label,.bx-tr span){font-family:var(--b)!importa
 .v3-roles>.wrap{max-width:none;margin:0;padding:0 var(--gx)}.v3-roles .row{max-width:980px}.v3-roles .lede{max-width:52ch}   /* Careers: on the banner's left edge, like every other section */
 .v3-more button{border-radius:999px;padding:0 32px;transition:background .25s,transform .25s var(--ease)}.v3-more button:hover{transform:translateY(-2px)}.v3-more button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}   /* an action is a pill everywhere; bars stay square */
 html[data-mat="pro"] .v3-more button{border-radius:0}
+/* an odd case out takes the whole row (8 Dec: seven cases on the review link) */
+.v3-wins.mosaic .v3-win:last-child:nth-child(odd){grid-column:1/-1}
