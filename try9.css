@@ -123,3 +123,56 @@ img.lvd{visibility:hidden}img.away+.lvf{visibility:hidden}
 .pn.open .pstage .lvf{transform:none;opacity:1}
 @media (max-width:900px){.pch .lvf{filter:drop-shadow(0 10px 10px rgba(50,0,4,.45))}}
 @media (prefers-reduced-motion:reduce){.lvf{transition:none!important}}
+
+/* ---- Battle's notes of 10 Dec on the home page (forwarded by David) ---- */
+/* 2: "14 Industries font suddenly looks too different": the outline is gone, same letters as 160+ CLIENTS in ink */
+.cl2 .ol{color:var(--ink);-webkit-text-stroke:0!important}
+/* 3: "characters size can be bigger" (the moving canvas sizes itself from the picture's width, so this changes width, never a transform) */
+@media (min-width:901px){
+  .pch{top:54px;bottom:108px}
+  .pch img{max-width:min(96%,380px)}
+  .pstage img{max-width:82%;max-height:86%}
+}
+/* 4: the bars over the photo can be clicked to go to that problem; the carousel keeps no buttons, the one CTA is on the left ("Too many CTA buttons") */
+[data-cast] .dgp.ph .dgl{pointer-events:auto;top:4px}
+[data-cast] .dgp.ph .dgr{height:24px;cursor:pointer;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 50% 50%/100% 4px no-repeat;border-radius:0;overflow:visible}
+[data-cast] .dgp.ph .dgr::after{top:10px;bottom:auto;height:4px}
+[data-cast] .dgp.ph .dgr.done::after{transform:scaleX(1);animation:none}
+@media (hover:hover){[data-cast] .dgp.ph .dgr:hover{background-image:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7))}}
+[data-cast] .dgp.ph .dgr:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:2px}
+[data-cast] .dgp.ph .dgx{display:none}
+/* 5: "First image still looks not very clear what it is": the toast shows through, the red only where the words are */
+[data-cast] .ic.ph .bg{filter:none;object-position:50% 70%}
+[data-cast] .ic.ph::before{background:linear-gradient(180deg,rgba(120,0,8,.82) 0%,rgba(120,0,8,0) 38%,rgba(120,0,8,0) 62%,rgba(80,0,6,.9) 100%)}
+[data-cast] .ic.ph::after{background:none}
+/* 7: flat only; the + sits on the left, at the same place on every bar whatever its width */
+html[data-wins="left"] .wr .wh,html[data-wins="left"] .wr.open .wh{padding-left:calc(clamp(16px,1.5vw,24px) + 50px)}
+html[data-wins="left"] .wr .pm{left:clamp(16px,1.5vw,24px);right:auto;top:clamp(14px,1.2vw,18px);bottom:auto}
+html[data-wins="left"] .wh .v{margin-right:0}
+/*    open: every photo fills the right side to the bottom-right corner, whatever the length of the words beside it */
+html[data-wins="left"] .wbg{align-items:stretch}
+html[data-wins="left"] .wb .wph{position:relative;aspect-ratio:auto;min-height:clamp(240px,22vw,340px);align-self:stretch;margin:0}
+html[data-wins="left"] .wb .wph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
+@media (max-width:900px){
+  html[data-wins="left"] .wr .wh,html[data-wins="left"] .wr.open .wh{padding-left:50px}
+  html[data-wins="left"] .wr .pm{left:12px;right:auto;top:12px}
+  html[data-wins="left"] .wb .wph{min-height:0;aspect-ratio:16/10}
+}
+/* 9: "still look a bit too big and clumsy" */
+@media (min-width:901px){
+  .cn{padding:clamp(64px,6.4vw,110px) 0 calc(clamp(70px,7.4vw,124px) + var(--sr))}
+  .cn .ttl.xl{font-size:clamp(36px,4.3vw,66px)}
+  .cnic{width:clamp(44px,3.6vw,58px);padding:8px;border-radius:14px}
+  .ask{max-width:680px;margin-top:clamp(22px,2.6vw,38px)}
+  .ask input{font-size:clamp(18px,1.7vw,25px)}
+  .askb{margin-top:clamp(16px,2vw,28px)}
+}
+/* 6: a smaller title, so the circle of cards can go round it with room to spare ("more perfect circle than oval") */
+@media (min-width:901px){[data-cast] .antt{font-size:clamp(30px,3.5vw,52px);max-width:8.4em}}
+/* 7, phones: white on Sue's #EC2427 is 4.3:1, too low for the small words a phone bar has; brand red there (5.3:1) */
+@media (max-width:900px){html[data-wins="left"] .wr:nth-child(5n+1){--wc:#D7000F}}
+/*    and its number: the dark maroon on that red was 2.6:1; a deeper maroon keeps Sue's look and reads (4.5:1) */
+html[data-wins="left"] .wr:nth-child(5n+1){--fc:#2B0004}
+/*    a closed bar's folded body is hidden for real, so its link cannot be tapped or tabbed to */
+html[data-wins="left"] .wr:not(.open) .wb>div{visibility:hidden;transition:transform .85s var(--ease),visibility 0s .85s}
+html[data-wins="left"] .wr.open .wb>div{visibility:visible;transition:transform .85s var(--ease),visibility 0s}

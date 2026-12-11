@@ -921,3 +921,14 @@ footer li a{position:relative}footer li a::before{content:"";position:absolute;i
 .foot .lk img{aspect-ratio:auto}
 .fine{font-size:14px}.cfoot small{font-size:14px}.fbot{font-size:14px}
 .foot .plain{font-size:14px}
+
+/* ---- phones (David, 9 Dec: "phone experience is shit") ---- */
+@media (max-width:520px){
+  /* the cards round "From confusing analytics…": small enough that the title has the middle to itself */
+  .dc{width:80px;border-radius:16px;padding:9px 10px}.dc b{font-size:16px;margin-top:3px}.dc small{font-size:7px}.dc .vz{left:10px;right:10px;bottom:9px}.em{width:46px}
+  .antt{max-width:calc(100vw - 200px);font-size:clamp(23px,7vw,28px)}
+  /* Battle wins: the cards line up edge to edge (the small steps read as a mistake at this width), and the big title fits the screen */
+  [data-cast] .wr{--o:0px;width:100%;animation:none}
+  .cs .ghost{font-size:min(13.4vw,64px)!important;margin:0}
+}
+@media (max-width:900px){[data-cast] .wr.k4 .wh .pm{color:var(--ink);background:rgba(0,0,0,.05);box-shadow:inset 0 0 0 1px currentColor}}   /* the plus on the white card was white */

@@ -272,9 +272,9 @@ let openSvc = () => {};
   // ---- the services open by themselves (8 Dec. Ian: "Currently have to click the "+" button then only able to see our services", "Or we force them to scroll this part, so they know our sub-services").
   //      Desktop: the block holds in place while the page scrolls on and the services open one after another; the white line along the bottom is how far through you are.
   //      A click on a closed one scrolls to it, so the scroll and what is open never disagree. Phone: all of them are simply open, and each still folds on a tap.
-  //      html[data-svc="click"] (the review switch beside the heading) gives click-to-open back. Only on pages that carry the switch.
+  //      Battle, 10 Dec: "prefer scroll", so the review switch is gone; html[data-svc="click"] still gives click-to-open back if set by hand. Only on the designed home (data-hero 9).
   { const sv = $("#services"), box = sv && $(".wrap", sv), H = document.documentElement;
-    if (sv && box && $(".ssw")) { let mode = "", y0 = 0, step = 1, cur = -2, raf = 0; const LEAD = .35, bar = document.createElement("i"); bar.className = "sprog"; bar.setAttribute("aria-hidden", "true"); acc.appendChild(bar);
+    if (sv && box && H.dataset.hero === "9") { let mode = "", y0 = 0, step = 1, cur = -2, raf = 0; const LEAD = .35, bar = document.createElement("i"); bar.className = "sprog"; bar.setAttribute("aria-hidden", "true"); acc.appendChild(bar);
       const mark = (p, o) => { p.classList.toggle("open", o); $(".pb", p).setAttribute("aria-expanded", o); $(".pd", p).inert = !o; };
       const set = (i) => { if (i === cur) return; cur = i; let t = 0; pn.forEach((p, j) => { mark(p, j === i); p.classList.remove("t0", "t1", "t2"); if (i >= 0 && j !== i) p.classList.add("t" + t++); }); acc.classList.toggle("has", i >= 0); };
       const read = () => { raf = 0; if (mode !== "scroll") return; const v = (scrollY - y0) / step; set(v < LEAD ? -1 : Math.min(pn.length - 1, Math.floor(v - LEAD))); bar.style.transform = `scaleX(${Math.max(0, Math.min(1, (v - LEAD) / pn.length)).toFixed(4)})`; };
@@ -304,7 +304,7 @@ const DG3 = [   // slide 5: no walk-ins, dry social media, no trust
 const DG = D.dg || (CAST ? DG3 : DG0.map((d, i) => ({ ...d, s: [1, 2, 3, 0, 2][i] })));
 const DGPH = DG.length > 0 && DG.every((d) => d.img);   // photos: the chat sits on a picture, and no character comes into this section   // the reference page: four panels
 { const pn = $("#dgp"); if (pn) {
-  pn.innerHTML = `<div class="dgl" role="group" aria-label="Common marketing headaches"><p class="dgk">${E(D.dgk || "What's your headache?")}</p>${DG.map((d, i) => `<button type="button" class="dgr" aria-pressed="false"><i>0${i + 1}</i><span>${E(d.t)}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join("")}</div>
+  pn.innerHTML = `<div class="dgl" role="group" aria-label="Common marketing headaches"><p class="dgk">${E(D.dgk || "What's your headache?")}</p>${DG.map((d, i) => `<button type="button" class="dgr" aria-pressed="false" aria-label="${E(d.t)}"><i>0${i + 1}</i><span>${E(d.t)}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join("")}</div>
     <div class="dgs"><div class="dgch${DGPH ? " dgph" : ""}" aria-hidden="true">${DGPH ? DG.map((d) => `<img src="${E(d.img)}" alt="" loading="lazy" draggable="false">`).join("") : SVC.map((s) => `<img src="${CH(s.k)}" alt="" loading="lazy" draggable="false">`).join("")}</div>
     <div class="dgc" aria-live="polite"><div class="dgb bt"><span>${E(D.dghi || "How can we help you?")}</span></div><div class="dgb me" id="dgq"><span></span></div>
       <div class="dgre"><div class="dgb bt ty" id="dgty" aria-hidden="true"><i></i><i></i><i></i></div><div class="dgb bt rp" id="dga"><small>${E(D.dgjob || "That's a job for")}</small><b></b><p></p><div class="dgst"><b></b><span></span></div></div></div>
@@ -320,7 +320,7 @@ const DGPH = DG.length > 0 && DG.every((d) => d.img);   // photos: the chat sits
   const clock = () => { const on = inView && !hold && !RM && (!TRV || TRV.docked), was = pn.classList.contains("run"); pn.classList.toggle("run", on);
     if (on && !was) t0 = performance.now(); if (!on && was && t0) { ran += performance.now() - t0; t0 = 0; } if (on && fresh && cur >= 0) rebar(rows[cur]); };
   function go(i) { i = (i + DG.length) % DG.length; if (i === cur) return; if (tl) tl.progress(1); const from = cur < 0 ? -1 : DGPH ? cur : DG[cur].s, to = DGPH ? i : DG[i].s; cur = i;   // photos follow the headache, characters follow the service
-    rows.forEach((r, j) => { r.setAttribute("aria-pressed", String(j === i)); r.classList.remove("on"); }); rebar(rows[i]);   // restarts the clock bar
+    rows.forEach((r, j) => { r.setAttribute("aria-pressed", String(j === i)); r.classList.remove("on"); r.classList.toggle("done", j < i); }); rebar(rows[i]);   // restarts the clock bar
     if (!G) { fill(i); chs.forEach((c, j) => c.classList.toggle("on", j === to)); return; }
     tl = gsap.timeline({ onComplete: () => { tl = null; } });
     tl.to([ax, a, q], { scale: 0, duration: .16, ease: "power2.in", stagger: .03 }, 0).add(() => fill(i), .26)
@@ -440,12 +440,17 @@ const viz = (k, i) => /^(line|bars)(up|down)$/.test(k) ? trend(k) : k === "bars"
     $(".n", fx).textContent = `Move ${i + 1} of 3`; $("h3", fx).textContent = m.h; $("p", fx).textContent = m.p; db.forEach((d, j) => d.setAttribute("aria-current", String(j === i))); };
   rest();
   const place = () => { const W = stage.clientWidth, H = stage.clientHeight, ph = PHONE(), sb = stage.getBoundingClientRect(), fr = fc.getBoundingClientRect();
-    const scx = fr.left - sb.left + fr.width / 2, scy = fr.top - sb.top + fr.height / 2, cx = W / 2, cy = H / 2, Rx = ph ? W * .47 : Math.min(W * .41, 540), Ry = ph ? H * .36 : Math.min(H * .34, 250), R0 = Math.max(W, H) * 1.1;
+    const scx = fr.left - sb.left + fr.width / 2, scy = fr.top - sb.top + fr.height / 2, cx = W / 2, cy = H / 2, c0 = cards[0].el, c0h = c0.offsetHeight || c0.offsetWidth, rg = document.createRange(); rg.selectNodeContents(tt); const tr = [...rg.getClientRects()], tw = tr.length ? Math.max(...tr.map((q) => q.right)) - Math.min(...tr.map((q) => q.left)) : 0, th = tr.length ? Math.max(...tr.map((q) => q.bottom)) - Math.min(...tr.map((q) => q.top)) : 0,
+      hyp = Math.hypot(tw / 2, th / 2), SC = Math.max(.5, Math.min(1, ((ph ? Math.min(W, H) : H) / 2 - (ph ? 14 : 24) - hyp) / (c0.offsetWidth * 1.1))),   // the circle clears the title's words and fits the stage (a phone: its width); the cards get smaller if they must
+      RC = Math.min(ph ? W / 2 - SC * c0.offsetWidth / 2 - 6 : W * .32, H / 2 - SC * c0h / 2 - 6), Rx = RC, Ry = RC, R0 = Math.max(W, H) * .95;   // a true circle on a phone too (no ovals: David, 9 Dec)
+    // Battle, 10 Dec: "messy when we first scroll in as the cards are everywhere ... flowing in to form a spiraling around the text in the middle ... more perfect circle than oval".
+    // On a laptop the ring is a true circle (Rx = Ry) and every card sits on it. On the way in each card rides a spiral down to its place, one after another, so they arrive as one stream.   // a phone (David, 9 Dec): one line of cards round the edge of the screen, so none is cut off and none sits on the title
     const e = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, k = st.k, N = cards.length;
-    for (const c of cards) { const cw = c.el.offsetWidth, chh = c.el.offsetHeight || cw, a = c.i / N * Math.PI * 2 + st.spin + st.dr, ringX = cx + Math.cos(a) * Rx * c.rr, ringY = cy + Math.sin(a) * Ry * c.rr, ringR = c.em ? c.rot * 2 : a * 57.3 + 90;
+    for (const c of cards) { const cw = c.el.offsetWidth, chh = c.el.offsetHeight || cw, a = c.i / N * Math.PI * 2 + st.spin + st.dr, rr = 1, ringX = cx + Math.cos(a) * Rx * rr, ringY = cy + Math.sin(a) * Ry * rr, ringR = c.em ? c.rot * 2 : a * 57.3 + 90;
       const sx = cx + Math.cos(c.a0) * R0, sy = cy + Math.sin(c.a0) * R0, stkX = scx + (rnd(c.i + 30) - .5) * 44, stkY = scy + (rnd(c.i + 31) - .5) * 34;
-      let x, y, r, s; if (k <= 1) { const t = e(k); x = sx + (ringX - sx) * t; y = sy + (ringY - sy) * t; r = c.rot * 6 * (1 - t) + ringR * t; s = 1; }
-      else { const t = e(Math.min(1, k - 1)); x = ringX + (stkX - ringX) * t; y = ringY + (stkY - ringY) * t; r = ringR + (c.rot - ringR) * t; s = c.em ? 1 - t : 1 + (fr.width / cw * .92 - 1) * t; }
+      let x, y, r, s; if (k <= 1) { const lag = c.i / N * .5, t = e(Math.max(0, Math.min(1, (k - lag) / (1 - .5)))), f = 1 + (R0 / Math.min(Rx, Ry) - 1) * (1 - t), sa = a - (1 - t) * Math.PI * 1.25;   // the spiral
+        x = cx + Math.cos(sa) * Rx * f; y = cy + Math.sin(sa) * Ry * f; r = c.em ? c.rot * 2 : sa * 57.3 + 90; s = SC; void sx; void sy; }
+      else { const t = e(Math.min(1, k - 1)); x = ringX + (stkX - ringX) * t; y = ringY + (stkY - ringY) * t; r = ringR + (c.rot - ringR) * t; s = c.em ? SC * (1 - t) : SC + (fr.width / cw * .92 - SC) * t; }
       c.el.style.transform = `translate(${(x - cw / 2).toFixed(1)}px,${(y - chh / 2).toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${s.toFixed(3)})`; } };
   const show = (i, first) => { const to = (i + NF) % NF; if (CAST) fcs.forEach((el, j) => { el.classList.remove("drawn"); if (j === to) { void el.offsetWidth; el.classList.add("drawn"); } });   // slide 8: the chart draws itself
     if (!G) { cur = to; rest(); fill(cur); sw.style.opacity = 0; fc.style.opacity = fx.style.opacity = fl.style.opacity = 1; return; }

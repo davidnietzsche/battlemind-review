@@ -63,7 +63,7 @@ void main(){ float g=uT+t*6.2831853*uK,d=abs(s)*uTh,k=1.-smoothstep(uHalf-.5,uHa
 let lp = null, lib = null, LU = null; if (LINE) { lp = gl.createProgram(); gl.attachShader(lp, sh(gl.VERTEX_SHADER, LV)); gl.attachShader(lp, sh(gl.FRAGMENT_SHADER, LF)); gl.bindAttribLocation(lp, 0, "a"); gl.linkProgram(lp); LU = Object.fromEntries(["uV", "uC", "uO", "uT", "uK", "uTh", "uA", "uHalf"].map((n) => [n, gl.getUniformLocation(lp, n)])); }
 const NL = 360, lvb = LINE ? gl.createBuffer() : null; if (LINE) { const v = []; for (let i = 0; i <= NL; i++) v.push(i / NL - .5, -.5, i / NL - .5, .5); gl.bindBuffer(gl.ARRAY_BUFFER, lvb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); }
 // the oval: equal steps of "th" are equal lengths of line, so pieces neither bunch up nor race as it turns. Gives the place seen from the middle (angle, distance), the way the line faces there, and how tightly it curves
-let ex = 1, ey = 1, Lo = 1, TT = null; const NT = 720;
+let ex = 1, ey = 1, Lo = 1, TT = null, OV = LINE; const NT = 720;
 function oval() { const c = [0]; for (let i = 1; i <= NT; i++) { const t = (i - .5) / NT * 2 * Math.PI; c.push(c[i - 1] + Math.hypot(ex * Math.cos(t), ey * Math.sin(t)) * 2 * Math.PI / NT); } Lo = c[NT]; TT = []; for (let k = 0, j = 0; k <= NT; k++) { const w = k / NT * Lo; while (j < NT - 1 && c[j + 1] < w) j++; TT.push((j + (w - c[j]) / (c[j + 1] - c[j])) / NT * 2 * Math.PI); } }
 function at(th) { const v = ((th / (2 * Math.PI)) % 1 + 1) % 1 * NT, k = Math.min(NT - 1, Math.floor(v)), t = mix(TT[k], TT[k + 1], v - k), s = Math.sin(t), c = Math.cos(t), m = Math.hypot(ex * c, ey * s); return { an: Math.atan2(ex * s, ey * c), r: Math.hypot(ex * s, ey * c), al: Math.atan2(s / ex, c / ey), rho: m * m * m / (ex * ey) }; }
 
@@ -74,6 +74,9 @@ const load = (p) => new Promise((done) => { const im = new Image(); im.onload = 
   im.onerror = () => { if (p.file === p.src) return done(); p.file = p.src; im.src = `${AS}${p.src}.webp`; }; im.src = `${AS}${p.file}.webp`; });   // a clay picture that cannot load falls back to the usual one, so the circle never has a gap
 
 // who goes where: the pieces nearest the bottom of the circle take the places in section 2, left to right in the order they already sit, so no paths cross
+const TALL = [.44, 6, 80, 78, 1.1];   // the circle on a phone: how much of the spare height is above it (the rest is under its buttons, so the two sit in the middle of the screen), space kept at each side, room left for the menu above, room left for the buttons below, how much bigger the small pieces are on the line
+const WIDE = [.9, 1, .12, 1.6];   // 9 Dec, David: "oval looks so messy". The widest it gets is now 1, which is the circle. (2 was the oval of 8 Dec.)
+const _WIDE_NOTE = 0;   // the oval on a wide screen: screen shape to oval shape, the widest it gets (times its height), how much lower it gets at its widest, how much bigger the headline gets
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), SWIRL = .42, SPINOUT = 1.75, ZOOM0 = .3, ZOOM1 = .82;   // SPINOUT (David, 7 Dec: "it should be spin out not only directly expand"): the circle turns about 100 degrees as it opens, each piece tumbling a little
 function cast() { const f = (p) => wrap(p.th + spin + SWIRL * .5 - Math.PI); P.forEach((p) => { p.slot = null; p.f0 = f(p) - spin; });
   [...P].sort((a, b) => Math.abs(f(a)) - Math.abs(f(b))).slice(0, slots.length).sort((a, b) => f(a) - f(b)).forEach((p, n) => { p.slot = slots[n]; }); S.casts = (S.casts || 0) + 1; }
@@ -82,19 +85,31 @@ function cast() { const f = (p) => wrap(p.th + spin + SWIRL * .5 - Math.PI); P.f
 function fit() { W = root.clientWidth; H = hero.clientHeight; VH = innerHeight; ph = W / H < .8; const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * d); cv.height = Math.round(VH * d); cv.style.height = VH + "px"; gl.viewport(0, 0, cv.width, cv.height);
   Rm = ph ? Math.min(W * .44, H * .26) : Math.min(H * .335, W * .235); cx = W / 2; cy = ph ? H * .4 : H * .52;
   const main = P.filter((p) => !p.host), sum = main.reduce((a, p) => a + p.h * p.ar, 0); base = 2 * Math.PI * Rm * 1.07 / sum; let a = -.5;
+  // David, 8 Dec: "on laptop sides are too empty". On a screen that is wider than tall the circle stretches sideways into an oval, as far as the screen's shape allows
+  // (WIDE), still packed tight by the pieces' real widths. The same pieces fill a longer line, so they are bigger too. A phone and a squarish window keep the circle.
+  const wr = ph || LINE ? 1 : clamp(W / H * WIDE[0], 1, WIDE[1]), tall = ph && !LINE && !CREW; OV = LINE || tall || wr > 1.03;
   if (LINE) { ex = ph ? W * .41 : Math.min(W * .375, H * .74); ey = ph ? Math.min(W * .43, H * .23) : Math.min(H * .315, W * .22); cy = ph ? H * .37 : H * .465; Rm = Math.min(ex, ey); oval();
     base = Math.min(ph ? W * .15 : H * .125, Lo * .74 / sum); const gap = (Lo - sum * base) / main.length; let d = 0;
     main.forEach((p, i) => { p.w = p.h * p.ar * base; p.hh = p.h * base; p.th = (d + (p.w + gap) / 2) / Lo * 2 * Math.PI - .5; d += p.w + gap; p.r = Rm; p.lift = p.long ? 0 : (i % 2 ? 1 : -1) * base * .1; }); }
+  // David, 9 Dec: "phone experience is shit". On a phone the circle was wider than the screen, so its sides were cut off. (A tall oval was tried the same night: "oval looks like shit".)
+  // Now it is a circle that fits inside the screen's width with nothing cut. The small pieces, which sat beside the circle where a phone has no room, go on the line, one between each two big ones:
+  // the line is the same length, so every piece is a little smaller, the ring is thinner and the headline has more room than before.
+  else if (tall) { const small = P.filter((p) => p.host), rel = (p) => (p.host ? TALL[4] * (p.lane < 0 ? .46 : p.h) / Math.max(1, p.ar * .8) : p.h) * p.ar, seq = []; main.forEach((p, i) => { seq.push(p); if (small[i]) seq.push(small[i]); });
+    const tot = seq.reduce((n, p) => n + rel(p), 0), k = 2 * Math.PI * 1.07 / tot, room = H - TALL[2] - TALL[3]; ex = ey = Rm = Math.min((W / 2 - TALL[1]) / (1 + k * .5), room / 2 / (1 + k * .5)); base = k * Rm; cy = TALL[2] + Math.max(0, H - TALL[2] - 18 - 2 * (Rm + base * .5) - 58) * TALL[0] + Rm + base * .5; oval();
+    seq.forEach((p, i) => { p.w = rel(p) * base; p.hh = p.w / p.ar; const ang = rel(p) / tot * 2 * Math.PI; p.th = a + ang / 2; p.lift = p.host ? (i % 4 === 1 ? 1 : -1) * base * .1 : 0; p.r = Rm + p.lift; a += ang; }); }
+  else if (OV) { ey = Rm * (1 - (wr - 1) * WIDE[2]); ex = Math.min(ey * wr, W * .37); Rm = ey; oval(); base = Lo * 1.07 / sum;
+    main.forEach((p) => { p.w = p.h * p.ar * base; p.hh = p.h * base; const ang = p.w / (Lo * 1.07) * 2 * Math.PI; p.th = a + ang / 2; p.r = Rm; p.lift = 0; a += ang; }); }
   else
-  main.forEach((p) => { p.w = p.h * p.ar * base; p.hh = p.h * base; const ang = p.w / (Rm * 1.07); p.th = a + ang / 2; p.r = Rm; a += ang; });
-  P.filter((p) => p.host).forEach((p) => { const k = p.h * base / Math.max(1, p.ar * .8); p.w = k * p.ar; p.hh = k; p.r = Rm + p.lane * (p.host.hh / 2 + k * .5 + base * .015); p.th = p.host.th + p.at * p.host.w / Rm; });
-  const hole = 2 * (Rm - base * .66); if (LINE) { root.style.setProperty("--ex", ex.toFixed(1) + "px"); root.style.setProperty("--ey", ey.toFixed(1) + "px"); S.oval = [ex, ey]; } for (const [k, v] of [["--hole", hole], ["--rx", cx], ["--ry", cy], ["--rr", Rm + base * .6]]) root.style.setProperty(k, v.toFixed(1) + "px"); S.hole = hole; S.c = [cx, cy]; S.Rm = Rm;
+  main.forEach((p) => { p.w = p.h * p.ar * base; p.hh = p.h * base; const ang = p.w / (Rm * 1.07); p.th = a + ang / 2; p.r = Rm; p.lift = 0; a += ang; });
+  if (!tall) P.filter((p) => p.host).forEach((p) => { const k = p.h * base / Math.max(1, p.ar * .8); p.w = k * p.ar; p.hh = k; p.lift = p.lane * (p.host.hh / 2 + k * .5 + base * .015); p.r = Rm + p.lift; p.th = p.host.th + p.at * p.host.w / (OV ? Lo / (2 * Math.PI) : Rm); });
+  const hole = 2 * (Rm - base * .66) * (OV && !LINE ? mix(1, WIDE[3], (wr - 1) / Math.max(1e-6, WIDE[1] - 1)) : 1); S.oval = OV ? [ex, ey] : null; S.wide = wr; if (LINE) { root.style.setProperty("--ex", ex.toFixed(1) + "px"); root.style.setProperty("--ey", ey.toFixed(1) + "px"); } for (const [k, v] of [["--hole", hole], ["--rx", cx], ["--ry", cy], ["--rr", Rm + base * .6]]) root.style.setProperty(k, v.toFixed(1) + "px"); S.hole = hole; S.c = [cx, cy]; S.Rm = Rm; S.base = base; S.tall = tall;
   const top = (el) => el.getBoundingClientRect().top + scrollY, rib = $("#lrib"); y0 = top(cl); y1 = rib ? top(rib) : y0 + 300; full = S.full = Math.max(H * .5, (rib ? y1 + rib.offsetHeight : y1) - VH);
   // the three places beside the title start where its words really end; where there is no room for three, fewer are used
   let ink = 0; cl.querySelectorAll("h2 *").forEach((e) => { if (e.children.length || !e.textContent.trim()) return; const r = document.createRange(); r.selectNodeContents(e); for (const b of r.getClientRects()) ink = Math.max(ink, b.right); });
   const lo = Math.max(.72, (ink + base * 1.1) / W), room = Math.max(1, Math.min(3, Math.floor((1.02 - lo) * W / (base * 1.5)) + 1)); S.ink = ink;
   slots = (ph ? SLOTS_M : SLOTS).filter(([x, y]) => ph || y < .5 || [.96, .72, .845].indexOf(x) < room).map(([x, y, side], n) => { if (!ph && y > .5) x = lo + (x - .72) / .24 * Math.max(0, .97 - lo); const X = x * W, Y = mix(y0, y1, y), dx = X - cx, dy = Y - cy; return { n, side, dir: x < .5 ? -1 : 1, x: X, y: Y, r: Math.hypot(dx, dy), f: Math.atan2(-dx, dy) }; }).sort((a, b) => a.f - b.f);
   away = (Math.hypot(W / 2, Math.max(cy, VH - cy)) + base * 2.4) / Rm;   // how many times wider the circle must get for a piece to be out of the picture
+  if (OV && !LINE) away = Math.max((W / 2 + base * 2.4) / ex, (Math.max(cy, VH - cy) + base * 2.4) / ey);   // an oval's ends are already near the sides: opened by the circle's measure they would be gone before they had shrunk
   cast();
   S.geo = { y0, y1, ribBottom: rib ? y1 + rib.offsetHeight : y1 }; }
 
@@ -119,9 +134,9 @@ function step(dt, t) { const s = Math.max(0, scrollY), uT = Math.min(1.3, s / fu
   const c0x = cx + sx * 8, c0y = cy - s + sy * 6, spd = Math.hypot(mvx, mvy), reach = Math.max(80, base * 1.25), turn = RM ? 0 : SWIRL * sm(0, .7, u), so = RM ? 0 : SPINOUT * Math.pow(sm(0, .8, u), 1.15);
   for (const p of P) { const q = RM ? null : p.slot, th = p.th + spin - (1 - ik) * 2.2 + turn + so, grow = RM ? 1 : mix(1, away, Math.pow(E, 1.32)), intr = 1 + (1 - ik) * (1.2 + p.z * 1.6);
     let an = th, rr = p.r * grow * intr, k = 1 + (RM ? 0 : E * .35), al = th, rot = p.rot + so * (.35 + rnd(p.i + 9) * .4), go = 0, out = 0, X, Y, ov = null;
-    if (LINE) { ov = at(th); an = ov.an; al = ov.al; rr = (ov.r + p.lift) * grow * intr; }
+    if (OV) { ov = at(th); an = ov.an; al = ov.al; rr = (ov.r + p.lift) * grow * intr; }
     if (q) { const f = p.f0 + spin + turn - SWIRL * .5, g = sm(0, .58, u - Math.abs(f) * .02), ga = Math.pow(g, 1.9); go = g;   // the lowest pieces set off first; each moves out before it moves across, so they never bunch up
-      const o2 = LINE ? at(Math.PI + f) : null; an = Math.PI + mix(o2 ? wrap(o2.an - Math.PI) : f + so, q.f, ga); rr = mix((o2 ? o2.r + p.lift : p.r) * intr * (1 + .5 * E), q.r, g); k = mix(1, p.long ? .86 : p.host ? 1.5 : 1.04, g); out = sm(.92, 1.3, u);   // they stay round the title while the logos come in, and leave on the scroll after (David, 3 Dec: "they are gone too soon")
+      const o2 = OV ? at(Math.PI + f + (LINE ? 0 : so)) : null; an = Math.PI + mix(o2 ? wrap(o2.an - Math.PI) : f + so, q.f, ga); rr = mix((o2 ? o2.r + p.lift : p.r) * intr * (1 + .5 * E), q.r, g); k = mix(1, p.long ? .86 : p.host ? 1.5 : 1.04, g); out = sm(.92, 1.3, u);   // they stay round the title while the logos come in, and leave on the scroll after (David, 3 Dec: "they are gone too soon")
       al = (o2 ? o2.al : wrap(Math.PI + f + so)) * (1 - g) + (rnd(p.i + 5) - .5) * .45 * g; rot = rot * (1 - go * .5) + so * (.35 + rnd(p.i + 9) * .4) * (1 - g); }   // a piece bound for section 2 leaves the spin as it heads to its place
     if (LINE && !p.long) rot = p.rot * (1 - go * .5) - al + .4 * Math.sin(th) * (1 - go) + (rnd(p.i + 5) - .5) * .45 * go;   // single pieces stay upright, with a slight lean to their side; only the long ones turn with the line
     const nx = Math.sin(an), ny = -Math.cos(an), persp = 1 + (nx * sx + ny * sy) * .06; X = c0x + nx * rr * persp; Y = c0y + ny * rr * persp;
@@ -137,7 +152,7 @@ function step(dt, t) { const s = Math.max(0, scrollY), uT = Math.min(1.3, s / fu
     // the ones that open away with the circle shrink as they go (on a short window the scroll used to bring them back over the logos, and the canvas was then put away with them still on it),
     // and the ones round the title shrink as they leave on the next scroll. Nothing is on the canvas when it is put away.
     const zo = RM ? 0 : q ? Math.pow(out, 1.25) : sm(ZOOM0, ZOOM1, u);
-    p.x = X + p.ox; p.y = Y + p.oy; p.al = al; p.k = k * persp * mix(.55, 1, ik) * (1 - zo); p.rho = ov ? Math.max(p.w * .62, ov.rho * grow * (p.long ? 1 : .42)) : Math.max(Rm * .8, rr); p.rr = rot + p.o; p.blur = blur; p.go = go;
+    p.x = X + p.ox; p.y = Y + p.oy; p.al = al; p.k = k * persp * mix(.55, 1, ik) * (1 - zo); p.rho = ov ? Math.max(p.w * .62, ov.rho * grow * (p.long || !LINE ? 1 : .42)) : Math.max(Rm * .8, rr); p.rr = rot + p.o; p.blur = blur; p.go = go;
     p.warp = 1.12 * (1 - E * .3) * (1 - go * (p.long ? .35 : 1)) * (1 - off); p.st = p.long ? 1 + Math.sin(Math.PI * clamp(E)) * .22 * (1 - go) : 1; p.yaw = sx * .5 * (p.z - .3) + p.o * .5; p.lit = 1 - clamp((nx * .6 + ny * .8) * .07 + .03, 0, .12); }
   S.E = E; if (LINE) { P.forEach((p) => { p.warp /= 1.12; }); const g = RM ? 1 : mix(1, away, Math.pow(E, 1.32)); S.line = { x: c0x, y: c0y, rx: ex * g, ry: ey * g, k: ik, a: RM ? 1 : 1 - sm(.12, .8, E) }; }   // the line opens with its pieces, from the same middle
   // the characters: lean to the pointer, and step aside as the circle opens
