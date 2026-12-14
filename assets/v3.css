@@ -234,3 +234,22 @@ body.v3 .prose img{display:block;width:100%;height:auto;max-height:72vh;object-f
 /* 11 Dec audit, contact: the ways to reach us look like links; the two dropdowns match the fields (no browser look) */
 .v3-ways a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}.v3-ways a::after{content:" ↗";font-size:.85em}
 .v3-contact .form select{appearance:none;-webkit-appearance:none;padding:0 44px 0 16px;font:16px var(--b);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%230E0F12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center/16px!important;cursor:pointer}
+
+/* ---- What clients say: two rows that glide by themselves (V3.marquee). Pointing at or tapping a review stops its row and opens it. ---- */
+.v3-mq{background:var(--red);color:#fff;padding:clamp(64px,7.4vw,124px) 0;overflow:hidden}
+.v3-mq h2{margin:0 var(--gx) clamp(30px,3.4vw,56px);color:#fff;font:800 clamp(32px,4.6vw,72px)/.96 var(--h);letter-spacing:-.035em;text-transform:uppercase}
+.mq-row{display:flex;width:max-content;--sp:calc(var(--n) * 9s)}.mq-row+.mq-row{margin-top:clamp(36px,4vw,64px)}
+.mq-tr{list-style:none;margin:0;padding:0;display:flex;flex:none;animation:mqgo var(--sp) linear infinite}
+.mq-row.rev .mq-tr{animation-direction:reverse}
+@keyframes mqgo{to{transform:translateX(-100%)}}
+.mq-row:hover .mq-tr,.mq-row:focus-within .mq-tr{animation-play-state:paused}
+.mq-tr li{flex:none;width:clamp(290px,30vw,460px);padding:0 clamp(26px,2.6vw,44px);border-left:1px solid rgba(255,255,255,.3);display:flex;flex-direction:column;outline:none}
+.mq-tr li:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.mq-st{margin:0 0 12px;font-size:17px;letter-spacing:.16em}
+.mq-pl{margin:0;font:700 clamp(30px,2.7vw,46px)/.98 "Oswald","Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere}
+.v3-mq blockquote{margin:18px 0 0;padding:0;border:0;font:400 16px/1.5 var(--b);color:rgba(255,255,255,.86);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.mq-tr li:hover blockquote,.mq-tr li:focus blockquote,.mq-tr li:focus-within blockquote{-webkit-line-clamp:unset;display:block}
+.mq-who{display:flex;align-items:center;gap:12px;margin:auto 0 0;padding-top:22px;font:400 14px/1.35 var(--b)}.mq-who img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}.mq-who b{display:block;font-weight:700;font-size:15px}
+@media (max-width:760px){.mq-tr li{width:78vw}.mq-pl{font-size:30px}.mq-row{--sp:calc(var(--n) * 7s)}}
+@media (prefers-reduced-motion:reduce){.mq-tr{animation:none}.mq-row{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gx)}.mq-tr[aria-hidden]{display:none}.mq-tr li{scroll-snap-align:start}}
+@media (min-width:1001px) and (max-width:1180px){.v3-contact .form{grid-template-columns:minmax(0,1fr)}}   /* 14 Dec: a narrow form column keeps one field per row */

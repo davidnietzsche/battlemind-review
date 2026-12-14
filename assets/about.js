@@ -29,7 +29,13 @@
       cur.classList.remove('on'); cur.classList.add('out'); nx.classList.add('on'); A.b = (A.b + 1) % im.length; f2.classList.add('sw'); setTimeout(() => f2.classList.remove('sw'), 420); };
     A.turn = turn; if (!RM && !STILL && im.length > 1) { let on = false; new IntersectionObserver((es) => { on = es[0].isIntersecting; }, { threshold: .3 }).observe(bp); setInterval(() => { if (on && !document.hidden) turn(); }, 3400); } }
   // ---- 5 how we work: one card lit, it follows the pointer and the keyboard
-  const hs = $$('.ab-h'); if (hs.length) { const lit = (c) => hs.forEach((x) => x.classList.toggle('on', x === c)); lit(hs[0]); hs.forEach((c) => { c.addEventListener('pointerenter', () => lit(c)); c.addEventListener('focus', () => lit(c)); c.addEventListener('click', () => lit(c)); }); }
+  // How we work: the line nearest the middle of the screen lights up and the lines drift sideways with the scroll (transforms only)
+  const hs = $$('.ab-h'); if (hs.length) { const lit = (c) => hs.forEach((x) => x.classList.toggle('on', x === c)); lit(hs[0]); let hov = null, rq = 0;
+    const RM = matchMedia('(prefers-reduced-motion: reduce)');
+    const tick = () => { rq = 0; const vh = innerHeight; let best = hs[0], bd = 1e9; hs.forEach((c, i) => { const r = c.getBoundingClientRect(), d = r.top + r.height / 2 - vh / 2; if (Math.abs(d) < bd) { bd = Math.abs(d); best = c; }
+        const t = c.querySelector('h3 span'); if (t) t.style.transform = RM.matches || innerWidth < 821 ? '' : `translate3d(${Math.max(-48, Math.min(48, d * (i % 2 ? -1 : 1) * 0.06)).toFixed(1)}px,0,0)`; }); if (!hov) lit(best); };
+    const go = () => { if (!rq) rq = requestAnimationFrame(tick); }; addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); go();
+    hs.forEach((c) => { c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hov = c; lit(c); } }); c.addEventListener('pointerleave', () => { hov = null; go(); }); }); }
   // ---- sections settle into place as they arrive
   const secs = $$('.ab-sec'); secs.forEach((s) => $$('h2, .ab-oc p, .ab-b, .ab-h, .ab-been, .ab-talk p', s).forEach((el, i) => { el.setAttribute('data-rv', ''); el.style.transitionDelay = Math.min(i, 5) * 70 + 'ms'; }));
   if ('IntersectionObserver' in window && !RM) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' }); secs.forEach((s) => io.observe(s)); } else secs.forEach((s) => s.classList.add('in'));
