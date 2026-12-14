@@ -106,5 +106,8 @@ body.about .sec.cnx.ab-cn .cnn{margin-left:auto;margin-right:auto}
 .ab-origin .ab-oc{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;margin-left:auto;margin-top:clamp(30px,3.6vw,56px)}
 .ab-origin .ab-oc p:first-child{border-color:var(--ink)}
 .ab-origin .ab-ob{text-align:right}
-@media (min-width:901px){.ab-origin .wrap{display:grid;grid-template-columns:minmax(0,1fr)}.ab-lede{margin-left:clamp(0px,8vw,140px)}}
+/* 11 Dec audit: the lead sits on the page margin like its heading */
 @media (max-width:900px){.ab-origin .ab-oc{grid-template-columns:1fr}.ab-origin .ab-ob{text-align:left}.ab-lede{font-size:clamp(22px,6.4vw,28px)}}
+/* 11 Dec audit: "How we work" titles line up across the four cards (one or two lines), and the small words read better on black */
+@media (min-width:821px){.ab-h h3{min-height:calc(2.4em + 12px);display:flex;align-items:flex-end}}
+.ab-h p{font-size:15.5px;color:rgba(255,255,255,.86)}

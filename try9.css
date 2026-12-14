@@ -176,3 +176,16 @@ html[data-wins="left"] .wr:nth-child(5n+1){--fc:#2B0004}
 /*    a closed bar's folded body is hidden for real, so its link cannot be tapped or tabbed to */
 html[data-wins="left"] .wr:not(.open) .wb>div{visibility:hidden;transition:transform .85s var(--ease),visibility 0s .85s}
 html[data-wins="left"] .wr.open .wb>div{visibility:visible;transition:transform .85s var(--ease),visibility 0s}
+/* David, 11 Dec: "High bounce rate ... 为什么这表格跟数据都一半呢": the big chart took only the right 36% of the card (the small chart's width). It spans the card now. */
+[data-cast] .fc .vz.big{left:clamp(22px,2.2vw,30px);right:clamp(22px,2.2vw,30px);width:auto;bottom:clamp(22px,2.2vw,30px)}
+/* David, 11 Dec: "那些小公仔，可能它现在是浮在天上的感觉 ... 它在地上的". The characters stand on the bottom of their space, on a soft floor shadow,
+   in the three tiles and in the open service. (crew9.js reads the picture's own box each frame, so the moving one stands where the picture stands.) */
+@media (min-width:901px){
+  .pch{align-items:flex-end;bottom:96px}
+  .pch img{position:relative;z-index:1}
+  .pch::after{content:"";position:absolute;left:50%;bottom:-10px;width:min(70%,260px);height:22px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(40,0,4,.55),rgba(40,0,4,0));pointer-events:none}
+  .pstage{display:flex;align-items:flex-end;justify-content:center;padding-bottom:6%}
+  .pstage img{position:relative;left:auto;top:auto;translate:none;max-width:78%;max-height:84%}
+  .pstage::before{content:"";position:absolute;left:50%;bottom:calc(6% - 12px);width:46%;height:30px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(30,0,3,.6),rgba(30,0,3,0));opacity:0;transition:opacity .5s .5s;pointer-events:none}
+  .pn.open .pstage::before{opacity:1}
+}

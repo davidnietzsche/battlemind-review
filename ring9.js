@@ -78,8 +78,10 @@ const TALL = [.44, 6, 80, 78, 1.1];   // the circle on a phone: how much of the 
 const WIDE = [.9, 1, .12, 1.6];   // 9 Dec, David: "oval looks so messy". The widest it gets is now 1, which is the circle. (2 was the oval of 8 Dec.)
 const _WIDE_NOTE = 0;   // the oval on a wide screen: screen shape to oval shape, the widest it gets (times its height), how much lower it gets at its widest, how much bigger the headline gets
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), SWIRL = .42, SPINOUT = 1.75, ZOOM0 = .3, ZOOM1 = .82;   // SPINOUT (David, 7 Dec: "it should be spin out not only directly expand"): the circle turns about 100 degrees as it opens, each piece tumbling a little
+// David, 11 Dec: the circle turns to the right as you scroll, but the pieces bound for section 2 used to be the bottom ones, so half of them swung back to the left to reach their places.
+// They are now the ones on the right side, a little ahead of the turn, so they keep turning right and come down the right side into section 2.
 function cast() { const f = (p) => wrap(p.th + spin + SWIRL * .5 - Math.PI); P.forEach((p) => { p.slot = null; p.f0 = f(p) - spin; });
-  [...P].sort((a, b) => Math.abs(f(a)) - Math.abs(f(b))).slice(0, slots.length).sort((a, b) => f(a) - f(b)).forEach((p, n) => { p.slot = slots[n]; }); S.casts = (S.casts || 0) + 1; }
+  [...P].sort((a, b) => Math.abs(wrap(f(a) + SPINOUT * .9)) - Math.abs(wrap(f(b) + SPINOUT * .9))).slice(0, slots.length).sort((a, b) => f(a) - f(b)).forEach((p, n) => { p.slot = slots[n]; }); S.casts = (S.casts || 0) + 1; }
 
 // the pieces are packed by their real widths, so the circle is tight at every size and nothing overlaps
 function fit() { W = root.clientWidth; H = hero.clientHeight; VH = innerHeight; ph = W / H < .8; const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * d); cv.height = Math.round(VH * d); cv.style.height = VH + "px"; gl.viewport(0, 0, cv.width, cv.height);

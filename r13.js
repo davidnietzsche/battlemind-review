@@ -346,7 +346,8 @@ const DGPH = DG.length > 0 && DG.every((d) => d.img);   // photos: the chat sits
 //      first it hops out of its tile onto the top edge of the chat panel and rides there; when the panel is fully in view it crouches, turns one full front flip and lands in the chat.
 //      A jump is a real jump: the scroll only sets it off, then it plays in its own time (and plays backwards when you scroll back up), so nobody is ever left hanging upside down.
 //      While a character is in the air its place on the page is empty, so there is only ever one of it. Positions are read from the page every frame, so it holds at any size.
-if (CAST === "toy" && G) { const hero = $("#hero"), acc = $("#acc"), dgch = $(".dgch"), dgp = $("#dgp"), filmBox = $("#hfilm");
+// 11 Dec audit: on a phone the flight crossed the words and buttons of the services while you scrolled, so there the characters simply stay in their tiles.
+if (CAST === "toy" && G && !PHONE()) { const hero = $("#hero"), acc = $("#acc"), dgch = $(".dgch"), dgp = $("#dgp"), filmBox = $("#hfilm");
   if (hero && acc && dgch) { const layer = document.createElement("div"); layer.className = "trav"; layer.setAttribute("aria-hidden", "true"); document.body.appendChild(layer);
     const FX = [.2, .405, .595, .82];   // where each character stands across the film frame
     const F = SVC.map((s, i) => { const im = new Image(); im.src = CH(s.k); im.alt = ""; im.draggable = false; layer.appendChild(im); const pn = $(`.pn[data-k="${s.k}"]`, acc), chat = $$("img", dgch)[i]; chat.loading = "eager";

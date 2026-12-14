@@ -79,3 +79,6 @@ html:not(.v4js) .v4-pt{display:none}html:not(.v4js) .v4-pk{grid-template-columns
   .v4-pa{margin:0 calc(-1*var(--gx));padding:28px var(--gx) 34px}
 }
 @media (prefers-reduced-motion:reduce){.v4 *,.v4 ::before,.v4 ::after{transition:none!important}}
+/* 11 Dec audit: on a phone the "pick a row" tabs wrap instead of running off the screen edge mid-word; with 3 tabs or fewer they no longer stretch down the whole panel */
+@media (max-width:760px){.v4-pt{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;column-gap:20px}.v4-pt button{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:44px;font-size:17px;text-align:left}}
+@media (min-width:761px){.v4-pt:not(:has(button:nth-child(4))) button{flex:0 0 auto;min-height:72px}}
