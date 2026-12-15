@@ -63,6 +63,8 @@
       E('cd', 81, 18, 32, .4, `<small>Ends in</small><b class="clock" data-cd="259200">72:00:00</b>`) +
       E('spike', 60, 74, 66, .8, `<small>Traffic</small><b data-n="+210%">+210%</b><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="100" d="M0 34 L14 33 L26 31 L38 30 L48 24 L56 6 L64 14 L74 20 L86 22 L100 21" fill="none" stroke="#D7000F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`) +
       K('rd', 'New followers', '+4.2K', '', 15, 84, 24, -6, 1.4),
+    'paid-advertising': () => E('mgr', 42, 40, 66, 0, `<small>Ad spend by platform</small>${['Google', 'Meta', 'TikTok & XHS', 'Marketplace'].map((l, j) => `<div class="mr"><span>${l}</span><i style="--j:${j};--v:${[78, 62, 48, 36][j]}%"></i></div>`).join('')}`) +
+      K('rd', 'Return on ad spend', '3.2×', '', 82, 22, 26, 6, 1.4) + K('w', 'Cost per lead', '−38%', 'linedown', 24, 84, 28, -5, 1.6) + K('kk', 'Leads', '+280%', 'barsup', 76, 82, 26, 5, 1.8),
     // creative & content
     'social-media-management': () => E('igrid', 38, 42, 58, 0, `<div class="ig-h"><i class="av"></i><i class="ln" style="--lw:40%"></i></div><div class="g9">${[...Array(9)].map((_, j) => `<i class="t t${j % 4}" style="--j:${j}"></i>`).join('')}</div>`) +
       K('w', 'Followers', '+4.2K', 'lineup', 82, 22, 28, 6, 1.4) + K('pk', 'Engagement', '5.8%', 'bars', 82, 56, 26, -5, 1.6) + K('rd', 'Posts a month', '24', '', 74, 86, 24, 4, 1.8),
@@ -94,17 +96,18 @@
   const T = new WeakMap();
   const num = (b, to) => { const m = /^([^\d]*)([\d.,]+)(.*)$/.exec(to); if (!m) return; const dec = (m[2].split('.')[1] || '').length, n = parseFloat(m[2].replace(/,/g, '')), t0 = performance.now(), dl = (+b.closest('[style*="--d"]')?.style.getPropertyValue('--d') || 0) * 1000 + 300;
     const f = (t) => { const k = Math.min(1, Math.max(0, (t - t0 - dl) / 1100)), e = 1 - Math.pow(1 - k, 3); b.textContent = m[1] + (n * e).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3]; if (k < 1 && b.isConnected) b._raf = requestAnimationFrame(f); }; cancelAnimationFrame(b._raf); b._raf = requestAnimationFrame(f); };
-  function play(sc) { stop(sc); sc.classList.add('play'); const tm = []; T.set(sc, tm);
-    if (RM.matches) { sc.classList.add('rm'); sc.querySelectorAll('.typ').forEach((t) => { t.textContent = t.dataset.type; }); sc.querySelectorAll('[data-c]').forEach((c) => { c.textContent = c.dataset.c; }); return; }
+  // 15 Dec: a scene that is not playing shows its finished picture (cards in place, charts drawn), so a frame is never an empty red square
+  const settle = (sc) => { sc.classList.remove('play'); sc.classList.add('rm'); sc.querySelectorAll('.typ').forEach((t) => { t.textContent = t.dataset.type; }); sc.querySelectorAll('[data-c]').forEach((c) => { c.textContent = c.dataset.c; }); sc.querySelectorAll('b[data-n]').forEach((b) => { cancelAnimationFrame(b._raf); b.textContent = b.dataset.n; }); };
+  function play(sc) { stop(sc); const tm = []; T.set(sc, tm); if (RM.matches) return; sc.classList.remove('rm'); sc.classList.add('play');
     sc.querySelectorAll('b[data-n]').forEach((b) => num(b, b.dataset.n));
     sc.querySelectorAll('.typ').forEach((t) => { const s = t.dataset.type; t.textContent = ''; [...s].forEach((_, j) => tm.push(setTimeout(() => { t.textContent = s.slice(0, j + 1); }, 350 + j * 45))); });
     sc.querySelectorAll('[data-c]').forEach((c) => { c.textContent = '0'; for (let j = 1; j <= +c.dataset.c; j++) tm.push(setTimeout(() => { c.textContent = j; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }, 900 + j * 650)); });
     sc.querySelectorAll('[data-cd]').forEach((c) => { let s = +c.dataset.cd; const tick = () => { s -= 1; const h = Math.floor(s / 3600), mm = Math.floor(s / 60) % 60, ss = s % 60; c.textContent = [h, mm, ss].map((x) => String(x).padStart(2, '0')).join(':'); }; tm.push(setInterval(tick, 1000)); }); }
-  function stop(sc) { (T.get(sc) || []).forEach((t) => { clearTimeout(t); clearInterval(t); }); sc.classList.remove('play', 'rm'); }
-  const all = [...document.querySelectorAll('.sc[data-scene]')]; all.forEach((sc) => { const f = S[sc.dataset.scene]; if (f) sc.querySelector('.sq').innerHTML = f(); });
+  function stop(sc) { (T.get(sc) || []).forEach((t) => { clearTimeout(t); clearInterval(t); }); settle(sc); }
+  const all = [...document.querySelectorAll('.sc[data-scene]')]; all.forEach((sc) => { const f = S[sc.dataset.scene]; if (f) sc.querySelector('.sq').innerHTML = f(); settle(sc); });
   const vis = new Set();
   const maybe = (sc) => { const f = sc.closest('.px-f'), on = !f || f.classList.contains('on');
-    if (vis.has(sc) && on) { clearTimeout(sc._off); if (!sc.classList.contains('play')) play(sc); } else if (sc.classList.contains('play')) { clearTimeout(sc._off); sc._off = setTimeout(() => stop(sc), vis.has(sc) ? 950 : 0); } };
+    if (vis.has(sc) && on) { clearTimeout(sc._off); if (!sc.classList.contains('play') && !sc._played) { sc._played = 1; play(sc); } } else if (sc.classList.contains('play')) { clearTimeout(sc._off); sc._off = setTimeout(() => { stop(sc); sc._played = 0; }, vis.has(sc) ? 950 : 0); } else if (!vis.has(sc)) sc._played = 0; };
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); maybe(e.target); }), { threshold: 0.3 });
   all.forEach((sc) => io.observe(sc));
   new MutationObserver(() => all.forEach(maybe)).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });

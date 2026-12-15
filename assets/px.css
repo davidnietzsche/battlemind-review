@@ -224,3 +224,28 @@
 .px-hero.scn .px-giant{right:auto;width:min(44vw,620px);font-size:min(calc(min(44vw,620px) / (var(--w) * .5)),15svh);line-height:.9;text-wrap:balance}
 .px-hero.scn .px-giant>span{display:inline}
 @media (max-width:760px){.px-hero.scn .px-giant{width:auto;right:20px;font-size:min(calc((100vw - 40px) / (var(--w) * .5)),11svh)}}
+.sq .mgr{padding:3.4cqw;border-radius:5cqw;background:#fff;color:#140306;box-shadow:0 3cqw 6cqw -2cqw rgba(30,0,3,.8)}
+.sq .mgr .mr{display:grid;grid-template-columns:26cqw 1fr;align-items:center;gap:2cqw;margin-top:2.6cqw;font:600 3cqw/1 var(--b,inherit)}
+.sq .mgr .mr i{height:4.4cqw;border-radius:1cqw;background:linear-gradient(90deg,#D7000F var(--v),#F3EFEA var(--v));transform:scaleX(0);transform-origin:left}
+.sc.play .mgr .mr i{animation:pxbarx .9s cubic-bezier(.2,.8,.2,1) calc(.5s + var(--j) * .18s) both}.sc.rm .mgr .mr i{transform:none}
+/* the service list now also carries the sub-services, as before */
+.px-kids{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-4px 0 0;padding:0 64px clamp(24px,3svh,36px) 0;font-weight:600}
+.px-kids a{color:inherit;text-decoration:underline;text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
+@media (max-width:760px){.px-kids{padding-right:0}.px-kids a{min-height:44px}}
+/* 15 Dec phone: the banner fits the first screen under the header: title, then the scene (or person), then the line and the button */
+@media (max-width:760px){
+  .px-hero{min-height:calc(100svh - 67px)}
+  .px-hero.scn{min-height:0;display:flex;flex-direction:column;gap:18px;padding:28px 20px 30px}
+  .px-hero.scn>*{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;translate:none!important}
+  .px-hero.scn .px-giant{width:auto;font-size:min(calc((100vw - 40px) / (var(--w) * .5)),18vw);line-height:.9}
+  .px-hero.scn .px-hs{width:100%;max-width:none;max-height:none;aspect-ratio:1/1;height:auto;margin:0}
+  .px-hero.scn .px-hl{max-width:none;padding:0;background:none}
+  .px-hero.scn .px-line{margin-bottom:14px}
+  .px-hero.scn .px-glow{position:absolute!important;inset:auto 0 0 auto!important}
+}
+.px-list{padding-bottom:clamp(36px,4vw,64px)}.px-list+section{padding-top:clamp(40px,4.4vw,72px)}
+@media (max-width:760px){.px-hero.scn .px-hs{width:min(100%,40svh)}}
+.px-giant .nb,.px-giant .nb span{display:inline!important}
+/* phone: the "sample numbers" note reads at 15px; long one-word titles ("MANAGEMENT") step down so they keep the margin */
+@media (max-width:760px){.px-note,.px-note.ph{font-size:15px!important}.px-n{overflow-wrap:break-word;font-size:clamp(30px,10vw,56px)}}
+@media (max-width:760px){.px-hero.scn .px-giant{font-size:min(calc((100vw - 40px) / (var(--w) * .58)),18vw)}}

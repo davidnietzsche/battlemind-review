@@ -93,3 +93,7 @@ body.sv2{--st:radial-gradient(62% 80% at 14% 0%,#EA1420 0%,rgba(234,20,32,0) 58%
 @media (max-width:760px){.sv2 .tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sv2 .tw :is(table,tbody,tr,td){display:block;width:auto;min-width:0}
   .sv2 .tw tr{padding:14px 0;border-bottom:1px solid rgba(14,15,18,.18)}.sv2 .tw td{padding:3px 0;border:0;font-size:16px}.sv2 .tw td:first-child{font-weight:700;font-size:18px;padding-bottom:6px}
   .sv2 .tw td[data-h]::before{content:attr(data-h) ": ";font-weight:600;color:#55585F}}
+/* 15 Dec: no 3D objects; the path steps line up on their numbers, the ad tile in the phone is a plain red product square */
+.s2-path li:not(:last-child)::after{top:18px}
+.scr .ad .adim{position:absolute;left:22%;top:22%;width:56%;height:56%;border-radius:12%;background:linear-gradient(150deg,#fff,#FFD6DA);box-shadow:0 8px 14px rgba(80,0,4,.35)}
+.s2-path li::after,.s2-path li:not(:last-child)::after{content:"";position:absolute;left:0;right:clamp(16px,2vw,32px);top:18px;height:2px;background:rgba(255,255,255,.75)}.s2-path li i{background:none;width:auto;height:auto;margin-bottom:36px;font-size:0}

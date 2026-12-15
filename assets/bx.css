@@ -94,3 +94,8 @@ body.bx{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--grid:linear-gra
 }
 @media (max-width:760px){body.bx .bx-sg li a{grid-template-columns:56px minmax(0,1fr) 44px!important;grid-template-areas:"i t g" "p p p"!important;padding:20px!important}}
 @media (max-width:760px){body.bx .bx-sg li a{align-items:center!important}body.bx .bx-sg li a>*{align-self:center!important}body.bx .bx-sg li a p{align-self:start!important}}
+/* 15 Dec: no 3D objects. Each service card opens with its own card animation (px.js scenes), the help cards are text only */
+.bx-sg .bx-sc{position:relative;display:block;width:100%;aspect-ratio:1;margin:0 0 clamp(12px,1.4vw,20px);border-radius:14px;overflow:hidden}
+.bx-sg .bx-sc .sc{border-radius:14px}.bx-hg li .n{margin-bottom:auto}
+@media (max-width:760px){.bx-sg .bx-sc{display:none}body.bx .bx-sg li a{grid-template-columns:minmax(0,1fr) 44px!important;grid-template-areas:"t g" "p p"!important}}
+.bx-hg li{min-height:0!important;justify-content:flex-start}.bx-hg li .n{margin-bottom:6px}.bx-help{padding-bottom:clamp(48px,5vw,80px)}
