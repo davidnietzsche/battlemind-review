@@ -18,33 +18,37 @@
       rows.forEach((row, i) => { const r = row.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh * 0.5); if (d < bd) { bd = d; best = i; } });
       show(L, best); } }
   const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  // 3. On a laptop screen the list holds in place, as the home page's services do (15 Dec): .pin in px.css. The section gets the height of the scroll it needs;
-  //    each name has a short hold in the middle of the window, then glides to the next one (smoothstep over the middle half of its step), and the frame follows the name.
-  const LEAD = .3, TAIL = .45, ss = (t) => t * t * (3 - 2 * t), nav = document.querySelector('header.nav');
-  function pinned(L) { const P = L._pin, v = (scrollY - P.y0) / P.step - LEAD, c = Math.max(0, Math.min(P.n - 1, v)), k = Math.min(P.n - 2, Math.floor(c)), f = c - k,
-      x = k + ss(Math.max(0, Math.min(1, (f - .35) / .5))), j = Math.min(P.n - 2, Math.floor(x)), y = P.cs[j] + (P.cs[j + 1] - P.cs[j]) * (x - j),
-      wh = P.win.clientHeight, oh = P.ol.offsetHeight, ty = Math.max(Math.min(0, wh - oh), Math.min(0, wh / 2 - y));
+  // 3. On a laptop screen the list holds in place, as the home page's services do (15 Dec): .pin in px.css. The section gets the height of the scroll it needs.
+  //    Even motion (15 Dec, David: "some are too fast, some too slow"): every name holds for the same scroll (HOLD), and each glide to the next name gets scroll in
+  //    proportion to how far the names travel (1.25px of scroll per px moved), so every glide peaks at the same speed, 1.2× the scroll. The active name always comes to
+  //    the line where the first one sits, so the list never stops short at either end. The next frame wipes up in step with the same glide, not on a clock.
+  const ss = (t) => t * t * (3 - 2 * t), nav = document.querySelector('header.nav');
+  function pinned(L) { const P = L._pin, s = scrollY - P.y0; let x = P.n - 1, e = 0;
+    for (let i = 0; i < P.n - 1; i++) { if (s < P.g[i]) { x = i; break; } if (s < P.g[i] + P.M[i]) { x = i; e = ss((s - P.g[i]) / P.M[i]); break; } }
+    const ty = -(P.cs[x] - P.cs[0]) - (e ? e * (P.cs[x + 1] - P.cs[x]) : 0), wh = P.win.clientHeight, oh = P.ol.offsetHeight;
     P.ol.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`;
-    P.win.style.setProperty('--mt', Math.min(22, -ty / wh * 100).toFixed(1) + '%'); P.win.style.setProperty('--mb', Math.min(22, Math.max(0, oh + ty - wh) / wh * 100).toFixed(1) + '%');
-    if (P.bar) P.bar.style.transform = `scaleX(${(c / (P.n - 1)).toFixed(4)})`;
-    show(L, Math.round(x)); }
+    P.win.style.setProperty('--mt', (Math.min(P.pad, -ty) / wh * 100).toFixed(1) + '%'); P.win.style.setProperty('--mb', Math.min(22, Math.max(0, oh + ty - wh) / wh * 100).toFixed(1) + '%');
+    P.fs.forEach((f, j) => { const v = j <= x ? 1 : j === x + 1 ? e : 0; f.style.clipPath = `inset(${((1 - v) * 100).toFixed(2)}% 0 0 0)`; f.classList.toggle('on', v > 0); });
+    if (P.bar) P.bar.style.transform = `scaleX(${Math.max(0, Math.min(1, s / P.R)).toFixed(4)})`;
+    const i = e >= .5 ? x + 1 : x; if (L._on !== i) { L._on = i; L.querySelectorAll('.px-row').forEach((r) => r.classList.toggle('on', +r.dataset.i === i)); } }
   function lay() { for (const L of lists) { const rows = [...L.querySelectorAll('.px-row')], ol = L.querySelector('.px-rows'), win = L.querySelector('.px-win');
       const want = !!win && !PH.matches && !RM.matches && rows.length > 1 && innerHeight >= 460;
-      L.classList.toggle('pin', want); L.style.height = ''; L._pin = null; if (ol) ol.style.transform = '';
-      if (!want) continue;
+      L.classList.toggle('pin', want); L.style.height = ''; L._pin = null; L._on = null; if (ol) ol.style.transform = ''; L.querySelectorAll('.px-f').forEach((f) => { f.style.clipPath = ''; });
+      if (!want) { L.querySelectorAll('.px-f').forEach((f) => f.classList.toggle('on', +f.dataset.i === 0)); continue; }
       const nh = Math.round(nav ? nav.getBoundingClientRect().height : 0); L.style.setProperty('--nh', nh + 'px'); win.scrollTop = 0;
-      const n = rows.length, step = Math.round(Math.max(240, Math.min(420, innerHeight * .45)));
-      L.style.height = Math.round(innerHeight - nh + (LEAD + n - 1 + TAIL) * step) + 'px';
-      L._pin = { n, step, ol, win, bar: L.querySelector('.px-bar'), y0: L.getBoundingClientRect().top + scrollY - nh, cs: rows.map((r) => r.offsetTop + r.offsetHeight / 2) }; }
+      const n = rows.length, cs = rows.map((r) => r.offsetTop + r.offsetHeight / 2), HOLD = Math.round(Math.max(120, Math.min(220, innerHeight * .22)));
+      const M = cs.slice(1).map((c, i) => Math.round(Math.max(120, (c - cs[i]) * 1.25))), g = []; let at = HOLD; M.forEach((m) => { g.push(at); at += m + HOLD; });
+      L.style.height = Math.round(innerHeight - nh + at) + 'px';
+      L._pin = { n, cs, M, g, R: at, ol, win, fs: [...L.querySelectorAll('.px-f')], pad: parseFloat(getComputedStyle(rows[0].querySelector('a')).paddingTop) * .9, bar: L.querySelector('.px-bar'), y0: L.getBoundingClientRect().top + scrollY - nh }; }
     go(); }
   for (const L of lists) L.querySelectorAll('.px-row').forEach((row) => {
     row.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || L._pin) return; hovered.set(L, +row.dataset.i); show(L, +row.dataset.i); });
     row.addEventListener('pointerleave', () => { hovered.set(L, null); go(); });
     // a name reached with the Tab key: the page scrolls to where that name holds, and the window never scrolls by itself
-    row.addEventListener('focusin', () => { const P = L._pin; if (P) { P.win.scrollTop = 0; scrollTo({ top: Math.round(P.y0 + (LEAD + +row.dataset.i + .1) * P.step), behavior: 'instant' }); } else show(L, +row.dataset.i); }); });
+    row.addEventListener('focusin', () => { const P = L._pin; if (P) { P.win.scrollTop = 0; const i = +row.dataset.i; scrollTo({ top: Math.round(P.y0 + (i ? P.g[i - 1] + P.M[i - 1] + 10 : 10)), behavior: 'instant' }); } else show(L, +row.dataset.i); }); });
   addEventListener('scroll', go, { passive: true }); addEventListener('resize', lay); addEventListener('load', lay); RM.addEventListener('change', lay); PH.addEventListener('change', lay);
   if (document.fonts) document.fonts.ready.then(lay); lay();
-  window.PX_PIN = () => lists.map((L) => L._pin && { n: L._pin.n, step: L._pin.step, y0: L._pin.y0, on: L._on });
+  window.PX_PIN = () => lists.map((L) => L._pin && { n: L._pin.n, M: L._pin.M, g: L._pin.g, y0: L._pin.y0, on: L._on });
 })();
 
 // ---- scenes (14 Dec, David: "请你认真生成合适的图片/视频/动画 ... 元素应该要和homepage 类似") ----

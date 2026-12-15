@@ -270,3 +270,4 @@
 .px-row:not(.on) .px-kids{color:var(--dim);transition:color .45s var(--ease)}
 .px-list.pin .px-row:last-child .px-kids{padding-bottom:clamp(28px,7svh,84px)}
 .px-list.pin .px-n{font-size:clamp(40px,min(6.2vw,11.5svh),108px)}
+.px-list.pin .px-f{transition:none}   /* the frame wipes with the scroll (px.js), not on a clock */
