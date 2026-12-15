@@ -309,3 +309,7 @@ body.v3 .prose img{margin:28px 0}
 @media (max-width:760px){.v3-contact .form p.sm{font-size:15px!important}}
 @media (max-width:760px){.v3-nums li.lg b{font-size:min(10.5vw,44px)!important;white-space:nowrap}   /* "RM300K → RM1.8M+" on one line */
   .v3-hero.plain.slim{min-height:min(26svh,220px)!important}}
+/* 15 Dec: the sixth bar "More details" holds the rest, each with its own heading */
+.v3-msec+.v3-msec{margin-top:clamp(28px,3vw,44px);padding-top:clamp(24px,2.6vw,36px);border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.v3-mh{margin:0 0 12px!important;font:800 clamp(20px,1.8vw,26px)/1.15 var(--h)!important;letter-spacing:-.02em;text-transform:uppercase}
+.v3-mlink{margin:0}.v3-mlink a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
