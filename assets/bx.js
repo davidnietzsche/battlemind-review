@@ -23,3 +23,8 @@
     if (bad) { e.preventDefault(); e.stopImmediatePropagation(); msg.textContent = 'Please fill in the highlighted answers.'; bad.focus(); return; }
     f.elements.company.value = f.elements.name.value.trim(); f.elements.message.value = $$('select[data-m]', f).map((s) => `${s.dataset.m}: ${s.value}`).join('. ') + '.'; }, true);
 })();
+
+// ---- the five icons under "How we can help" draw themselves in once, when the row is first seen (15 Dec). Without the script they are simply drawn.
+(() => { const row = document.querySelector('.bx-ic'); if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  row.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i)); row.classList.add('wait');
+  const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); void row.offsetWidth; row.classList.add('seen'); row.classList.remove('wait'); }, { threshold: .35 }); io.observe(row); })();
