@@ -33,12 +33,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing.laptop.jpg",
    "w": 1080,
-   "h": 7972
+   "h": 7654
   },
   "phone": {
    "src": "shots/services__performance-marketing.phone.jpg",
    "w": 585,
-   "h": 16120
+   "h": 16006
   }
  },
  {
@@ -257,7 +257,7 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__website-and-e-commerce-development.laptop.jpg",
    "w": 1080,
-   "h": 8228
+   "h": 8250
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__website-and-e-commerce-development.phone.jpg",
@@ -271,7 +271,7 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__app-development.laptop.jpg",
    "w": 1080,
-   "h": 7266
+   "h": 7288
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__app-development.phone.jpg",
@@ -285,7 +285,7 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__hosting-and-maintenance.laptop.jpg",
    "w": 1080,
-   "h": 6996
+   "h": 7018
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__hosting-and-maintenance.phone.jpg",
@@ -299,7 +299,7 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__ai-chatbot.laptop.jpg",
    "w": 1080,
-   "h": 8118
+   "h": 8140
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__ai-chatbot.phone.jpg",
@@ -313,7 +313,7 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__loyalty-and-retention.laptop.jpg",
    "w": 1080,
-   "h": 7434
+   "h": 7458
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__loyalty-and-retention.phone.jpg",
@@ -383,7 +383,7 @@
   "laptop": {
    "src": "shots/work__care-concierge.laptop.jpg",
    "w": 1080,
-   "h": 3228
+   "h": 3172
   },
   "phone": {
    "src": "shots/work__care-concierge.phone.jpg",
@@ -411,7 +411,7 @@
   "laptop": {
    "src": "shots/work__lalaport-bbcc.laptop.jpg",
    "w": 1080,
-   "h": 3004
+   "h": 2948
   },
   "phone": {
    "src": "shots/work__lalaport-bbcc.phone.jpg",
