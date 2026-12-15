@@ -58,6 +58,25 @@ body.notes #notes{transform:none}
 @media (max-width:820px){:root{--side:0px}#layers{width:min(300px,86vw);transform:translateX(-100%);transition:transform .2s;z-index:25;box-shadow:10px 0 30px rgba(0,0,0,.5)}body.lay #layers{transform:none}
   #top .ttl,#help,.lbl{display:none}#top .logo{margin-right:auto}#notes{width:100%}#mini{display:none}.fl b{max-width:200px}}
 @media (min-width:821px){#bLayers{display:none}}
+
+/* the page panel: click a page on the board and it opens here, whole length, scrolling like a website, with comments on it */
+:root{--det:0px}body.det{--det:min(660px,48vw)}
+#vp,#ov{right:var(--det)}
+#detail{position:fixed;right:0;top:44px;bottom:0;width:var(--det);z-index:14;display:none;flex-direction:column;background:#141414;border-left:1px solid var(--line)}
+body.det #detail{display:flex}
+#detail .dh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#detail .dt{flex:1;min-width:0}#detail .dt b{display:block;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#detail .dt span{color:var(--mute);font-size:12px}
+#detail .dh a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+#detail .dh button{width:32px;height:32px;border:0;border-radius:6px;background:var(--panel2);font-size:18px;line-height:1}
+#detail .dtabs{display:flex;gap:4px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#detail .dtabs button{height:32px;padding:0 14px;border:0;border-radius:6px;background:var(--panel2);font-weight:600}#detail .dtabs button[aria-pressed=true]{background:#fff;color:#111}
+#detail .dtabs #dCm{margin-left:auto}#detail .dtabs #dCm[aria-pressed=true]{background:var(--red);color:#fff}
+#dNotes{max-height:28%;overflow:auto;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}#dNotes:empty{display:none}
+#dNotes .nt{margin:8px 0}
+#dBody{flex:1;overflow:auto;padding:16px;overscroll-behavior:contain}
+#dIm{position:relative;margin:0 auto;background:#fff;box-shadow:0 2px 20px rgba(0,0,0,.6)}#dIm img{display:block;width:100%;height:auto}
+#dIm.cm{cursor:crosshair}#dIm .pin{transform:none}
+@media (max-width:820px){body.det{--det:100vw}#detail{z-index:26}}
 </style></head>
 <body>
 <header id="top">
@@ -72,14 +91,17 @@ body.notes #notes{transform:none}
 <div id="vp"><div id="world"></div></div>
 <div id="ov"></div>
 <canvas id="mini" width="180" height="140" aria-label="Map of the board"></canvas>
-<div id="help">Scroll to move · Pinch or ⌘/Ctrl + scroll to zoom · Drag to pan · Double-click a page to zoom to it</div>
+<div id="help">Click a page to open it in full on the right · Scroll to move · Pinch or ⌘/Ctrl + scroll to zoom · Drag to pan</div>
 <aside id="notes" aria-label="Comments"><h3>Comments</h3><div id="nl"></div>
   <div class="acts"><button class="pri" id="sWa">Send on WhatsApp</button><button id="sMail">Send by email</button><button id="sCopy">Copy all</button><button id="sFile">Save / load file</button></div></aside>
+<aside id="detail" aria-label="Page"><div class="dh"><div class="dt"><b id="dTitle"></b><span id="dPath"></span></div><a id="dOpen" target="_blank" rel="noopener">Open page ↗</a><button id="dClose" title="Close (Esc)" aria-label="Close">×</button></div>
+<div class="dtabs"><button data-k="laptop" aria-pressed="true">Laptop</button><button data-k="phone" aria-pressed="false">Phone</button><button id="dCm" aria-pressed="false">✎ Comment</button></div>
+<div id="dNotes"></div><div id="dBody"><div id="dIm"><img id="dImg" alt=""></div></div></aside>
 <div id="hint">Click anywhere on a screen to leave a comment · Esc to stop</div><div id="toast"></div><input type="file" id="fileIn" accept="application/json" hidden>
 <script>
 (async () => {
   const SITE = '../', KEY = 'bm-canvas-comments', NAMEKEY = 'bm-canvas-name';
-  const S = await (await fetch('screens.json')).json();
+  const S = await (await fetch('screens.json?v=3', { cache: 'no-cache' })).json();
   const $ = (s) => document.querySelector(s), vp = $('#vp'), world = $('#world'), ov = $('#ov');
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const GROUPS = [['Home', (p) => p === '/'], ['Services', (p) => p === '/services'], ['Performance Marketing', (p) => p.startsWith('/services/performance-marketing')],
@@ -134,7 +156,7 @@ body.notes #notes{transform:none}
     if (pinch && pts.size === 2) { const [a, c] = [...pts.values()]; zoomAt(pinch.z * Math.hypot(a.x - c.x, a.y - c.y) / pinch.d, (a.x + c.x) / 2 - r.left, (a.y + c.y) / 2 - r.top); return; }
     if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; vp.classList.add('pan'); } if (drag.moved) { cx = drag.cx + dx; cy = drag.cy + dy; apply(); } });
   const end = (e) => { const d = drag; pts.delete(e.pointerId); if (pts.size < 2) pinch = null; drag = null; vp.classList.remove('pan', 'down');
-    if (d && !d.moved && e.type === 'pointerup') { if (document.body.classList.contains('cm')) placeAt(e.clientX, e.clientY); else { const hit = boardAt(e.clientX, e.clientY); select(hit ? hit.b : null); } } };
+    if (d && !d.moved && e.type === 'pointerup') { if (document.body.classList.contains('cm')) placeAt(e.clientX, e.clientY); else { const hit = boardAt(e.clientX, e.clientY); select(hit ? hit.b : null); if (hit) openDetail(hit.b, hit.f.kind); } } };
   vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
   vp.addEventListener('dblclick', (e) => { const hit = boardAt(e.clientX, e.clientY); if (hit) { select(hit.b); zoomTo(hit.b); } });
   addEventListener('resize', apply);
@@ -142,7 +164,7 @@ body.notes #notes{transform:none}
     if (e.shiftKey && e.code === 'Digit1') fitAll(); else if (e.shiftKey && e.code === 'Digit2') { if (sel) zoomTo(sel); } else if (e.shiftKey && e.code === 'Digit0') zoomAt(1, c.x, c.y);
     else if (e.key === '+' || e.key === '=') zoomAt(z * 1.5, c.x, c.y); else if (e.key === '-' || e.key === '_') zoomAt(z / 1.5, c.x, c.y);
     else if (e.key.toLowerCase() === 'c' && !e.metaKey && !e.ctrlKey) setCm(!document.body.classList.contains('cm'));
-    else if (e.key === 'Escape') { setCm(false); closePop(); select(null); }
+    else if (e.key === 'Escape') { if (pop) closePop(); else if (document.body.classList.contains('cm')) setCm(false); else if (document.body.classList.contains('det')) closeDetail(); else select(null); }
     else if ((e.key === 'ArrowRight' || e.key.toLowerCase() === 'n') && sel) { const i = boards.indexOf(sel); if (boards[i + 1]) { select(boards[i + 1]); zoomTo(boards[i + 1]); } e.preventDefault(); }
     else if ((e.key === 'ArrowLeft' || e.key.toLowerCase() === 'p') && sel) { const i = boards.indexOf(sel); if (boards[i - 1]) { select(boards[i - 1]); zoomTo(boards[i - 1]); } e.preventDefault(); } });
   const zm = $('#zmenu'); $('#zoom').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); zm.style.left = Math.min(innerWidth - 210, r.left) + 'px'; zm.style.display = zm.style.display === 'block' ? 'none' : 'block'; };
@@ -152,7 +174,7 @@ body.notes #notes{transform:none}
   // layers
   $('#layers').innerHTML = `<h3>Pages</h3>` + groups.map((g, gi) => `<button class="sg" data-g="${gi}">${esc(g.name)}</button>` + g.items.map((s) => `<button class="it" data-path="${esc(s.path)}"><span>${esc(s.title)}</span><em hidden></em></button>`).join('')).join('');
   $('#layers').addEventListener('click', (e) => { const it = e.target.closest('.it'), sg = e.target.closest('.sg');
-    if (it) { const b = boards.find((x) => x.s.path === it.dataset.path); select(b); zoomTo(b); if (innerWidth <= 820) { document.body.classList.remove('lay'); $('#bLayers').setAttribute('aria-pressed', 'false'); } }
+    if (it) { const b = boards.find((x) => x.s.path === it.dataset.path); select(b); zoomTo(b); openDetail(b, innerWidth <= 820 ? 'phone' : 'laptop'); if (innerWidth <= 820) { document.body.classList.remove('lay'); $('#bLayers').setAttribute('aria-pressed', 'false'); } }
     if (sg) { const g = groups[+sg.dataset.g], bs = boards.filter((b) => b.g === g), x0 = bs[0].x, x1 = bs.at(-1).x + bs.at(-1).w, h = Math.min(4000, Math.max(...bs.map((b) => b.h))); fitBox(x0, g.y, x1 - x0, h, 40, true); if (innerWidth <= 820) document.body.classList.remove('lay'); } });
   $('#layers').addEventListener('pointerover', (e) => { const it = e.target.closest('.it'); boards.forEach((b) => hoverB(b, !!it && b.s.path === it.dataset.path)); });
   $('#layers').addEventListener('pointerleave', () => boards.forEach((b) => hoverB(b, false)));
@@ -173,6 +195,7 @@ body.notes #notes{transform:none}
   function render() { document.querySelectorAll('.pin').forEach((p) => p.remove());
     notes.forEach((n, i) => { const b = boards.find((x) => x.s.path === n.path); if (!b) return; const f = b.frames.find((q) => q.kind === n.kind), p = document.createElement('div'); p.className = 'pin' + (n.done ? ' done' : ''); p.dataset.id = n.id;
       p.style.left = n.x + '%'; p.style.top = n.y + '%'; p.textContent = i + 1; p.title = n.text; p.addEventListener('pointerdown', (e) => e.stopPropagation()); p.onclick = (e) => { e.stopPropagation(); openNote(n, p); }; f.el.append(p); });
+    if (det) drawDetailPins();
     $('#nCount').textContent = notes.filter((n) => !n.done).length;
     $('#nl').innerHTML = notes.length ? notes.map((n, i) => `<div class="nt${n.done ? ' done' : ''}" data-id="${n.id}"><div class="h"><i>${i + 1}</i>${esc(where(n))}${n.name ? ' · ' + esc(n.name) : ''}</div><p>${esc(n.text)}</p></div>`).join('') : '<p style="color:var(--mute);padding:8px 4px">No comments yet. Press ✎ Comment, then click anywhere on a screen.</p>';
     document.querySelectorAll('#layers .it').forEach((it) => { const k = notes.filter((n) => n.path === it.dataset.path && !n.done).length, em = it.querySelector('em'); em.hidden = !k; em.textContent = k; }); apply(); }
@@ -180,7 +203,8 @@ body.notes #notes{transform:none}
     z = .6; cx = vw() / 2 - (f.x + f.w * n.x / 100) * z; cy = vh() / 2 - (f.y + f.h * n.y / 100) * z; select(b); apply(); const p = document.querySelector(`.pin[data-id="${n.id}"]`); if (p) { p.classList.add('hl'); setTimeout(() => p.classList.remove('hl'), 1600); } });
   let pop = null; const closePop = () => { if (pop) pop.remove(); pop = null; };
   const showPop = (html, px, py) => { closePop(); pop = document.createElement('div'); pop.className = 'pop'; pop.innerHTML = html; document.body.append(pop); const r = pop.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, px + 10)) + 'px'; pop.style.top = Math.max(52, Math.min(innerHeight - r.height - 8, py + 10)) + 'px'; return pop; };
-  function placeAt(px, py) { const hit = boardAt(px, py); if (!hit) { toast('Click on a screen to comment'); return; } const { b, f, wx, wy } = hit, x = (wx - f.x) / f.w * 100, yy = (wy - f.y) / f.h * 100, path = b.s.path, kind = f.kind;
+  function placeAt(px, py) { const hit = boardAt(px, py); if (!hit) { toast('Click on a screen to comment'); return; } const { b, f, wx, wy } = hit; addNote(b.s.path, f.kind, (wx - f.x) / f.w * 100, (wy - f.y) / f.h * 100, px, py); }
+  function addNote(path, kind, x, yy, px, py) {
     const p = showPop(`<div class="who">${esc(where({ path, kind, y: yy }))}</div><input id="pn" placeholder="Your name" value="${esc(localStorage.getItem(NAMEKEY) || '')}" autocomplete="name"><textarea id="pt" placeholder="What should change here?"></textarea><div class="row"><button id="pc">Cancel</button><button class="pri" id="ps">Add comment</button></div>`, px, py);
     p.querySelector(localStorage.getItem(NAMEKEY) ? '#pt' : '#pn').focus(); p.querySelector('#pc').onclick = closePop;
     p.querySelector('#ps').onclick = () => { const t = p.querySelector('#pt').value.trim(), nm = p.querySelector('#pn').value.trim(); if (!t) return p.querySelector('#pt').focus(); if (nm) localStorage.setItem(NAMEKEY, nm);
@@ -197,9 +221,26 @@ body.notes #notes{transform:none}
   $('#sFile').onclick = () => { const p = showPop(`<div class="who">Pins included, so someone else can load them onto their board</div><div class="row" style="justify-content:stretch"><button class="pri" id="fx" style="flex:1">Save comments file</button><button id="fl" style="flex:1">Load a file</button></div>`, innerWidth - 340, 90);
     p.querySelector('#fx').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(notes, null, 1)], { type: 'application/json' })); a.download = 'battle-mind-comments.json'; a.click(); closePop(); }; p.querySelector('#fl').onclick = () => $('#fileIn').click(); };
   $('#fileIn').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const add = JSON.parse(await f.text()); let k = 0; for (const n of add) if (n && n.id && !notes.some((x) => x.id === n.id) && S.some((s) => s.path === n.path)) { notes.push(n); k++; } save(); toast(k + ' comments loaded'); } catch { toast('That is not a comments file'); } closePop(); e.target.value = ''; };
+  // ---- the page panel ----
+  let det = null; const dIm = $('#dIm'), dImg = $('#dImg');
+  function openDetail(b, kind = 'laptop') { det = { b, kind }; document.body.classList.add('det'); $('#dTitle').textContent = b.s.title; $('#dPath').textContent = b.s.path; $('#dOpen').href = b.live;
+    document.querySelectorAll('#detail .dtabs [data-k]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.k === kind)));
+    dIm.style.width = kind === 'phone' ? 'min(100%, 390px)' : '100%'; dImg.src = b.s[kind].src; dImg.alt = `${b.s.title} on a ${kind}`; $('#dBody').scrollTop = 0; drawDetailPins(); apply(); }
+  function closeDetail() { det = null; document.body.classList.remove('det'); setDcm(false); apply(); }
+  function drawDetailPins() { dIm.querySelectorAll('.pin').forEach((p) => p.remove()); if (!det) return;
+    notes.forEach((n, i) => { if (n.path !== det.b.s.path || n.kind !== det.kind) return; const p = document.createElement('div'); p.className = 'pin' + (n.done ? ' done' : ''); p.dataset.id = n.id; p.style.left = n.x + '%'; p.style.top = n.y + '%'; p.textContent = i + 1; p.title = n.text; p.onclick = (e) => { e.stopPropagation(); openNote(n, p); }; dIm.append(p); });
+    const mine = notes.map((n, i) => [n, i]).filter(([n]) => n.path === det.b.s.path);
+    $('#dNotes').innerHTML = mine.map(([n, i]) => `<div class="nt${n.done ? ' done' : ''}" data-id="${n.id}"><div class="h"><i>${i + 1}</i>${n.kind} · ${Math.round(n.y)}% down${n.name ? ' · ' + esc(n.name) : ''}</div><p>${esc(n.text)}</p></div>`).join(''); }
+  $('#dNotes').addEventListener('click', (e) => { const d = e.target.closest('.nt'); if (!d) return; const n = notes.find((x) => x.id === d.dataset.id); if (n.kind !== det.kind) openDetail(det.b, n.kind);
+    const go = () => { const p = dIm.querySelector(`.pin[data-id="${n.id}"]`); if (!p) return; $('#dBody').scrollTop = p.offsetTop - $('#dBody').clientHeight / 2; p.classList.add('hl'); setTimeout(() => p.classList.remove('hl'), 1600); }; dImg.complete ? go() : (dImg.onload = go); });
+  document.querySelectorAll('#detail .dtabs [data-k]').forEach((t) => (t.onclick = () => det && openDetail(det.b, t.dataset.k)));
+  $('#dClose').onclick = closeDetail;
+  const setDcm = (on) => { $('#dCm').setAttribute('aria-pressed', String(on)); dIm.classList.toggle('cm', on); }; $('#dCm').onclick = () => setDcm($('#dCm').getAttribute('aria-pressed') !== 'true');
+  dIm.addEventListener('click', (e) => { if (!det || e.target.closest('.pin')) return; if ($('#dCm').getAttribute('aria-pressed') !== 'true' && !document.body.classList.contains('cm')) { toast('Press ✎ Comment first, then click where the comment goes'); return; }
+    const r = dImg.getBoundingClientRect(); addNote(det.b.s.path, det.kind, (e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100, e.clientX, e.clientY); });
   // start: the page in the link, otherwise the top of the board at a readable size
   render(); const m = /#p=([^&]+)/.exec(location.hash), b0 = m && boards.find((b) => b.s.path === decodeURIComponent(m[1]));
-  if (b0) { select(b0); zoomTo(b0); } else { z = Math.min(.3, (vw() - 100) / (boards[0].w + BG + boards[1].w)); cx = 50; cy = 80; apply(); }
+  if (b0) { select(b0); zoomTo(b0); openDetail(b0, innerWidth <= 820 ? 'phone' : 'laptop'); } else { z = Math.min(.3, (vw() - 100) / (boards[0].w + BG + boards[1].w)); cx = 50; cy = 80; apply(); }
 })();
 </script>
 </body></html>
