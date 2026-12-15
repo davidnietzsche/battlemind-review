@@ -64,3 +64,11 @@ th{font:600 12px var(--b);letter-spacing:.1em}
 /* the long Resources card goes last and full width, its articles in columns */
 .smap .card:has(a[href="/resources/blog"]){grid-column:1/-1;order:9}
 @media (min-width:761px){.smap .card:has(a[href="/resources/blog"]) li ul{columns:3;column-gap:32px}.smap .card:has(a[href="/resources/blog"]) li li{break-inside:avoid}}
+/* 14 Dec audit: the sitemap was white rounded cards of very different heights with holes between them (and cards are off-brand).
+   Now flat columns on the page: Services runs down the first column, the short sections stack in the other two, the blog spans the bottom. */
+@media (min-width:900px){.smap{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,4vw,64px);row-gap:clamp(36px,4vw,56px);grid-auto-flow:row dense}
+  .smap .card:has(a[href="/services"]){grid-row:span 3}}
+.smap .card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.smap .card h2{padding-bottom:12px;border-bottom:3px solid var(--ink,#0E0F12);margin-bottom:0!important}
+.smap li li a{color:#2A2E35}
+.smap li a{font-size:16px}.smap li li a{font-size:15px}

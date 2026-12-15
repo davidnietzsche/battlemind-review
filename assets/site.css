@@ -76,3 +76,26 @@ code.m{font:600 11px var(--b);padding:3px 7px;border-radius:6px;background:var(-
   .nav nav>ul{flex-direction:column;gap:0;font-size:18px}.nav nav li ul{position:static;opacity:1;visibility:visible;translate:none;border:0;box-shadow:none;padding:0 0 8px 14px;min-width:0}.nav nav li ul a{padding:6px 0;font-size:15px;color:var(--grey)}
   .grid3,.grid4,.form{grid-template-columns:minmax(0,1fr)}.moves li{grid-template-columns:84px 1fr}.beat{grid-template-columns:44px 1fr}.fg{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* 14 Dec: the site's own dropdown (site.js). As wide as its field, opens below it (above if there is no room), no fade: it unrolls. */
+.dd{position:relative;min-width:0}
+.dd>select{position:absolute!important;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.dd-b{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;margin:0;padding:0 16px;box-sizing:border-box;border:0;border-radius:var(--fr,0);background:#fff;color:#0E0F12;box-shadow:inset 0 0 0 1.5px rgba(14,15,18,.42);font:400 16px/1.2 var(--b);text-align:left;cursor:pointer}
+.dd-b span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dd-b.ph span{color:#6B6F76}
+.dd-b i{flex:none;width:9px;height:9px;margin:-5px 2px 0 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;transition:rotate .2s,margin .2s}
+.dd.open .dd-b i{rotate:225deg;margin-top:5px}
+.dd-b:hover{box-shadow:inset 0 0 0 1.5px #0E0F12}.dd-b:focus-visible,.dd.open .dd-b{outline:0;box-shadow:inset 0 0 0 2px #D7000F}
+.dd-l{display:none;position:absolute;z-index:40;left:0;right:auto;min-width:100%;width:max-content;max-width:min(440px,calc(100vw - 40px));box-sizing:border-box;top:calc(100% + 6px);margin:0;padding:6px 0;list-style:none;max-height:320px;overflow:auto;background:#fff;border-radius:var(--fr,0);box-shadow:0 0 0 1.5px #0E0F12,0 22px 44px -18px rgba(20,3,6,.5);outline:0}
+.dd.up .dd-l{top:auto;bottom:calc(100% + 6px)}
+.dd.open .dd-l{display:block;animation:ddin .16s cubic-bezier(.2,.7,.1,1)}.dd.up.open .dd-l{animation-name:ddup}
+@keyframes ddin{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}@keyframes ddup{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.dd-l li{position:relative;display:flex;align-items:center;min-height:46px;padding:11px 44px 11px 16px;box-sizing:border-box;font:400 16px/1.25 var(--b);color:#0E0F12;cursor:pointer}
+.dd-l li.act{background:#F3EFEA}
+.dd-l li[aria-selected=true]{color:#D7000F;font-weight:600}
+.dd-l li[aria-selected=true]::after{content:"";position:absolute;right:20px;top:50%;width:5px;height:10px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg}
+@media (prefers-reduced-motion:reduce){.dd.open .dd-l{animation:none}.dd-b i{transition:none}}
+.bx-form .dd{--fr:27px}.bx-form .dd-b{min-height:54px;padding:0 20px;box-shadow:none;font:500 16px/1 var(--b)}.bx-form .dd-l{--fr:18px}.bx-form .dd-b:focus-visible,.bx-form .dd.open .dd-b{box-shadow:0 0 0 3px #0E0F12}
+.dd-l:focus,.dd-l:focus-visible{outline:none!important;box-shadow:0 0 0 1.5px #0E0F12,0 22px 44px -18px rgba(20,3,6,.5)!important}
+body .dd-b:focus-visible,body.v3 .dd-b:focus-visible{outline:none}
+.form .msg:empty,.bx-form .msg:empty{display:none}   /* 14 Dec: the empty "sent" line left a band under the button */
+.nb{white-space:nowrap}

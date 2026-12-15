@@ -25,3 +25,38 @@
     } catch { msg.textContent = 'That did not send. Check your connection and try again.'; }
     btn.disabled = false; });
 })();
+
+// 14 Dec, David: "why this drop down looks like shit, make sure all elements are aligned". On a computer the browser's own menu (grey, a
+// tick, rounded, wider than the field) is replaced by one in the site's look: as wide as the field, square, red for the chosen line.
+// The real <select> stays in the form (hidden) and gets every change, so sending, labels and autofill keep working. Phones keep their
+// own picker, which is the better one there. Keys: arrows, Home/End, Enter/Space, Escape, Tab, and typing a letter jumps to it.
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const all = []; let n = 0;
+  document.querySelectorAll('form select:not([multiple])').forEach((sel) => {
+    const id = 'dd' + n++, w = document.createElement('div'), b = document.createElement('button'), ul = document.createElement('ul');
+    w.className = 'dd'; sel.parentNode.insertBefore(w, sel); w.append(sel, b, ul); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    b.type = 'button'; b.className = 'dd-b'; b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
+    const lab = sel.closest('label'); if (lab) { const t = [...lab.childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent.trim()).join(' ').trim(); if (t) b.setAttribute('aria-label', t); }
+    b.innerHTML = '<span></span><i aria-hidden="true"></i>'; ul.id = id; ul.className = 'dd-l'; ul.setAttribute('role', 'listbox'); ul.tabIndex = -1;
+    const opts = [...sel.options]; ul.innerHTML = opts.map((o, i) => `<li role="option" id="${id}-${i}" data-i="${i}">${o.textContent.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</li>`).join('');
+    const lis = [...ul.children]; let act = 0;
+    const paint = () => { const i = sel.selectedIndex < 0 ? 0 : sel.selectedIndex; b.firstChild.textContent = opts[i] ? opts[i].textContent : ''; b.classList.toggle('ph', !sel.value && /…$/.test(b.firstChild.textContent)); lis.forEach((li, k) => li.setAttribute('aria-selected', String(k === i))); };
+    const mark = (i) => { act = Math.max(0, Math.min(lis.length - 1, i)); lis.forEach((li, k) => li.classList.toggle('act', k === act)); ul.setAttribute('aria-activedescendant', lis[act].id); lis[act].scrollIntoView({ block: 'nearest' }); };
+    const open = () => { all.forEach((c) => c !== close && c()); w.classList.remove('up'); w.classList.add('open'); const r = b.getBoundingClientRect(), lh = ul.offsetHeight + 12; w.classList.toggle('up', innerHeight - r.bottom < lh && r.top > innerHeight - r.bottom); b.setAttribute('aria-expanded', 'true'); mark(sel.selectedIndex < 0 ? 0 : sel.selectedIndex); ul.focus({ preventScroll: true }); };
+    const close = (focus) => { if (!w.classList.contains('open')) return; w.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); if (focus) b.focus({ preventScroll: true }); };
+    const pick = (i) => { if (sel.selectedIndex !== i) { sel.selectedIndex = i; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); } paint(); close(true); };
+    all.push(close);
+    b.addEventListener('click', () => (w.classList.contains('open') ? close(true) : open()));
+    b.addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); } });
+    ul.addEventListener('keydown', (e) => { const k = e.key;
+      if (k === 'ArrowDown') mark(act + 1); else if (k === 'ArrowUp') mark(act - 1); else if (k === 'Home') mark(0); else if (k === 'End') mark(lis.length - 1);
+      else if (k === 'Enter' || k === ' ') pick(act); else if (k === 'Escape') close(true); else if (k === 'Tab') { close(false); return; }
+      else if (k.length === 1) { const s = k.toLowerCase(), j = lis.findIndex((li, x) => x > act && li.textContent.toLowerCase().startsWith(s)), j0 = lis.findIndex((li) => li.textContent.toLowerCase().startsWith(s)); if (j >= 0 || j0 >= 0) mark(j >= 0 ? j : j0); else return; } else return; e.preventDefault(); });
+    ul.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li && +li.dataset.i !== act) mark(+li.dataset.i); });
+    ul.addEventListener('mousedown', (e) => e.preventDefault()); ul.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) pick(+li.dataset.i); });
+    ul.addEventListener('focusout', (e) => { if (!w.contains(e.relatedTarget)) close(false); });
+    sel.addEventListener('focus', () => b.focus()); sel.addEventListener('change', paint); sel.form && sel.form.addEventListener('reset', () => setTimeout(paint));
+    paint(); });
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.dd')) all.forEach((c) => c(false)); });
+})();

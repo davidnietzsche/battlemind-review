@@ -101,3 +101,5 @@ a.cci:hover{transform:translateY(-3px)}.cci b{font:600 12px/1 var(--b);letter-sp
 
 /* the text taken out of a banner, closed, near the end of the page */
 .sec.hmore{padding:clamp(20px,2.4vw,36px) 0}.hmore .fq details{border:0}.hmore .fq details p:last-child{margin-bottom:8px}
+/* 14 Dec audit: on a phone the four goals sat 3 + 1 ("Brand awareness" alone). Two even columns instead. */
+@media (max-width:600px){.gbr .chips2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.gbr .chips2 button{width:100%;padding-inline:10px}}

@@ -206,7 +206,8 @@ body.bx :is(.bx-th span,.bx-form label,.bx-tr span){font-family:var(--b)!importa
 .v3-more button{border-radius:999px;padding:0 32px;transition:background .25s,transform .25s var(--ease)}.v3-more button:hover{transform:translateY(-2px)}.v3-more button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}   /* an action is a pill everywhere; bars stay square */
 html[data-mat="pro"] .v3-more button{border-radius:0}
 /* an odd case out takes the whole row (8 Dec: seven cases on the review link) */
-.v3-wins.mosaic .v3-win:last-child:nth-child(odd){grid-column:1/-1}
+/* 14 Dec audit: an odd count used to leave the last case alone across 1440px, its 840px picture blown up. The last three now share a row. */
+.v3-wins.mosaic:has(>.v3-win:nth-child(3)):has(>.v3-win:last-child:nth-child(odd)) .v3-win:nth-last-child(-n+3){grid-column:span 4}.v3-wins.mosaic .v3-win:only-child{grid-column:1/-1}
 /* ---- 11 Dec audit: blog posts ---- */
 .pmeta{margin-top:clamp(18px,2vw,28px)}.pmeta p{display:flex;flex-wrap:wrap;gap:6px 12px;font:600 14px/1.4 var(--b);letter-spacing:.02em;color:#5A5C63}.pmeta i{font-style:normal;color:var(--red)}
 /* the cover is shown whole, inside the reading column, so words drawn into a cover picture are never cut off */
@@ -246,10 +247,65 @@ body.v3 .prose img{display:block;width:100%;height:auto;max-height:72vh;object-f
 .mq-tr li{flex:none;width:clamp(290px,30vw,460px);padding:0 clamp(26px,2.6vw,44px);border-left:1px solid rgba(255,255,255,.3);display:flex;flex-direction:column;outline:none}
 .mq-tr li:focus-visible{outline:3px solid #fff;outline-offset:6px}
 .mq-st{margin:0 0 12px;font-size:17px;letter-spacing:.16em}
-.mq-pl{margin:0;font:700 clamp(30px,2.7vw,46px)/.98 "Oswald","Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere}
+.mq-pl{margin:0;font:700 clamp(30px,2.7vw,46px)/.98 "Oswald","Barlow Condensed",Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
 .v3-mq blockquote{margin:18px 0 0;padding:0;border:0;font:400 16px/1.5 var(--b);color:rgba(255,255,255,.86);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .mq-tr li:hover blockquote,.mq-tr li:focus blockquote,.mq-tr li:focus-within blockquote{-webkit-line-clamp:unset;display:block}
 .mq-who{display:flex;align-items:center;gap:12px;margin:auto 0 0;padding-top:22px;font:400 14px/1.35 var(--b)}.mq-who img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}.mq-who b{display:block;font-weight:700;font-size:15px}
 @media (max-width:760px){.mq-tr li{width:78vw}.mq-pl{font-size:30px}.mq-row{--sp:calc(var(--n) * 7s)}}
 @media (prefers-reduced-motion:reduce){.mq-tr{animation:none}.mq-row{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gx)}.mq-tr[aria-hidden]{display:none}.mq-tr li{scroll-snap-align:start}}
 @media (min-width:1001px) and (max-width:1180px){.v3-contact .form{grid-template-columns:minmax(0,1fr)}}   /* 14 Dec: a narrow form column keeps one field per row */
+
+/* 14 Dec, David: "make sure all elements are aligned ... mobile optimised". The contact form on one grid: every field 52px tall with 16px
+   inside, labels 6px above, rows 18px apart; the four goals are square tiles on the same columns as the fields (4 across = the two field
+   columns split in half; 2 across when the form is one column), same height and border as a field. The arrow on a phone's own select is
+   back (a rule with :is(input:not()) out-ranked it). */
+.v3-contact .form{row-gap:18px;column-gap:14px}
+.v3-contact .form label,.v3-contact .form legend{gap:6px;font-size:14px;font-weight:500;line-height:1.3}
+.v3-contact .form :is(input:not([type=radio]):not([type=checkbox]),select,.dd-b){min-height:52px;height:52px;padding:0 16px;font:400 16px/1.2 var(--b)}
+.v3-contact .form textarea{min-height:132px;padding:14px 16px;font:400 16px/1.45 var(--b);resize:vertical}
+.v3-contact .form select:not(.dd>select){appearance:none;-webkit-appearance:none;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%230E0F12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center/16px!important}
+.v3-contact .form :is(input:not([type=radio]),textarea)::placeholder{color:#6B6F76;opacity:1}
+.v3-contact .form :is(input:not([type=radio]),textarea,select):focus-visible{outline:0;box-shadow:inset 0 0 0 2px #D7000F!important}
+.v3-contact .form fieldset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.v3-contact .form legend{margin:0 0 6px;float:left;width:100%;grid-column:1/-1}
+.v3-contact .form .chip{display:flex!important;position:relative;min-width:0}
+.v3-contact .form .chip span{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:6px 10px;box-sizing:border-box;border:0;border-radius:0;background:#fff;color:#0E0F12;box-shadow:inset 0 0 0 1.5px rgba(14,15,18,.42);font:500 15px/1.2 var(--b);text-align:center;transition:background .15s,color .15s}
+.v3-contact .form .chip:hover span{box-shadow:inset 0 0 0 1.5px #0E0F12}
+.v3-contact .form .chip input:checked+span{background:#D7000F;color:#fff;box-shadow:inset 0 0 0 1.5px #D7000F}
+.v3-contact .form .chip input:focus-visible+span{outline:2px solid #D7000F;outline-offset:2px}
+@media (min-width:1001px) and (max-width:1180px),(max-width:620px){.v3-contact .form fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.v3-contact .form{row-gap:16px}.v3-contact .form label,.v3-contact .form legend{font-size:15px!important}}
+/* 14 Dec audit: a case tile that starts at the screen edge puts its figure on the page margin, like every heading above it */
+@media (min-width:761px){.v3-wins:not(.mosaic) .v3-win:first-child .v3-wt,.v3-wins.mosaic .v3-win:is(:nth-child(4n+1),:nth-child(4n+3)) .v3-wt{left:var(--gx)}
+  .v3-wins.mosaic:has(>.v3-win:nth-child(3)):has(>.v3-win:last-child:nth-child(odd)) .v3-win:nth-last-child(-n+3) .v3-wt{left:clamp(20px,3.4vw,56px)}
+  .v3-wins.mosaic:has(>.v3-win:nth-child(3)):has(>.v3-win:last-child:nth-child(odd)) .v3-win:nth-last-child(3) .v3-wt{left:var(--gx)}}
+/* 14 Dec audit: the post's date line, cover, text and pictures share one left edge (the reading column); no tall gap under the cover */
+body.v3 .wrap.cover.pcov{font-size:18px;max-width:calc(68ch + 2 * var(--gut))}
+body.v3 .pcov+.sec{padding-top:clamp(28px,3vw,44px)}
+body.v3 .prose img{margin:28px 0}
+
+/* ---- 15 Dec, phone pass ("make all pages mobile optimised") ---- */
+/* a case figure with a word before it ("Almost 4x"): the word sits above the number, not squeezed beside it */
+.v3-wt b small{display:block;margin-bottom:.1em}
+@media (max-width:760px){
+  /* the group word ("PERFORMANCE") keeps the 20px side margins */
+  .v3-giant{font-size:min(calc((100vw - 40px)/(var(--w)*.515)),38svh)}
+  /* a review reads in a few lines, not a whole screen of display type */
+  .v3-said blockquote{font-size:clamp(20px,5.6vw,24px);line-height:1.25}.v3-said.long blockquote{font-size:18px;line-height:1.4;font-weight:500}
+  .v3-said{padding-top:56px;padding-bottom:56px}
+  /* a long figure ("RM300K → RM1.8M+") steps down instead of running off the edge */
+  .v3-nums b{font-size:clamp(44px,13vw,64px);overflow-wrap:anywhere}.v3-nums li{min-width:0;max-width:100%}
+  /* the services page: the services under each group look like links */
+  .v3-cast li a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+  .v3-cast li a::after{content:"";flex:none;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;rotate:45deg;margin-right:4px}
+  /* the contact form lines up with the 20px margins like everything else */
+  .v3-contact .form{margin:0!important}
+  /* fewer dead bands between sections */
+  .v3-bars{padding-bottom:40px}.v3-wh{padding-top:40px}
+}
+/* 15 Dec phone pass: in the open menu the sub-links (Performance Marketing, Creative & Content, Web Development, Blog) were 30px tall */
+@media (max-width:900px){.nav.open nav li li>a{display:flex!important;align-items:center;min-height:44px;padding:0!important}}
+@media (max-width:760px){.v3-contact .form .fine,.v3-contact .form .hint,.v3-contact .form p.note,.v3-contact .form>p:not(.msg){font-size:15px!important}}
+@media (max-width:760px){.v3-contact .form p.sm{font-size:15px!important}}
+@media (max-width:760px){.v3-nums li.lg b{font-size:min(10.5vw,44px)!important;white-space:nowrap}   /* "RM300K → RM1.8M+" on one line */
+  .v3-hero.plain.slim{min-height:min(26svh,220px)!important}}

@@ -24,3 +24,6 @@
     v.addEventListener('playing', () => { v.style.visibility = ''; }, { once: true }); v.src = hero.dataset.film; $('.s2-hp', hero).after(v); S2.film = v; v.play().catch(() => {});
     new IntersectionObserver((e) => { if (e[e.length - 1].isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(hero); }
 })();
+
+// 15 Dec phone pass: a wide table stacks on a phone; each cell carries its column name so it still reads as a table
+document.querySelectorAll('.sv2 .tw table').forEach((t) => { const h = [...t.querySelectorAll('thead th')].map((x) => x.textContent.trim()); t.querySelectorAll('tbody tr').forEach((r) => [...r.children].forEach((c, i) => { if (h[i] && i) c.setAttribute('data-h', h[i]); })); });

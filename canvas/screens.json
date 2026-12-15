@@ -1,0 +1,520 @@
+[
+ {
+  "path": "/",
+  "title": "Home",
+  "laptop": {
+   "src": "shots/home.laptop.jpg",
+   "w": 1080,
+   "h": 7170
+  },
+  "phone": {
+   "src": "shots/home.phone.jpg",
+   "w": 585,
+   "h": 12282
+  }
+ },
+ {
+  "path": "/services",
+  "title": "Services (which service do I need?)",
+  "laptop": {
+   "src": "shots/services.laptop.jpg",
+   "w": 1080,
+   "h": 3740
+  },
+  "phone": {
+   "src": "shots/services.phone.jpg",
+   "w": 585,
+   "h": 8236
+  }
+ },
+ {
+  "path": "/services/performance-marketing",
+  "title": "Performance Marketing",
+  "laptop": {
+   "src": "shots/services__performance-marketing.laptop.jpg",
+   "w": 1080,
+   "h": 7250
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing.phone.jpg",
+   "w": 585,
+   "h": 13782
+  }
+ },
+ {
+  "path": "/services/performance-marketing/paid-advertising",
+  "title": "Paid Advertising",
+  "laptop": {
+   "src": "shots/services__performance-marketing__paid-advertising.laptop.jpg",
+   "w": 1080,
+   "h": 4218
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing__paid-advertising.phone.jpg",
+   "w": 585,
+   "h": 7430
+  }
+ },
+ {
+  "path": "/services/performance-marketing/paid-advertising/google-ads",
+  "title": "Google Ads",
+  "laptop": {
+   "src": "shots/services__performance-marketing__paid-advertising__google-ads.laptop.jpg",
+   "w": 1080,
+   "h": 5704
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing__paid-advertising__google-ads.phone.jpg",
+   "w": 585,
+   "h": 10428
+  }
+ },
+ {
+  "path": "/services/performance-marketing/paid-advertising/meta-ads",
+  "title": "Meta Ads",
+  "laptop": {
+   "src": "shots/services__performance-marketing__paid-advertising__meta-ads.laptop.jpg",
+   "w": 1080,
+   "h": 6718
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing__paid-advertising__meta-ads.phone.jpg",
+   "w": 585,
+   "h": 12786
+  }
+ },
+ {
+  "path": "/services/performance-marketing/paid-advertising/tiktok-and-xhs-ads",
+  "title": "TikTok & XHS Ads",
+  "laptop": {
+   "src": "shots/services__performance-marketing__paid-advertising__tiktok-and-xhs-ads.laptop.jpg",
+   "w": 1080,
+   "h": 6262
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing__paid-advertising__tiktok-and-xhs-ads.phone.jpg",
+   "w": 585,
+   "h": 11462
+  }
+ },
+ {
+  "path": "/services/performance-marketing/paid-advertising/marketplace-ads",
+  "title": "Marketplace Ads",
+  "laptop": {
+   "src": "shots/services__performance-marketing__paid-advertising__marketplace-ads.laptop.jpg",
+   "w": 1080,
+   "h": 6034
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing__paid-advertising__marketplace-ads.phone.jpg",
+   "w": 585,
+   "h": 13510
+  }
+ },
+ {
+  "path": "/services/performance-marketing/ai-seo",
+  "title": "AI SEO",
+  "laptop": {
+   "src": "shots/services__performance-marketing__ai-seo.laptop.jpg",
+   "w": 1080,
+   "h": 7226
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing__ai-seo.phone.jpg",
+   "w": 585,
+   "h": 13292
+  }
+ },
+ {
+  "path": "/services/performance-marketing/lead-generation",
+  "title": "Lead Generation",
+  "laptop": {
+   "src": "shots/services__performance-marketing__lead-generation.laptop.jpg",
+   "w": 1080,
+   "h": 6808
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing__lead-generation.phone.jpg",
+   "w": 585,
+   "h": 13130
+  }
+ },
+ {
+  "path": "/services/performance-marketing/tactical-campaigns",
+  "title": "Tactical Campaigns",
+  "laptop": {
+   "src": "shots/services__performance-marketing__tactical-campaigns.laptop.jpg",
+   "w": 1080,
+   "h": 6126
+  },
+  "phone": {
+   "src": "shots/services__performance-marketing__tactical-campaigns.phone.jpg",
+   "w": 585,
+   "h": 10702
+  }
+ },
+ {
+  "path": "/services/creative-and-content",
+  "title": "Creative & Content",
+  "laptop": {
+   "src": "shots/services__creative-and-content.laptop.jpg",
+   "w": 1080,
+   "h": 7408
+  },
+  "phone": {
+   "src": "shots/services__creative-and-content.phone.jpg",
+   "w": 585,
+   "h": 13606
+  }
+ },
+ {
+  "path": "/services/creative-and-content/social-media-management",
+  "title": "Social Media Management",
+  "laptop": {
+   "src": "shots/services__creative-and-content__social-media-management.laptop.jpg",
+   "w": 1080,
+   "h": 6396
+  },
+  "phone": {
+   "src": "shots/services__creative-and-content__social-media-management.phone.jpg",
+   "w": 585,
+   "h": 11164
+  }
+ },
+ {
+  "path": "/services/creative-and-content/video-production",
+  "title": "Video Production",
+  "laptop": {
+   "src": "shots/services__creative-and-content__video-production.laptop.jpg",
+   "w": 1080,
+   "h": 7790
+  },
+  "phone": {
+   "src": "shots/services__creative-and-content__video-production.phone.jpg",
+   "w": 585,
+   "h": 13918
+  }
+ },
+ {
+  "path": "/services/creative-and-content/kol-and-ugc-marketing",
+  "title": "KOL & UGC Marketing",
+  "laptop": {
+   "src": "shots/services__creative-and-content__kol-and-ugc-marketing.laptop.jpg",
+   "w": 1080,
+   "h": 6396
+  },
+  "phone": {
+   "src": "shots/services__creative-and-content__kol-and-ugc-marketing.phone.jpg",
+   "w": 585,
+   "h": 11700
+  }
+ },
+ {
+  "path": "/services/creative-and-content/branding-and-creative",
+  "title": "Branding & Creative",
+  "laptop": {
+   "src": "shots/services__creative-and-content__branding-and-creative.laptop.jpg",
+   "w": 1080,
+   "h": 7200
+  },
+  "phone": {
+   "src": "shots/services__creative-and-content__branding-and-creative.phone.jpg",
+   "w": 585,
+   "h": 12772
+  }
+ },
+ {
+  "path": "/services/creative-and-content/aigc-ai-generated-content",
+  "title": "AIGC (AI-Generated Content)",
+  "laptop": {
+   "src": "shots/services__creative-and-content__aigc-ai-generated-content.laptop.jpg",
+   "w": 1080,
+   "h": 5258
+  },
+  "phone": {
+   "src": "shots/services__creative-and-content__aigc-ai-generated-content.phone.jpg",
+   "w": 585,
+   "h": 9214
+  }
+ },
+ {
+  "path": "/services/web-development-and-digital-experience",
+  "title": "Web Development & Digital Experience (Battle X)",
+  "laptop": {
+   "src": "shots/services__web-development-and-digital-experience.laptop.jpg",
+   "w": 1080,
+   "h": 5966
+  },
+  "phone": {
+   "src": "shots/services__web-development-and-digital-experience.phone.jpg",
+   "w": 585,
+   "h": 14980
+  }
+ },
+ {
+  "path": "/services/web-development-and-digital-experience/website-and-e-commerce-development",
+  "title": "Website & E-Commerce Development",
+  "laptop": {
+   "src": "shots/services__web-development-and-digital-experience__website-and-e-commerce-development.laptop.jpg",
+   "w": 1080,
+   "h": 7384
+  },
+  "phone": {
+   "src": "shots/services__web-development-and-digital-experience__website-and-e-commerce-development.phone.jpg",
+   "w": 585,
+   "h": 14128
+  }
+ },
+ {
+  "path": "/services/web-development-and-digital-experience/app-development",
+  "title": "App Development",
+  "laptop": {
+   "src": "shots/services__web-development-and-digital-experience__app-development.laptop.jpg",
+   "w": 1080,
+   "h": 6492
+  },
+  "phone": {
+   "src": "shots/services__web-development-and-digital-experience__app-development.phone.jpg",
+   "w": 585,
+   "h": 11404
+  }
+ },
+ {
+  "path": "/services/web-development-and-digital-experience/hosting-and-maintenance",
+  "title": "Hosting & Maintenance",
+  "laptop": {
+   "src": "shots/services__web-development-and-digital-experience__hosting-and-maintenance.laptop.jpg",
+   "w": 1080,
+   "h": 5742
+  },
+  "phone": {
+   "src": "shots/services__web-development-and-digital-experience__hosting-and-maintenance.phone.jpg",
+   "w": 585,
+   "h": 10666
+  }
+ },
+ {
+  "path": "/services/web-development-and-digital-experience/ai-chatbot",
+  "title": "AI Chatbot",
+  "laptop": {
+   "src": "shots/services__web-development-and-digital-experience__ai-chatbot.laptop.jpg",
+   "w": 1080,
+   "h": 7288
+  },
+  "phone": {
+   "src": "shots/services__web-development-and-digital-experience__ai-chatbot.phone.jpg",
+   "w": 585,
+   "h": 12826
+  }
+ },
+ {
+  "path": "/services/web-development-and-digital-experience/loyalty-and-retention",
+  "title": "Loyalty & Retention",
+  "laptop": {
+   "src": "shots/services__web-development-and-digital-experience__loyalty-and-retention.laptop.jpg",
+   "w": 1080,
+   "h": 6710
+  },
+  "phone": {
+   "src": "shots/services__web-development-and-digital-experience__loyalty-and-retention.phone.jpg",
+   "w": 585,
+   "h": 12310
+  }
+ },
+ {
+  "path": "/work",
+  "title": "Work",
+  "laptop": {
+   "src": "shots/work.laptop.jpg",
+   "w": 1080,
+   "h": 3894
+  },
+  "phone": {
+   "src": "shots/work.phone.jpg",
+   "w": 585,
+   "h": 10272
+  }
+ },
+ {
+  "path": "/work/yaki-soul",
+  "title": "Yaki Soul",
+  "laptop": {
+   "src": "shots/work__yaki-soul.laptop.jpg",
+   "w": 1080,
+   "h": 2676
+  },
+  "phone": {
+   "src": "shots/work__yaki-soul.phone.jpg",
+   "w": 585,
+   "h": 5536
+  }
+ },
+ {
+  "path": "/work/write-edge",
+  "title": "Write-Edge",
+  "laptop": {
+   "src": "shots/work__write-edge.laptop.jpg",
+   "w": 1080,
+   "h": 2814
+  },
+  "phone": {
+   "src": "shots/work__write-edge.phone.jpg",
+   "w": 585,
+   "h": 5428
+  }
+ },
+ {
+  "path": "/work/bhpetrol",
+  "title": "BHPetrol",
+  "laptop": {
+   "src": "shots/work__bhpetrol.laptop.jpg",
+   "w": 1080,
+   "h": 2758
+  },
+  "phone": {
+   "src": "shots/work__bhpetrol.phone.jpg",
+   "w": 585,
+   "h": 5512
+  }
+ },
+ {
+  "path": "/work/care-concierge",
+  "title": "Care Concierge",
+  "laptop": {
+   "src": "shots/work__care-concierge.laptop.jpg",
+   "w": 1080,
+   "h": 2868
+  },
+  "phone": {
+   "src": "shots/work__care-concierge.phone.jpg",
+   "w": 585,
+   "h": 5590
+  }
+ },
+ {
+  "path": "/work/luxe-living",
+  "title": "Luxe Living",
+  "laptop": {
+   "src": "shots/work__luxe-living.laptop.jpg",
+   "w": 1080,
+   "h": 3112
+  },
+  "phone": {
+   "src": "shots/work__luxe-living.phone.jpg",
+   "w": 585,
+   "h": 6064
+  }
+ },
+ {
+  "path": "/work/lalaport-bbcc",
+  "title": "LaLaport BBCC",
+  "laptop": {
+   "src": "shots/work__lalaport-bbcc.laptop.jpg",
+   "w": 1080,
+   "h": 2712
+  },
+  "phone": {
+   "src": "shots/work__lalaport-bbcc.phone.jpg",
+   "w": 585,
+   "h": 5358
+  }
+ },
+ {
+  "path": "/resources/blog",
+  "title": "Blog",
+  "laptop": {
+   "src": "shots/resources__blog.laptop.jpg",
+   "w": 1080,
+   "h": 2690
+  },
+  "phone": {
+   "src": "shots/resources__blog.phone.jpg",
+   "w": 585,
+   "h": 4998
+  }
+ },
+ {
+  "path": "/resources/blog/what-does-a-branding-agency-malaysia-actually-do-for-your-business-2050",
+  "title": "Blog post (every post uses this layout)",
+  "laptop": {
+   "src": "shots/resources__blog__what-does-a-branding-agency-malaysia-actually-do-for-your-business-2050.laptop.jpg",
+   "w": 1080,
+   "h": 7314
+  },
+  "phone": {
+   "src": "shots/resources__blog__what-does-a-branding-agency-malaysia-actually-do-for-your-business-2050.phone.jpg",
+   "w": 585,
+   "h": 16966
+  }
+ },
+ {
+  "path": "/about/battle-group",
+  "title": "About Battle Group",
+  "laptop": {
+   "src": "shots/about__battle-group.laptop.jpg",
+   "w": 1080,
+   "h": 5610
+  },
+  "phone": {
+   "src": "shots/about__battle-group.phone.jpg",
+   "w": 585,
+   "h": 10688
+  }
+ },
+ {
+  "path": "/about/our-team",
+  "title": "Our Team",
+  "laptop": {
+   "src": "shots/about__our-team.laptop.jpg",
+   "w": 1080,
+   "h": 3626
+  },
+  "phone": {
+   "src": "shots/about__our-team.phone.jpg",
+   "w": 585,
+   "h": 5926
+  }
+ },
+ {
+  "path": "/about/careers",
+  "title": "Careers",
+  "laptop": {
+   "src": "shots/about__careers.laptop.jpg",
+   "w": 1080,
+   "h": 1476
+  },
+  "phone": {
+   "src": "shots/about__careers.phone.jpg",
+   "w": 585,
+   "h": 2900
+  }
+ },
+ {
+  "path": "/contact",
+  "title": "Contact",
+  "laptop": {
+   "src": "shots/contact.laptop.jpg",
+   "w": 1080,
+   "h": 1348
+  },
+  "phone": {
+   "src": "shots/contact.phone.jpg",
+   "w": 585,
+   "h": 4140
+  }
+ },
+ {
+  "path": "/sitemap",
+  "title": "Sitemap",
+  "laptop": {
+   "src": "shots/sitemap.laptop.jpg",
+   "w": 1080,
+   "h": 3082
+  },
+  "phone": {
+   "src": "shots/sitemap.phone.jpg",
+   "w": 585,
+   "h": 12238
+  }
+ }
+]

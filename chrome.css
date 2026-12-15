@@ -32,3 +32,9 @@ body:not(:has(#hero.hero)) .wafab:hover{transform:scale(1.08)}body:not(:has(#her
 @media (max-width:900px){body:not(:has(#hero.hero)) .wafab{display:none}}   /* as on the home page: on a phone the menu and the footer carry the WhatsApp link, and nothing floats over the page */
 @media print{.wafab{display:none}}
 body .foot.fx .fbot .plain{max-width:60ch;text-wrap:pretty}
+/* 14 Dec audit: thin light seams ran through the letters where the tightly set letters meet (a see-through fill doubles at the joins).
+   A solid pale red that fades out with a mask looks the same and has no joins. */
+body .foot.fx .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#F6C7CA;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 85%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,0) 85%)}
+body .foot.fx .big{-webkit-text-stroke:.022em #F6C7CA;paint-order:stroke fill}
+/* 15 Dec phone pass: the copyright line was light grey on white */
+body .foot.fx .fbot,body .foot.fx .fbot span{color:#4A4E55}

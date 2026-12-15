@@ -932,3 +932,8 @@ footer li a{position:relative}footer li a::before{content:"";position:absolute;i
   .cs .ghost{font-size:min(13.4vw,64px)!important;margin:0}
 }
 @media (max-width:900px){[data-cast] .wr.k4 .wh .pm{color:var(--ink);background:rgba(0,0,0,.05);box-shadow:inset 0 0 0 1px currentColor}}   /* the plus on the white card was white */
+/* 15 Dec phone pass: the phone number and email in the open menu are full 44px tap rows; the small print under the analytics reads at 15px */
+.drawer .dln a{display:flex;align-items:center;min-height:44px}
+@media (max-width:760px){p.fine{font-size:15px}}
+@media (max-width:760px){body p.fine{font-size:15px!important}}
+@media (max-width:760px){body .astk p.fine{font-size:15px!important}}

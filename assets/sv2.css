@@ -65,7 +65,7 @@ body.sv2{--st:radial-gradient(62% 80% at 14% 0%,#EA1420 0%,rgba(234,20,32,0) 58%
 .sv2 .s2-win{padding-bottom:0}.s2-win a{display:grid;grid-template-columns:1.1fr .9fr;border-radius:var(--sr);overflow:hidden;background:#120809;color:#fff;text-decoration:none;min-height:420px}.s2-win img{width:100%;height:100%;object-fit:cover;min-height:0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.s2-win a:hover img{transform:scale(1.04)}
 .s2-win a>div{position:relative;z-index:1;background:#120809;padding:clamp(26px,3.6vw,56px);display:flex;flex-direction:column;justify-content:center}.s2-win p{margin:0;color:#fff}.s2-win .b{font:600 17px/1.2 var(--b)}.s2-win .v{font:700 clamp(96px,13vw,210px)/.95 var(--c);letter-spacing:-.02em;color:#FF2D3D}.s2-win .l{font-size:18px;line-height:1.4;max-width:24ch}
 .s2-win .go{position:absolute;right:26px;top:26px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}.s2-win .go svg{width:16px}
-.s2-rv .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.s2-rv figure{margin:0}.s2-rv .st{margin:0 0 10px;color:#E3A008;letter-spacing:2px}.s2-rv blockquote{margin:0;font:500 clamp(17px,1.4vw,21px)/1.36 var(--h);letter-spacing:-.015em}.s2-rv figcaption{margin-top:12px;color:var(--grey);font-size:15px}
+.s2-rv .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.s2-rv figure{margin:0}.s2-rv .st{margin:0 0 10px;color:#D7000F;letter-spacing:2px}.s2-rv blockquote{margin:0;font:500 clamp(17px,1.4vw,21px)/1.36 var(--h);letter-spacing:-.015em}.s2-rv figcaption{margin-top:12px;color:var(--grey);font-size:15px}
 /* folded: the details, the questions */
 .sv2 .s2-more{background:#F6F2EC}.s2-mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,88px);align-items:start}.sv2 .s2-more h2{font-size:clamp(26px,2.5vw,40px);margin-bottom:18px!important}
 .s2-more details{border-top:1px solid rgba(14,15,18,.16)}.s2-more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:17px 0;font:600 17px/1.3 var(--b)}.s2-more summary::-webkit-details-marker{display:none}
@@ -86,3 +86,10 @@ body.sv2{--st:radial-gradient(62% 80% at 14% 0%,#EA1420 0%,rgba(234,20,32,0) 58%
 .s2-vg .yes{background:radial-gradient(46% 62% at 92% 84%,#EA1420 0,rgba(234,20,32,0) 74%),linear-gradient(165deg,#C2151D 0,#7C0A12 60%,#5A080E 100%)}
 .sv2 .s2-path{background:radial-gradient(34% 74% at 80% 40%,#EA1420 0,rgba(234,20,32,0) 76%),radial-gradient(50% 80% at 12% 0,#EA1420 0,rgba(234,20,32,0) 64%),linear-gradient(170deg,#A90F18 0,#5A080E 100%)}
 .s2-fm small{display:block;margin:2px 0 12px;font:500 15px/1.2 var(--b);color:rgba(255,255,255,.8)}
+/* 15 Dec phone pass: the marketplace tabs ran off the screen ("Lazada Sponsored Solutio…"); on a phone they wrap inside the margins and
+   long names wrap inside their own button; small labels read at 15px */
+@media (max-width:760px){.s2-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.s2-tabs button{height:auto;min-height:48px;padding:8px 12px;white-space:normal;line-height:1.2;max-width:100%}
+  .s2-tabs button:last-child:nth-child(odd){grid-column:1/-1}.s2 :is(small,.lb,.s2-lb){font-size:15px}.s2-pt b{font-size:15px}}
+@media (max-width:760px){.sv2 .tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sv2 .tw :is(table,tbody,tr,td){display:block;width:auto;min-width:0}
+  .sv2 .tw tr{padding:14px 0;border-bottom:1px solid rgba(14,15,18,.18)}.sv2 .tw td{padding:3px 0;border:0;font-size:16px}.sv2 .tw td:first-child{font-weight:700;font-size:18px;padding-bottom:6px}
+  .sv2 .tw td[data-h]::before{content:attr(data-h) ": ";font-weight:600;color:#55585F}}

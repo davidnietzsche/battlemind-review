@@ -84,3 +84,13 @@ body.bx{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--grid:linear-gra
 @media (prefers-reduced-motion:reduce){[data-bx] [data-rv]{transform:none;transition:none}.bx-sg a::before,.bx-nl li,.bx-sg img,.bx-hg img{transition:none}}
 /* 11 Dec audit: the five service titles line up under their pictures, whatever the length of the line below */
 .bx-sg img{margin-bottom:clamp(18px,2vw,30px)}.bx-sg a{justify-content:flex-start}
+/* 15 Dec phone pass: the service rows had icon | text | arrow side by side, so the text ran in a 170px strip. On a phone: icon, name and
+   arrow on one line, the description below across the full width. */
+@media (max-width:760px){
+  .bx-sg a{display:grid!important;grid-template-columns:56px minmax(0,1fr) 44px;grid-template-areas:"i t g" "p p p";column-gap:14px;row-gap:10px;align-items:center;min-height:0!important;padding:20px!important}
+  .bx-sg a img{grid-area:i;width:56px!important;height:56px!important;margin:0!important;object-fit:contain}
+  .bx-sg a h3{grid-area:t;margin:0!important}.bx-sg a p{grid-area:p;margin:0!important;font-size:16px!important;line-height:1.5!important}
+  .bx-sg a .go{grid-area:g;position:static!important;margin:0!important;justify-self:end}.bx-sg a .n{display:none}
+}
+@media (max-width:760px){body.bx .bx-sg li a{grid-template-columns:56px minmax(0,1fr) 44px!important;grid-template-areas:"i t g" "p p p"!important;padding:20px!important}}
+@media (max-width:760px){body.bx .bx-sg li a{align-items:center!important}body.bx .bx-sg li a>*{align-self:center!important}body.bx .bx-sg li a p{align-self:start!important}}

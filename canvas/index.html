@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Battle Mind: every screen</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D7000F;--ink:#0E0F12;--bg:#17181C;--panel:#1F2026;--line:rgba(255,255,255,.12);--b:"Schibsted Grotesk",system-ui,sans-serif;--cap:"Oswald",Impact,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:#fff;font:15px/1.4 var(--b);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#vp{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px}
+#vp.drag{cursor:grabbing}body.cm #vp{cursor:crosshair}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.sec{position:absolute;font:700 320px/1 var(--cap);text-transform:uppercase;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.sec small{display:block;margin-top:24px;font:500 80px/1.2 var(--b);text-transform:none;letter-spacing:0;color:rgba(255,255,255,.55)}
+.ab{position:absolute}
+.ab header{position:absolute;left:0;bottom:100%;padding-bottom:18px;display:flex;align-items:baseline;gap:18px;white-space:nowrap}
+.ab header b{font:600 34px/1.1 var(--b)}.ab header span{font:400 24px/1 var(--b);color:rgba(255,255,255,.5)}
+.ab header a{font:600 24px/1 var(--b);color:#FF6670;text-decoration:none}.ab header a:hover{text-decoration:underline}
+.fr{position:absolute;top:0;background:#fff;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);overflow:hidden}
+.fr .im{position:relative;width:100%}.fr img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.fr .tag{position:absolute;left:0;top:-1px;transform:translateY(-100%);font:600 20px/1 var(--b);color:rgba(255,255,255,.45)}
+.fr.phone{border-radius:28px}.fr.cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(23,24,28,0),rgba(23,24,28,.85));pointer-events:none}
+.ab header button{height:44px;padding:0 16px;border:0;border-radius:10px;background:rgba(255,255,255,.1);font:600 22px/1 var(--b);cursor:pointer}.ab header button:hover{background:rgba(255,255,255,.18)}
+.pin{position:absolute;width:44px;height:44px;margin:-44px 0 0 0;border-radius:50% 50% 50% 0;background:var(--red);color:#fff;font:700 20px/44px var(--b);text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.5);cursor:pointer;z-index:3;transform-origin:0 100%;border:3px solid #fff}
+.pin.done{background:#55585F}.pin.hl{outline:6px solid rgba(255,255,255,.5)}
+/* top bar */
+#bar{position:fixed;z-index:20;left:12px;right:12px;top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none}
+#bar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 16px;height:44px;border-radius:12px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.brand b{font:700 20px/1 var(--cap);color:var(--red);letter-spacing:.02em}.brand span{color:rgba(255,255,255,.7)}
+.tb{display:flex;align-items:center;gap:2px;padding:3px;height:44px;border-radius:12px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.tb button{height:38px;min-width:38px;padding:0 12px;border:0;border-radius:9px;background:none;cursor:pointer;white-space:nowrap}
+.tb button:hover{background:rgba(255,255,255,.08)}.tb button[aria-pressed=true]{background:var(--red)}
+#zl{min-width:58px;text-align:center;color:rgba(255,255,255,.75)}
+.sp{flex:1}
+/* side panels */
+.side{position:fixed;z-index:15;top:68px;bottom:12px;width:300px;border-radius:14px;background:var(--panel);box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s}
+#pages{left:12px}#pages.off{transform:translateX(calc(-100% - 20px))}
+#notes{right:12px;width:340px}#notes.off{transform:translateX(calc(100% + 20px))}
+.side h2{margin:0;padding:16px 16px 10px;font:700 15px/1 var(--b);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.side .scroll{overflow:auto;padding:0 8px 12px;flex:1}
+.side .g{margin:10px 8px 4px;font:700 12px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:#FF6670}
+.side .pl{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,.88)}
+.side .pl:hover{background:rgba(255,255,255,.07)}.side .pl small{display:block;color:rgba(255,255,255,.4);font-size:12px}
+.side .pl .n{float:right;min-width:22px;height:22px;border-radius:11px;background:var(--red);font:700 12px/22px var(--b);text-align:center;padding:0 6px}
+.nt{padding:10px;border-radius:10px;margin:0 0 8px;background:rgba(255,255,255,.04);cursor:pointer;border:1px solid transparent}
+.nt:hover{border-color:var(--line)}.nt .h{display:flex;gap:8px;align-items:center;font-size:12px;color:rgba(255,255,255,.5);margin-bottom:6px}
+.nt .h i{font-style:normal;min-width:24px;height:24px;border-radius:12px;background:var(--red);color:#fff;font:700 12px/24px var(--b);text-align:center}
+.nt.done{opacity:.55}.nt.done .h i{background:#55585F}.nt p{margin:0;white-space:pre-wrap}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px 14px;border-top:1px solid var(--line)}
+.acts button,.pop button{height:40px;border:0;border-radius:9px;background:rgba(255,255,255,.08);cursor:pointer;font-weight:600}
+.acts button.pri,.pop button.pri{background:var(--red)}.acts button:hover{background:rgba(255,255,255,.14)}.acts button.pri:hover{background:#B8000D}
+.empty{padding:14px 10px;color:rgba(255,255,255,.55)}
+/* comment popover */
+.pop{position:fixed;z-index:30;width:320px;padding:12px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.pop .who{font-size:12px;color:#55585F;margin-bottom:8px}
+.pop textarea,.pop input{width:100%;border:1.5px solid rgba(14,15,18,.25);border-radius:9px;padding:10px 12px;font:16px/1.4 var(--b);resize:vertical}
+.pop textarea{min-height:96px}.pop input{margin-bottom:8px}
+.pop textarea:focus,.pop input:focus{outline:0;border-color:var(--red)}
+.pop .row{display:flex;gap:6px;margin-top:8px;justify-content:flex-end}.pop .row button{padding:0 14px;background:#F1EEEA}.pop .row button.pri{color:#fff;background:var(--red)}
+.pop .row .del{margin-right:auto;background:none;color:#B00;padding:0 6px}
+.pop p.txt{margin:0 0 6px;white-space:pre-wrap;font-size:16px}
+#hint{position:fixed;z-index:20;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 16px;border-radius:10px;background:var(--red);font-weight:600;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+body.cm #hint{display:block}
+#toast{position:fixed;z-index:40;left:50%;bottom:70px;transform:translateX(-50%);padding:10px 16px;border-radius:10px;background:#fff;color:var(--ink);font-weight:600;display:none}
+@media (max-width:700px){.brand{display:none}#bar{gap:6px;flex-wrap:nowrap}.tb button{padding:0 9px}#zl{min-width:44px}.brand span,.tb .lbl{display:none}.side{width:calc(100vw - 24px)!important;top:auto;height:62vh}#pages{left:12px}#notes{right:12px}
+  #pages.off{transform:translateY(calc(100% + 20px))}#notes.off{transform:translateY(calc(100% + 20px))}.pop{width:calc(100vw - 24px)}}
+</style></head>
+<body>
+<div id="vp"><div id="world"></div></div>
+<div id="bar">
+  <div class="brand"><b>BATTLE</b><span>Every screen, laptop and phone</span></div>
+  <div class="tb"><button id="bPages" aria-pressed="false" title="Pages (P)">☰ <span class="lbl">Pages</span></button></div>
+  <div class="tb"><button id="bOut" title="Zoom out (−)">−</button><span id="zl">100%</span><button id="bIn" title="Zoom in (+)">+</button><button id="bFit" title="Fit everything (0)"><span class="lbl">Fit all</span><span aria-hidden="true" style="display:none">⤢</span></button></div>
+  <div class="sp"></div>
+  <div class="tb"><button id="bCm" aria-pressed="false" title="Comment (C)">✎ <span class="lbl">Comment</span></button><button id="bNotes" aria-pressed="false" title="All comments">💬 <span id="nCount">0</span></button></div>
+</div>
+<aside id="pages" class="side off" aria-label="Pages"><h2>Sitemap</h2><div class="scroll" id="pageList"></div></aside>
+<aside id="notes" class="side off" aria-label="Comments"><h2>Comments</h2><div class="scroll" id="noteList"></div>
+  <div class="acts"><button class="pri" id="sWa">Send on WhatsApp</button><button id="sMail">Send by email</button><button id="sCopy">Copy all</button><button id="sMore">Save / load file</button></div></aside>
+<div id="hint">Click anywhere on a screen to leave a comment · Esc to stop</div><div id="toast"></div>
+<input type="file" id="fileIn" accept="application/json" hidden>
+<script>
+(async () => {
+  const SITE = '../', KEY = 'bm-canvas-comments', NAMEKEY = 'bm-canvas-name';
+  const S = await (await fetch('screens.json')).json();
+  const $ = (s) => document.querySelector(s), vp = $('#vp'), world = $('#world');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // ---- groups, in sitemap order ----
+  const GROUPS = [['Home', (p) => p === '/'], ['Services', (p) => p === '/services'], ['Performance Marketing', (p) => p.startsWith('/services/performance-marketing')],
+    ['Creative & Content', (p) => p.startsWith('/services/creative-and-content')], ['Web Development & Digital Experience', (p) => p.startsWith('/services/web-development')],
+    ['Work', (p) => p.startsWith('/work')], ['Resources', (p) => p.startsWith('/resources')], ['About', (p) => p.startsWith('/about')], ['Contact', (p) => p === '/contact'], ['Sitemap', (p) => p === '/sitemap']];
+  const groups = GROUPS.map(([name, f]) => ({ name, items: S.filter((s) => f(s.path)) })).filter((g) => g.items.length);
+  // ---- layout: one row per group; each board = laptop + phone side by side, cropped to the top of the page until opened in full ----
+  const LW = 720, PW = 260, GAP = 40, BG = 160, ROWGAP = 420, HEAD = 480, CUT = 1500; const open = new Set(); const boards = []; let W = 0, H = 0;
+  for (const g of groups) { const sec = document.createElement('div'); sec.className = 'sec'; sec.innerHTML = `${esc(g.name)}<small>${g.items.length} page${g.items.length > 1 ? 's' : ''}</small>`; world.append(sec); g.sec = sec;
+    for (const s of g.items) { const lh = Math.round(s.laptop.h * LW / s.laptop.w), ph = Math.round(s.phone.h * PW / s.phone.w), w = LW + GAP + PW;
+      const ab = document.createElement('section'); ab.className = 'ab'; ab.dataset.path = s.path; const live = SITE + (s.path === '/' ? '' : s.path.slice(1) + '/');
+      ab.innerHTML = `<header><b>${esc(s.title || s.path)}</b><span>${esc(s.path)}</span><a href="${live}" target="_blank" rel="noopener">Open ↗</a><button type="button" class="tog">Full page ↓</button></header>
+        <div class="fr laptop" data-kind="laptop" style="left:0;width:${LW}px"><span class="tag">Laptop</span><div class="im" style="height:${lh}px"><img alt="${esc(s.title)} on a laptop" data-src="${s.laptop.src}"></div></div>
+        <div class="fr phone" data-kind="phone" style="left:${LW + GAP}px;width:${PW}px"><span class="tag">Phone</span><div class="im" style="height:${ph}px"><img alt="${esc(s.title)} on a phone" data-src="${s.phone.src}"></div></div>`;
+      world.append(ab); const bd = { el: ab, s, w, lh, ph, g }; boards.push(bd);
+      ab.querySelector('.tog').onclick = (e) => { e.stopPropagation(); open.has(s.path) ? open.delete(s.path) : open.add(s.path); layout(); }; } }
+  function layout() { let y = 0, maxX = 0;
+    for (const g of groups) { g.sec.style.left = '0px'; g.sec.style.top = y + 'px'; const top = y + HEAD + 60; let x = 0, rowH = 0;
+      for (const b of boards.filter((q) => q.g === g)) { const full = open.has(b.s.path), lhv = full ? b.lh : Math.min(b.lh, CUT), phv = full ? b.ph : Math.min(b.ph, CUT), h = Math.max(lhv, phv);
+        Object.assign(b, { x, y: top, h }); b.el.style.cssText = `left:${x}px;top:${top}px;width:${b.w}px;height:${h}px`;
+        const fl = b.el.querySelector('.fr.laptop'), fp = b.el.querySelector('.fr.phone'); fl.style.height = lhv + 'px'; fp.style.height = phv + 'px';
+        fl.classList.toggle('cut', lhv < b.lh); fp.classList.toggle('cut', phv < b.ph);
+        const t = b.el.querySelector('.tog'); t.hidden = b.lh <= CUT && b.ph <= CUT; t.textContent = full ? 'Show less ↑' : 'Full page ↓';
+        x += b.w + BG; rowH = Math.max(rowH, h); }
+      maxX = Math.max(maxX, x); y = top + rowH + ROWGAP; }
+    W = maxX; H = y; world.style.width = W + 'px'; world.style.height = H + 'px'; if (ready) apply(); }
+  let ready = false; layout();
+  // ---- camera ----
+  let cx = 0, cy = 0, z = .1; ready = true; const MINZ = .02, MAXZ = 3;
+  const apply = () => { world.style.transform = `translate(${cx}px,${cy}px) scale(${z})`; $('#zl').textContent = Math.round(z * 100) + '%'; document.querySelectorAll('.pin').forEach((p) => { p.style.transform = `scale(${Math.min(8, .6 / z)})`; }); loadVisible(); };
+  const zoomAt = (nz, px, py) => { nz = Math.max(MINZ, Math.min(MAXZ, nz)); cx = px - (px - cx) * nz / z; cy = py - (py - cy) * nz / z; z = nz; apply(); };
+  const fit = (bx = 0, by = 0, bw = W, bh = H, pad = 60) => { const vw = innerWidth, vh = innerHeight - 70; z = Math.max(MINZ, Math.min(MAXZ, Math.min((vw - pad * 2) / bw, (vh - pad * 2) / bh))); cx = (vw - bw * z) / 2 - bx * z; cy = 70 + (vh - bh * z) / 2 - by * z; apply(); };
+  const focusBoard = (b, top = true) => { const vw = innerWidth; z = Math.min(MAXZ, (vw - 120) / b.w); if (z > .9) z = .9; cx = (vw - b.w * z) / 2 - b.x * z; cy = 140 - b.y * z; if (!top) cy = (innerHeight - b.h * z) / 2 - b.y * z; apply(); };
+  // only load pictures that are on screen (and keep them once loaded)
+  let lt = 0; function loadVisible() { cancelAnimationFrame(lt); lt = requestAnimationFrame(() => { const vw = innerWidth, vh = innerHeight;
+    for (const b of boards) { const L = cx + b.x * z, T = cy + b.y * z; if (L > vw + 200 || T > vh + 200 || L + b.w * z < -200 || T + b.h * z < -200) continue;
+      b.el.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); } }); }
+  // ---- pan and zoom: drag, wheel (ctrl/pinch = zoom), touch pinch, keys ----
+  let drag = null; const pts = new Map(); let pinch = null;
+  vp.addEventListener('pointerdown', (e) => { if (e.target.closest('a,.pin')) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [a, c] = [...pts.values()]; pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), z }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY, cx, cy, moved: false }; vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener('pointermove', (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size === 2) { const [a, c] = [...pts.values()], d = Math.hypot(a.x - c.x, a.y - c.y); zoomAt(pinch.z * d / pinch.d, (a.x + c.x) / 2, (a.y + c.y) / 2); return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; vp.classList.add('drag'); } cx = drag.cx + dx; cy = drag.cy + dy; apply(); });
+  const up = (e) => { const d = drag; pts.delete(e.pointerId); if (pts.size < 2) pinch = null; vp.classList.remove('drag'); drag = null;
+    if (d && !d.moved && document.body.classList.contains('cm')) placeAt(e.clientX, e.clientY); };
+  vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); pinch = null; drag = null; });
+  vp.addEventListener('wheel', (e) => { e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(z * Math.exp(-e.deltaY * .01), e.clientX, e.clientY); else { cx -= e.deltaX; cy -= e.deltaY; apply(); } }, { passive: false });
+  $('#bIn').onclick = () => zoomAt(z * 1.4, innerWidth / 2, innerHeight / 2); $('#bOut').onclick = () => zoomAt(z / 1.4, innerWidth / 2, innerHeight / 2); $('#bFit').onclick = () => fit();
+  addEventListener('resize', loadVisible);
+  addEventListener('keydown', (e) => { if (e.target.closest('textarea,input')) return; if (e.key === '+' || e.key === '=') $('#bIn').click(); else if (e.key === '-') $('#bOut').click(); else if (e.key === '0') fit();
+    else if (e.key.toLowerCase() === 'c') toggleCm(); else if (e.key.toLowerCase() === 'p') $('#bPages').click(); else if (e.key === 'Escape') { setCm(false); closePop(); } });
+  // ---- pages panel ----
+  const list = $('#pageList'); list.innerHTML = groups.map((g) => `<div class="g">${esc(g.name)}</div>` + g.items.map((s) => `<button class="pl" data-path="${esc(s.path)}"><span class="n" hidden></span>${esc(s.title || s.path)}<small>${esc(s.path)}</small></button>`).join('')).join('');
+  list.addEventListener('click', (e) => { const b = e.target.closest('.pl'); if (!b) return; const bd = boards.find((x) => x.s.path === b.dataset.path); focusBoard(bd); if (innerWidth < 700) $('#pages').classList.add('off'), $('#bPages').setAttribute('aria-pressed', 'false'); history.replaceState(null, '', '#p=' + encodeURIComponent(b.dataset.path)); });
+  const panel = (btn, el) => { btn.onclick = () => { const on = el.classList.toggle('off') === false; btn.setAttribute('aria-pressed', String(on)); }; };
+  panel($('#bPages'), $('#pages')); panel($('#bNotes'), $('#notes'));
+  // ---- comments: kept in this browser; sent as one message ----
+  let notes = []; try { notes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(notes)); render(); };
+  const setCm = (on) => { document.body.classList.toggle('cm', on); $('#bCm').setAttribute('aria-pressed', String(on)); }; const toggleCm = () => setCm(!document.body.classList.contains('cm'));
+  $('#bCm').onclick = toggleCm;
+  const where = (n) => { const s = S.find((x) => x.path === n.path); return `${s ? s.title : n.path} · ${n.kind} · ${Math.round(n.y)}% down`; };
+  function render() { document.querySelectorAll('.pin').forEach((p) => p.remove());
+    notes.forEach((n, i) => { const b = boards.find((x) => x.s.path === n.path); if (!b) return; const fr = b.el.querySelector(`.fr.${n.kind} .im`); const p = document.createElement('div'); p.className = 'pin' + (n.done ? ' done' : ''); p.dataset.id = n.id;
+      p.style.left = n.x + '%'; p.style.top = n.y + '%'; p.textContent = i + 1; p.title = n.text; p.onclick = (e) => { e.stopPropagation(); openNote(n, p); }; fr.append(p); });
+    $('#nCount').textContent = notes.filter((n) => !n.done).length;
+    $('#noteList').innerHTML = notes.length ? notes.map((n, i) => `<div class="nt${n.done ? ' done' : ''}" data-id="${n.id}"><div class="h"><i>${i + 1}</i>${esc(where(n))}${n.name ? ' · ' + esc(n.name) : ''}</div><p>${esc(n.text)}</p></div>`).join('')
+      : '<p class="empty">No comments yet. Press <b>Comment</b>, then click anywhere on a screen.</p>';
+    document.querySelectorAll('#pageList .pl').forEach((b) => { const k = notes.filter((n) => n.path === b.dataset.path && !n.done).length, s = b.querySelector('.n'); s.hidden = !k; s.textContent = k; });
+    apply(); }
+  $('#noteList').addEventListener('click', (e) => { const d = e.target.closest('.nt'); if (!d) return; const n = notes.find((x) => x.id === d.dataset.id), b = boards.find((x) => x.s.path === n.path); if ((n.kind === 'laptop' ? b.lh : b.ph) * n.y / 100 > CUT - 40 && !open.has(n.path)) { open.add(n.path); layout(); } const fr = b.el.querySelector(`.fr.${n.kind}`), im = fr.querySelector('.im');
+    const fx = b.x + parseFloat(fr.style.left), fy = b.y, fw = parseFloat(fr.style.width), fh = parseFloat(im.style.height); z = Math.min(.8, (innerWidth - 80) / (fw * 1.6)); cx = innerWidth / 2 - (fx + fw * n.x / 100) * z; cy = innerHeight / 2 - (fy + fh * n.y / 100) * z; apply();
+    const p = document.querySelector(`.pin[data-id="${n.id}"]`); if (p) { p.classList.add('hl'); setTimeout(() => p.classList.remove('hl'), 1600); } });
+  let pop = null; const closePop = () => { if (pop) pop.remove(); pop = null; };
+  const showPop = (html, px, py) => { closePop(); pop = document.createElement('div'); pop.className = 'pop'; pop.innerHTML = html; document.body.append(pop);
+    const r = pop.getBoundingClientRect(); pop.style.left = Math.max(12, Math.min(innerWidth - r.width - 12, px + 12)) + 'px'; pop.style.top = Math.max(70, Math.min(innerHeight - r.height - 12, py + 12)) + 'px'; return pop; };
+  function placeAt(px, py) { const fr = document.elementsFromPoint(px, py).find((el) => el.classList && el.classList.contains('fr')); if (!fr) { toast('Click on a screen to comment'); return; }
+    const im = fr.querySelector('.im'), r = im.getBoundingClientRect(), x = (px - r.left) / r.width * 100, y = (py - r.top) / r.height * 100, path = fr.closest('.ab').dataset.path, kind = fr.dataset.kind;
+    const p = showPop(`<div class="who">${esc(where({ path, kind, y }))}</div><input id="pn" placeholder="Your name" value="${esc(localStorage.getItem(NAMEKEY) || '')}" autocomplete="name"><textarea id="pt" placeholder="What should change here?"></textarea><div class="row"><button id="pc">Cancel</button><button class="pri" id="ps">Add comment</button></div>`, px, py);
+    p.querySelector(localStorage.getItem(NAMEKEY) ? '#pt' : '#pn').focus(); p.querySelector('#pc').onclick = closePop;
+    p.querySelector('#ps').onclick = () => { const t = p.querySelector('#pt').value.trim(), nm = p.querySelector('#pn').value.trim(); if (!t) { p.querySelector('#pt').focus(); return; } if (nm) localStorage.setItem(NAMEKEY, nm);
+      notes.push({ id: Math.random().toString(36).slice(2, 10), path, kind, x: +x.toFixed(2), y: +y.toFixed(2), text: t, name: nm, at: new Date().toISOString() }); save(); closePop(); toast('Comment added'); }; }
+  function openNote(n, pinEl) { const r = pinEl.getBoundingClientRect();
+    const p = showPop(`<div class="who">${esc(where(n))}${n.name ? ' · ' + esc(n.name) : ''}</div><p class="txt">${esc(n.text)}</p><div class="row"><button class="del" id="pd">Delete</button><button id="pe">Edit</button><button class="pri" id="pr">${n.done ? 'Reopen' : 'Resolve'}</button></div>`, r.right, r.top);
+    p.querySelector('#pd').onclick = () => { if (confirm('Delete this comment?')) { notes = notes.filter((x) => x !== n); save(); closePop(); } };
+    p.querySelector('#pr').onclick = () => { n.done = !n.done; save(); closePop(); };
+    p.querySelector('#pe').onclick = () => { p.querySelector('.txt').outerHTML = `<textarea id="pt">${esc(n.text)}</textarea>`; const b = p.querySelector('#pe'); b.textContent = 'Save'; b.className = 'pri'; b.onclick = () => { n.text = p.querySelector('#pt').value.trim() || n.text; save(); closePop(); }; }; }
+  document.addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target) && !e.target.closest('.pin')) closePop(); }, true);
+  // ---- send ----
+  const digest = () => { const open = notes.filter((n) => !n.done); return `Battle Mind website: ${open.length} comment${open.length === 1 ? '' : 's'}\n${location.href.split('#')[0]}\n\n` + open.map((n, i) => `${i + 1}. ${where(n)}\n${n.text}${n.name ? `\n(${n.name})` : ''}`).join('\n\n'); };
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => (el.style.display = 'none'), 1800); };
+  $('#sWa').onclick = () => { if (!notes.some((n) => !n.done)) return toast('No open comments yet'); open('https://wa.me/?text=' + encodeURIComponent(digest()), '_blank'); };
+  $('#sMail').onclick = () => { if (!notes.some((n) => !n.done)) return toast('No open comments yet'); location.href = 'mailto:?subject=' + encodeURIComponent('Battle Mind website comments') + '&body=' + encodeURIComponent(digest()); };
+  $('#sCopy').onclick = async () => { try { await navigator.clipboard.writeText(digest()); toast('Copied'); } catch { toast('Copy did not work in this browser'); } };
+  $('#sMore').onclick = () => { const p = showPop(`<div class="who">Pins included, so someone else can load them onto their board</div><div class="row" style="justify-content:stretch"><button id="fx" class="pri" style="flex:1">Save comments file</button><button id="fl" style="flex:1">Load a file</button></div>`, innerWidth - 360, 120);
+    p.querySelector('#fx').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(notes, null, 1)], { type: 'application/json' })); a.download = 'battle-mind-comments.json'; a.click(); closePop(); };
+    p.querySelector('#fl').onclick = () => $('#fileIn').click(); };
+  $('#fileIn').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const add = JSON.parse(await f.text()); let k = 0; for (const n of add) if (n && n.id && !notes.some((x) => x.id === n.id) && S.some((s) => s.path === n.path)) { notes.push(n); k++; } save(); toast(k + ' comments loaded'); } catch { toast('That file is not a comments file'); } closePop(); e.target.value = ''; };
+  // ---- start: a page from the link, or everything ----
+  render(); const m = /#p=([^&]+)/.exec(location.hash), b0 = m && boards.find((b) => b.s.path === decodeURIComponent(m[1]));
+  if (b0) focusBoard(b0); else fit();
+})();
+</script>
+</body></html>

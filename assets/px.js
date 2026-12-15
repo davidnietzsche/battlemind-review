@@ -63,6 +63,32 @@
       E('cd', 81, 18, 32, .4, `<small>Ends in</small><b class="clock" data-cd="259200">72:00:00</b>`) +
       E('spike', 60, 74, 66, .8, `<small>Traffic</small><b data-n="+210%">+210%</b><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="100" d="M0 34 L14 33 L26 31 L38 30 L48 24 L56 6 L64 14 L74 20 L86 22 L100 21" fill="none" stroke="#D7000F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`) +
       K('rd', 'New followers', '+4.2K', '', 15, 84, 24, -6, 1.4),
+    // creative & content
+    'social-media-management': () => E('igrid', 38, 42, 58, 0, `<div class="ig-h"><i class="av"></i><i class="ln" style="--lw:40%"></i></div><div class="g9">${[...Array(9)].map((_, j) => `<i class="t t${j % 4}" style="--j:${j}"></i>`).join('')}</div>`) +
+      K('w', 'Followers', '+4.2K', 'lineup', 82, 22, 28, 6, 1.4) + K('pk', 'Engagement', '5.8%', 'bars', 82, 56, 26, -5, 1.6) + K('rd', 'Posts a month', '24', '', 74, 86, 24, 4, 1.8),
+    'video-production': () => E('edit', 50, 34, 84, 0, `<div class="scr"><i class="play"></i></div><div class="trk">${[0, 1, 2, 3, 4].map((j) => `<i class="clip c${j % 3}" style="--j:${j}"></i>`).join('')}<i class="head"></i></div>`) +
+      K('w', 'Views', '480K', 'lineup', 20, 82, 28, -6, 1.6) + K('kk', 'Watched to the end', '62%', 'donut', 52, 86, 27, 3, 1.8) + K('pk', 'Shares', '+1.9K', 'bars', 83, 80, 25, 6, 2),
+    'kol-and-ugc-marketing': () => [0, 1, 2, 3].map((j) => E(`kol k${j}`, 16 + j * 22.5, 20, 19, j * .15, `<i class="av"></i><i class="ln" style="--lw:80%"></i><i class="ln" style="--lw:56%"></i>`)).join('') +
+      E('vid v1 ugc', 50, 60, 30, .7, '<i class="sh"></i><i class="play"></i><i class="pr"></i>', ';--t:-4deg') +
+      K('w', 'Reach', '2.4M', 'lineup', 18, 70, 27, -6, 1.4) + K('pk', 'Creators', '18', 'barsup', 83, 64, 25, 6, 1.6) + K('rd', 'Saves', '+6.1K', '', 80, 89, 23, -4, 1.8),
+    'branding-and-creative': () => E('board', 40, 42, 62, 0, `<div class="sw">${['#D7000F', '#16171B', '#F3EFEA', '#FF8A93'].map((c, j) => `<i style="background:${c};--j:${j}"></i>`).join('')}</div><div class="aa"><b>Aa</b><span><i class="ln" style="--lw:90%"></i><i class="ln" style="--lw:70%"></i><i class="ln" style="--lw:80%"></i></span></div><div class="mk"><i></i><i></i><i></i></div>`) +
+      K('w', 'Brand recall', '+41%', 'barsup', 82, 26, 27, 6, 1.4) + K('pk', 'Assets delivered', '86', 'bars', 80, 62, 26, -5, 1.6) + K('kk', 'On-brand score', '96%', 'donut', 26, 86, 25, -4, 1.8),
+    'aigc-ai-generated-content': () => E('srch', 50, 14, 82, 0, `<i class="spark"></i><span class="typ" data-type="red sports car, KL skyline at night"></span><i class="caret"></i>`) +
+      E('gen', 42, 50, 60, .2, [0, 1, 2, 3].map((j) => `<i class="t t${j}" style="--j:${j}"></i>`).join('')) +
+      K('w', 'Visuals made', '120', 'barsup', 82, 40, 26, 6, 2.2) + K('pk', 'Turnaround', '2 days', 'linedown', 22, 86, 28, -5, 2.4) + K('kk', 'Cost per visual', '−70%', '', 78, 82, 24, 5, 2.6),
+    // web & digital experience
+    'website-and-e-commerce-development': () => E('brw', 42, 42, 70, 0, `<div class="bb"><i></i><i></i><i></i><span class="ln"></span></div><div class="pg"><i class="hb"></i><i class="hh"></i><div class="row">${[0, 1, 2].map((j) => `<i class="pc" style="--j:${j}"></i>`).join('')}</div></div>`) +
+      K('kk', 'Page load', '1.2s', 'donut', 84, 22, 25, 6, 1.6) + K('w', 'Conversion rate', '+38%', 'barsup', 82, 60, 27, -5, 1.8) + K('pk', 'Orders online', '+52%', 'lineup', 30, 88, 28, -4, 2),
+    'app-development': () => E('phone app', 36, 50, 40, 0, `<div class="scrn">${[0, 1, 2].map((j) => `<div class="as a${j}"><i class="hh"></i><i class="ln" style="--lw:70%"></i><i class="ln" style="--lw:50%"></i><div class="tiles"><i></i><i></i></div></div>`).join('')}<div class="tab"><i></i><i></i><i></i><i></i></div></div>`) +
+      E('note', 72, 18, 40, .9, `<i class="av"></i><span><i class="ln" style="--lw:70%"></i><i class="ln" style="--lw:90%"></i></span>`) +
+      K('w', 'Downloads', '25K', 'lineup', 80, 52, 27, -5, 1.4) + K('rd', 'Store rating', '4.8', '', 76, 84, 24, 5, 1.6),
+    'hosting-and-maintenance': () => E('up', 50, 30, 84, 0, `<small>Uptime, last 90 days</small><b data-n="99.98%">99.98%</b><div class="ticks">${[...Array(30)].map((_, j) => `<i style="--j:${j}"></i>`).join('')}</div>`) +
+      E('srv', 30, 72, 48, .4, [0, 1, 2].map((j) => `<div class="rw"><i class="led" style="--j:${j}"></i><i class="ln" style="--lw:${70 - j * 12}%"></i></div>`).join('')) +
+      K('kk', 'Response time', '180ms', 'linedown', 80, 70, 27, 5, 1.4) + K('pk', 'Backups', 'Daily', '', 74, 92, 22, -4, 1.6),
+    'ai-chatbot': () => E('chat', 40, 46, 62, 0, `<div class="msg u" style="--j:0"><i class="ln" style="--lw:80%"></i></div><div class="msg b" style="--j:1"><i class="ln" style="--lw:90%"></i><i class="ln" style="--lw:60%"></i></div><div class="msg u" style="--j:2"><i class="ln" style="--lw:60%"></i></div><div class="msg b dots" style="--j:3"><i></i><i></i><i></i></div>`) +
+      K('w', 'First reply', '3s', 'linedown', 82, 22, 26, 6, 1.4) + K('rd', 'Leads captured', '+65%', '', 84, 56, 24, -5, 1.6) + K('pk', 'Chats handled', '1,240', 'barsup', 78, 86, 26, 4, 1.8),
+    'loyalty-and-retention': () => E('mcard', 40, 30, 62, 0, `<small>Member</small><b class="pts" data-n="2,480">2,480</b><span class="pl">points</span><div class="stamps">${[...Array(8)].map((_, j) => `<i style="--j:${j}"></i>`).join('')}</div>`) +
+      K('w', 'Repeat customers', '+27%', 'barsup', 22, 80, 28, -5, 1.2) + K('pk', 'Members', '3,900', 'lineup', 54, 86, 27, 3, 1.4) + K('kk', 'Redeemed', '41%', 'donut', 84, 74, 25, 6, 1.6),
     'hero-a': () => K('w', 'Cost per lead', '−38%', 'linedown', 50, 50, 70, -7, .3),
     'hero-b': () => K('rd', 'Return on ad spend', '2.1×', '', 40, 34, 62, 6, .5) + K('kk', 'Leads', '+280%', 'barsup', 62, 70, 62, -5, .7) };
   const T = new WeakMap();

@@ -82,3 +82,9 @@ html:not(.v4js) .v4-pt{display:none}html:not(.v4js) .v4-pk{grid-template-columns
 /* 11 Dec audit: on a phone the "pick a row" tabs wrap instead of running off the screen edge mid-word; with 3 tabs or fewer they no longer stretch down the whole panel */
 @media (max-width:760px){.v4-pt{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;column-gap:20px}.v4-pt button{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:44px;font-size:17px;text-align:left}}
 @media (min-width:761px){.v4-pt:not(:has(button:nth-child(4))) button{flex:0 0 auto;min-height:72px}}
+/* 15 Dec, phone ("make all pages mobile optimised"): the tab row read as loose grey words. On a phone the tabs are square buttons in two
+   even columns, 48px tall, the chosen one filled red; long names wrap inside their own box. */
+@media (max-width:760px){.v4-pt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-wrap:nowrap;border:0;margin:0 0 18px}
+  .v4-pt button{min-height:48px;padding:10px 12px;border:0;box-shadow:inset 0 0 0 1.5px rgba(14,15,18,.3);justify-content:center;text-align:center;font:600 15px/1.2 var(--b);letter-spacing:0;color:#0E0F12;text-decoration:none!important;white-space:normal;overflow-wrap:break-word}
+  .v4-pt button[aria-selected=true]{background:var(--red);color:#fff;box-shadow:none;padding-left:12px}
+  .v4-pt button:only-child,.v4-pt button:last-child:nth-child(odd){grid-column:1/-1}}
