@@ -39,4 +39,19 @@
   // ---- sections settle into place as they arrive
   const secs = $$('.ab-sec'); secs.forEach((s) => $$('h2, .ab-oc p, .ab-b, .ab-h, .ab-been, .ab-talk p', s).forEach((el, i) => { el.setAttribute('data-rv', ''); el.style.transitionDelay = Math.min(i, 5) * 70 + 'ms'; }));
   if ('IntersectionObserver' in window && !RM) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' }); secs.forEach((s) => io.observe(s)); } else secs.forEach((s) => s.classList.add('in'));
+  // ---- 16 Dec, David: "make it fucking cool, parallax". One scroll loop sets variables; CSS moves things with translate / scale / rotate only
+  if (!RM && !STILL) { const cl = (v) => Math.max(0, Math.min(1, v)), H = $('.ab-hero'), rows = $$('.ab-mr'), mq = $('.ab-mq'), bpx = $('.ab-bp'), of = $('.ab-of'), bis = $$('.ab-b'), lede = $('.ab-lede');
+    // the team photo opens out with a clip, and a clipped lazy picture never starts loading in Chrome: load it now
+    if (of) { const im = $('img', of); if (im) im.loading = 'eager'; }
+    // the lead line fills in word by word as it rises through the screen
+    let words = []; if (lede) { const wrap = (n) => { [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const w = document.createElement('span'); w.className = 'w'; w.textContent = t; f.appendChild(w); } }); c.replaceWith(f); } else if (c.nodeType === 1) wrap(c); }); }; wrap(lede); words = $$('.w', lede); }
+    let rq = 0; const tick = () => { rq = 0; const vh = innerHeight, ph = innerWidth < 821;
+      if (H) H.style.setProperty('--sp', cl(scrollY / H.offsetHeight).toFixed(4));
+      if (mq) { const r = mq.getBoundingClientRect(), t = (vh - r.top) / (vh + r.height); rows.forEach((x, i) => { const w = x.scrollWidth / 6; x.style.transform = `translate3d(${(i ? -w * 2 + t * w * 1.2 : -w * .4 - t * w * 1.2).toFixed(1)}px,0,0)`; }); }
+      if (bpx) { const r = bpx.getBoundingClientRect(), t = (r.top + r.height / 2 - vh / 2) / vh; bpx.style.setProperty('--bpy', (Math.max(-1, Math.min(1, t)) * -7).toFixed(2) + '%'); }
+      if (words.length) { const r = lede.getBoundingClientRect(), t = cl((vh * .88 - r.top) / (vh * .88 - vh * .32)), n = Math.round(t * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < n)); }
+      if (of) { const r = of.getBoundingClientRect(), t = cl((vh - r.top) / (vh * .85)); of.style.setProperty('--ofx', ((1 - t) * (ph ? 4 : 9)).toFixed(2) + '%'); of.style.setProperty('--ofr', ((1 - t) * 32).toFixed(1) + 'px'); of.style.setProperty('--ofs', (1 + (1 - t) * .12).toFixed(4)); }
+      bis.forEach((b, i) => { const r = b.getBoundingClientRect(), t = (r.top + r.height / 2 - vh / 2) / vh; b.style.setProperty('--acr', (t * 40).toFixed(1) + 'deg'); b.style.setProperty('--biy', (t * (i ? 34 : 22)).toFixed(1) + 'px'); });
+      A.sp = H ? +H.style.getPropertyValue('--sp') : 0; A.lit = words.filter((w) => w.classList.contains('lit')).length; A.words = words.length; };
+    const go = () => { if (!rq) rq = requestAnimationFrame(tick); }; addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); go(); A.tick = tick; }
 })();
