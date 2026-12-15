@@ -36,7 +36,7 @@
       L.classList.toggle('pin', want); L.style.height = ''; L._pin = null; L._on = null; if (ol) ol.style.transform = ''; L.querySelectorAll('.px-f').forEach((f) => { f.style.clipPath = ''; });
       if (!want) { L.querySelectorAll('.px-f').forEach((f) => f.classList.toggle('on', +f.dataset.i === 0)); continue; }
       const nh = Math.round(nav ? nav.getBoundingClientRect().height : 0); L.style.setProperty('--nh', nh + 'px'); win.scrollTop = 0;
-      const n = rows.length, cs = rows.map((r) => r.offsetTop + r.offsetHeight / 2), HOLD = Math.round(Math.max(120, Math.min(220, innerHeight * .22)));
+      const n = rows.length, cs = rows.map((r) => r.offsetTop + r.offsetHeight / 2), HOLD = Math.round(Math.max(260, Math.min(460, innerHeight * .5)));
       const M = cs.slice(1).map((c, i) => Math.round(Math.max(120, (c - cs[i]) * 1.25))), g = []; let at = HOLD; M.forEach((m) => { g.push(at); at += m + HOLD; });
       L.style.height = Math.round(innerHeight - nh + at) + 'px';
       L._pin = { n, cs, M, g, R: at, ol, win, fs: [...L.querySelectorAll('.px-f')], pad: parseFloat(getComputedStyle(rows[0].querySelector('a')).paddingTop) * .9, bar: L.querySelector('.px-bar'), y0: L.getBoundingClientRect().top + scrollY - nh }; }
