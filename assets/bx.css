@@ -32,9 +32,13 @@ body.bx{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--grid:linear-gra
 .bx-sg .go{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff;transition:background .3s,color .3s,transform .3s}.bx-sg .go svg{width:15px;height:15px}.bx-sg a:hover .go{background:#fff;color:var(--red);transform:rotate(45deg)}
 /* the brick wall, beside the system diagram */
 .bx-wall{background:var(--grid),var(--paper)}.bx-wall p{margin:18px 0 0;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:#2a2d33;text-wrap:pretty}
-.bx-dc{border-radius:var(--sr);overflow:hidden;background:radial-gradient(70% 80% at 100% 0,rgba(215,0,15,.5),rgba(215,0,15,0) 60%),#0E0F12;box-shadow:0 40px 70px -46px rgba(14,15,18,.7);line-height:0}
-.bx-dg{width:100%;height:auto;display:block}.bx-dg .ln{fill:none;stroke:rgba(255,255,255,.34);stroke-width:1.4;stroke-dasharray:3 5}.bx-dg .pu{fill:#FF2D3D;filter:drop-shadow(0 0 5px #FF2D3D)}
-.bx-dg .nd rect{fill:#fff}.bx-dg .nd text{font:600 13.5px var(--b);fill:#0E0F12;letter-spacing:-.01em}.bx-dg .hub rect{fill:#D7000F;stroke:rgba(255,255,255,.5);stroke-width:1.2}.bx-dg .hub text{font:700 17px var(--b);fill:#fff;letter-spacing:-.02em}.bx-dg .hub .s{font:500 9.5px var(--mono);letter-spacing:.04em;fill:rgba(255,255,255,.86)}
+.bx-dc{border-radius:var(--sr);overflow:hidden;background:#0B0C0F;box-shadow:0 0 0 1px rgba(14,15,18,.9),0 50px 80px -40px rgba(14,15,18,.75),0 30px 90px -50px rgba(215,0,15,.55);line-height:0}
+.bx-dg{width:100%;height:auto;display:block}.bx-dg .bar path{stroke:rgba(255,255,255,.08);fill:none}.bx-dg .bar circle{fill:rgba(255,255,255,.16)}
+.bx-dg .ring circle{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1}.bx-dg .ring .w{stroke:rgba(255,58,72,.6)}
+.bx-dg .ln{fill:none;stroke:rgba(255,255,255,.13);stroke-width:1.5}.bx-dg .bm{fill:none;stroke:#FF3A48;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:16 100;stroke-dashoffset:16}
+.bx-dg .ic{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bx-dg .nd rect{fill:#17191F;stroke:rgba(255,255,255,.14);stroke-width:1}.bx-dg .nd text{font:600 13px var(--b);fill:rgba(255,255,255,.78);letter-spacing:-.005em}
+.bx-dg .hub rect{stroke:rgba(255,255,255,.35);stroke-width:1}.bx-dg .hub .gl{stroke:none;opacity:.55}.bx-dg .hub text{font:700 16px var(--b);fill:#fff;letter-spacing:-.02em}.bx-dg .hub .s{font:500 10px var(--mono);letter-spacing:.06em;fill:rgba(255,255,255,.6)}
 /* when you need it: stacked rows on red, as the home's wins rows */
 .bx-needs{background:radial-gradient(60% 70% at 12% 0,#FF3F1F,rgba(255,63,31,0) 62%),radial-gradient(70% 80% at 100% 100%,rgba(84,0,7,.9),rgba(84,0,7,0) 70%),#D7000F;color:#fff;border-radius:var(--sr);margin:0 clamp(8px,1vw,14px);overflow:hidden;isolation:isolate}
 .bx-needs::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--noise);opacity:.08;pointer-events:none}.bx-needs h2{color:#fff}.bx-needs .bx-head>p{color:rgba(255,255,255,.88)}
