@@ -33,12 +33,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing.laptop.jpg",
    "w": 1080,
-   "h": 7250
+   "h": 6940
   },
   "phone": {
    "src": "shots/services__performance-marketing.phone.jpg",
    "w": 585,
-   "h": 13782
+   "h": 13278
   }
  },
  {
@@ -75,12 +75,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__paid-advertising__meta-ads.laptop.jpg",
    "w": 1080,
-   "h": 6718
+   "h": 6640
   },
   "phone": {
    "src": "shots/services__performance-marketing__paid-advertising__meta-ads.phone.jpg",
    "w": 585,
-   "h": 12786
+   "h": 12660
   }
  },
  {
@@ -89,12 +89,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__paid-advertising__tiktok-and-xhs-ads.laptop.jpg",
    "w": 1080,
-   "h": 6262
+   "h": 6184
   },
   "phone": {
    "src": "shots/services__performance-marketing__paid-advertising__tiktok-and-xhs-ads.phone.jpg",
    "w": 585,
-   "h": 11462
+   "h": 11336
   }
  },
  {
@@ -117,12 +117,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__ai-seo.laptop.jpg",
    "w": 1080,
-   "h": 7226
+   "h": 6994
   },
   "phone": {
    "src": "shots/services__performance-marketing__ai-seo.phone.jpg",
    "w": 585,
-   "h": 13292
+   "h": 12914
   }
  },
  {
@@ -131,12 +131,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__lead-generation.laptop.jpg",
    "w": 1080,
-   "h": 6808
+   "h": 6730
   },
   "phone": {
    "src": "shots/services__performance-marketing__lead-generation.phone.jpg",
    "w": 585,
-   "h": 13130
+   "h": 13004
   }
  },
  {
@@ -145,12 +145,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__tactical-campaigns.laptop.jpg",
    "w": 1080,
-   "h": 6126
+   "h": 5970
   },
   "phone": {
    "src": "shots/services__performance-marketing__tactical-campaigns.phone.jpg",
    "w": 585,
-   "h": 10702
+   "h": 10450
   }
  },
  {
@@ -159,12 +159,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content.laptop.jpg",
    "w": 1080,
-   "h": 7408
+   "h": 7254
   },
   "phone": {
    "src": "shots/services__creative-and-content.phone.jpg",
    "w": 585,
-   "h": 13606
+   "h": 13354
   }
  },
  {
@@ -187,12 +187,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content__video-production.laptop.jpg",
    "w": 1080,
-   "h": 7790
+   "h": 7634
   },
   "phone": {
    "src": "shots/services__creative-and-content__video-production.phone.jpg",
    "w": 585,
-   "h": 13918
+   "h": 13666
   }
  },
  {
@@ -201,12 +201,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content__kol-and-ugc-marketing.laptop.jpg",
    "w": 1080,
-   "h": 6396
+   "h": 6240
   },
   "phone": {
    "src": "shots/services__creative-and-content__kol-and-ugc-marketing.phone.jpg",
    "w": 585,
-   "h": 11700
+   "h": 11448
   }
  },
  {
@@ -215,12 +215,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content__branding-and-creative.laptop.jpg",
    "w": 1080,
-   "h": 7200
+   "h": 6966
   },
   "phone": {
    "src": "shots/services__creative-and-content__branding-and-creative.phone.jpg",
    "w": 585,
-   "h": 12772
+   "h": 12394
   }
  },
  {
@@ -229,12 +229,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content__aigc-ai-generated-content.laptop.jpg",
    "w": 1080,
-   "h": 5258
+   "h": 5026
   },
   "phone": {
    "src": "shots/services__creative-and-content__aigc-ai-generated-content.phone.jpg",
    "w": 585,
-   "h": 9214
+   "h": 8836
   }
  },
  {
@@ -257,12 +257,12 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__website-and-e-commerce-development.laptop.jpg",
    "w": 1080,
-   "h": 7384
+   "h": 7306
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__website-and-e-commerce-development.phone.jpg",
    "w": 585,
-   "h": 14128
+   "h": 14002
   }
  },
  {
