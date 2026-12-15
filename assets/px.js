@@ -14,15 +14,37 @@
     for (const e of els) { const r = e.parentElement.getBoundingClientRect();
       if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) continue;
       const c = r.top + r.height / 2 - vh / 2; e.style.transform = k ? `translate3d(0,${(-c * +e.dataset.px * k).toFixed(1)}px,0)` : ''; }
-    for (const L of lists) { if (hovered.get(L) != null) continue; const rows = [...L.querySelectorAll('.px-row')]; let best = 0, bd = 1e9;
+    for (const L of lists) { if (L._pin) { pinned(L); continue; } if (hovered.get(L) != null) continue; const rows = [...L.querySelectorAll('.px-row')]; let best = 0, bd = 1e9;
       rows.forEach((row, i) => { const r = row.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh * 0.5); if (d < bd) { bd = d; best = i; } });
       show(L, best); } }
   const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  // 3. On a laptop screen the list holds in place, as the home page's services do (15 Dec): .pin in px.css. The section gets the height of the scroll it needs;
+  //    each name has a short hold in the middle of the window, then glides to the next one (smoothstep over the middle half of its step), and the frame follows the name.
+  const LEAD = .3, TAIL = .45, ss = (t) => t * t * (3 - 2 * t), nav = document.querySelector('header.nav');
+  function pinned(L) { const P = L._pin, v = (scrollY - P.y0) / P.step - LEAD, c = Math.max(0, Math.min(P.n - 1, v)), k = Math.min(P.n - 2, Math.floor(c)), f = c - k,
+      x = k + ss(Math.max(0, Math.min(1, (f - .35) / .5))), j = Math.min(P.n - 2, Math.floor(x)), y = P.cs[j] + (P.cs[j + 1] - P.cs[j]) * (x - j),
+      wh = P.win.clientHeight, oh = P.ol.offsetHeight, ty = Math.max(Math.min(0, wh - oh), Math.min(0, wh / 2 - y));
+    P.ol.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`;
+    P.win.style.setProperty('--mt', Math.min(22, -ty / wh * 100).toFixed(1) + '%'); P.win.style.setProperty('--mb', Math.min(22, Math.max(0, oh + ty - wh) / wh * 100).toFixed(1) + '%');
+    if (P.bar) P.bar.style.transform = `scaleX(${(c / (P.n - 1)).toFixed(4)})`;
+    show(L, Math.round(x)); }
+  function lay() { for (const L of lists) { const rows = [...L.querySelectorAll('.px-row')], ol = L.querySelector('.px-rows'), win = L.querySelector('.px-win');
+      const want = !!win && !PH.matches && !RM.matches && rows.length > 1 && innerHeight >= 460;
+      L.classList.toggle('pin', want); L.style.height = ''; L._pin = null; if (ol) ol.style.transform = '';
+      if (!want) continue;
+      const nh = Math.round(nav ? nav.getBoundingClientRect().height : 0); L.style.setProperty('--nh', nh + 'px'); win.scrollTop = 0;
+      const n = rows.length, step = Math.round(Math.max(240, Math.min(420, innerHeight * .45)));
+      L.style.height = Math.round(innerHeight - nh + (LEAD + n - 1 + TAIL) * step) + 'px';
+      L._pin = { n, step, ol, win, bar: L.querySelector('.px-bar'), y0: L.getBoundingClientRect().top + scrollY - nh, cs: rows.map((r) => r.offsetTop + r.offsetHeight / 2) }; }
+    go(); }
   for (const L of lists) L.querySelectorAll('.px-row').forEach((row) => {
-    row.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; hovered.set(L, +row.dataset.i); show(L, +row.dataset.i); });
+    row.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || L._pin) return; hovered.set(L, +row.dataset.i); show(L, +row.dataset.i); });
     row.addEventListener('pointerleave', () => { hovered.set(L, null); go(); });
-    row.addEventListener('focusin', () => show(L, +row.dataset.i)); });
-  addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); RM.addEventListener('change', go); go();
+    // a name reached with the Tab key: the page scrolls to where that name holds, and the window never scrolls by itself
+    row.addEventListener('focusin', () => { const P = L._pin; if (P) { P.win.scrollTop = 0; scrollTo({ top: Math.round(P.y0 + (LEAD + +row.dataset.i + .1) * P.step), behavior: 'instant' }); } else show(L, +row.dataset.i); }); });
+  addEventListener('scroll', go, { passive: true }); addEventListener('resize', lay); addEventListener('load', lay); RM.addEventListener('change', lay); PH.addEventListener('change', lay);
+  if (document.fonts) document.fonts.ready.then(lay); lay();
+  window.PX_PIN = () => lists.map((L) => L._pin && { n: L._pin.n, step: L._pin.step, y0: L._pin.y0, on: L._on });
 })();
 
 // ---- scenes (14 Dec, David: "请你认真生成合适的图片/视频/动画 ... 元素应该要和homepage 类似") ----

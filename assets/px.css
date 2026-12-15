@@ -21,16 +21,16 @@
 .px-list.dark .px-h{color:#FF3B46}
 .px-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,96px);align-items:start}
 .px-rows{list-style:none;margin:0;padding:0}
-.px-row a{position:relative;display:block;padding:clamp(40px,11svh,120px) 64px clamp(40px,11svh,120px) 0;border-top:1px solid var(--dim);color:var(--dim);text-decoration:none;transition:color .45s var(--ease)}
-.px-row:last-child a{border-bottom:1px solid var(--dim)}
-.px-row.on a{color:var(--ink)}
+.px-row>a{position:relative;display:block;padding:clamp(40px,11svh,120px) 64px clamp(40px,11svh,120px) 0;border-top:1px solid var(--dim);color:var(--dim);text-decoration:none;transition:color .45s var(--ease)}
+.px-row:last-child>a{border-bottom:1px solid var(--dim)}
+.px-row.on>a{color:var(--ink)}
 .px-n{display:block;font:700 clamp(44px,6.2vw,108px)/.95 var(--cap);letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;transition:translate .5s var(--ease)}
 .px-s{display:block;max-width:38ch;margin-top:16px;font-size:clamp(16px,1.15vw,19px);line-height:1.45;font-weight:500}
 .px-go{position:absolute;right:0;top:50%;width:52px;height:52px;translate:0 -50%;border:2px solid currentColor;border-radius:50%;transition:background .3s,border-color .3s,color .3s}
 .px-go::before{content:"";position:absolute;inset:0;margin:auto;width:14px;height:14px;border-top:2px solid currentColor;border-right:2px solid currentColor;translate:-2px 0;rotate:45deg}
 .px-row.on .px-go{color:#fff;background:#D7000F;border-color:#D7000F}
-@media (hover:hover){.px-row a:hover .px-n{translate:14px 0;color:#D7000F}.px-list.dark .px-row a:hover .px-n{color:#FF3B46}}
-.px-row a:focus-visible{outline:3px solid #D7000F;outline-offset:4px}
+@media (hover:hover){.px-row>a:hover .px-n{translate:14px 0;color:#D7000F}.px-list.dark .px-row>a:hover .px-n{color:#FF3B46}}
+.px-row>a:focus-visible{outline:3px solid #D7000F;outline-offset:4px}
 .px-ph{display:none}
 
 .px-frame{position:sticky;top:calc(50svh - min(34svh,330px) + 30px);height:min(68svh,660px);overflow:hidden;background:#1B0408}
@@ -52,13 +52,13 @@
   .px-hl{left:20px;right:20px;bottom:24px;max-width:none;padding-top:70px;background:linear-gradient(0deg,rgba(18,2,5,.92) 40%,rgba(18,2,5,0))}
   .px-line{font-size:17px;margin-bottom:16px}.px-down{display:none}
   .px-list{padding:64px 20px}.px-grid{display:block}.px-frame{display:none}
-  .px-row a{padding:26px 0 30px;color:var(--ink)}
+  .px-row>a{padding:26px 0 30px;color:var(--ink)}
   .px-ph{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;margin-bottom:18px;background:#1B0408}
   .px-ph img{position:absolute;left:0;width:100%;top:-10%;height:120%;object-fit:cover}
   .px-n{font-size:clamp(34px,11vw,56px);padding-right:58px}.px-s{padding-right:58px}
   .px-go{top:auto;bottom:34px;translate:none;width:44px;height:44px;color:#fff;background:#D7000F;border-color:#D7000F}
 }
-@media (prefers-reduced-motion:reduce){.px-f,.px-f img,.px-row a,.px-n{transition:none}.px-down i{animation:none}[data-px]{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.px-f,.px-f img,.px-row>a,.px-n{transition:none}.px-down i{animation:none}[data-px]{transform:none!important}}
 
 /* ---- a review as one loud line (14 Dec: "too wordy ... more impactful"): the client's own sentence, word for word; the rest opens below ---- */
 .v3-said.big{position:relative;overflow:hidden;isolation:isolate;padding:clamp(80px,11vw,180px) var(--gx);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,90px);align-items:end}
@@ -249,3 +249,24 @@
 /* phone: the "sample numbers" note reads at 15px; long one-word titles ("MANAGEMENT") step down so they keep the margin */
 @media (max-width:760px){.px-note,.px-note.ph{font-size:15px!important}.px-n{overflow-wrap:break-word;font-size:clamp(30px,10vw,56px)}}
 @media (max-width:760px){.px-hero.scn .px-giant{font-size:min(calc((100vw - 40px) / (var(--w) * .58)),18vw)}}
+
+/* ---- the list holds in place, like the home page's services (15 Dec, David: "make the experience like home page section? now it feels like its being cut off and not smooth ... the red needs to be to the bottom").
+        px.js adds .pin on a laptop screen: the section is made as tall as the scroll it needs, the stage sticks under the menu and fills the rest of the screen,
+        the names glide up one at a time with a short hold on each, and the red frame runs from the menu to the bottom of the screen and out to its right edge.
+        The white line along the bottom of the frame is how far through you are. Phones, reduced motion and very short windows keep the plain list above. */
+.px-bar{display:none}
+.px-list.pin{padding-top:0;padding-bottom:0}
+.px-list.pin .px-grid{position:sticky;top:var(--nh,78px);height:calc(100svh - var(--nh,78px));align-items:stretch;margin-right:calc(-1 * var(--gx))}
+.px-list.pin .px-left{display:flex;flex-direction:column;min-height:0;padding-top:clamp(28px,5svh,64px)}
+.px-list.pin .px-h{margin-bottom:clamp(8px,1.6svh,20px)}
+.px-list.pin .px-win{position:relative;flex:1;min-height:0;overflow:hidden;--m:linear-gradient(transparent calc(var(--mt,0%) * .45),#000 var(--mt,0%),#000 calc(100% - var(--mb,0%)),transparent calc(100% - var(--mb,0%) * .45));-webkit-mask-image:var(--m);mask-image:var(--m)}
+.px-list.pin .px-rows{position:absolute;left:0;right:0;top:0;will-change:transform}
+.px-list.pin .px-row>a{padding-block:clamp(28px,7svh,84px)}
+.px-list.pin .px-row:last-child>a{border-bottom:0}
+.px-list.pin .px-fw{position:relative;top:auto;height:100%}
+.px-list.pin .px-frame{position:absolute;inset:0;height:auto}
+.px-list.pin .px-fw .px-note{position:absolute;z-index:3;left:24px;bottom:22px;margin:0;color:rgba(255,255,255,.72)}
+.px-list.pin .px-bar{display:block;position:absolute;z-index:4;left:0;right:0;bottom:0;height:4px;background:#fff;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.px-row:not(.on) .px-kids{color:var(--dim);transition:color .45s var(--ease)}
+.px-list.pin .px-row:last-child .px-kids{padding-bottom:clamp(28px,7svh,84px)}
+.px-list.pin .px-n{font-size:clamp(40px,min(6.2vw,11.5svh),108px)}
