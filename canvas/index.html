@@ -70,7 +70,7 @@ body.det #detail{display:flex}
 #detail .dh button{width:32px;height:32px;border:0;border-radius:6px;background:var(--panel2);font-size:18px;line-height:1}
 #detail .dtabs{display:flex;gap:4px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
 #detail .dtabs button{height:32px;padding:0 14px;border:0;border-radius:6px;background:var(--panel2);font-weight:600}#detail .dtabs button[aria-pressed=true]{background:#fff;color:#111}
-#detail .dtabs #dCm{margin-left:auto}#detail .dtabs #dCm[aria-pressed=true]{background:var(--red);color:#fff}
+#detail .dtabs #dHide{margin-left:auto}#detail .dtabs #dHide[hidden]{display:none}#detail .dtabs #dHide[hidden]+#dCm{margin-left:auto}body.dnhide #dNotes{display:none}#detail .dtabs #dCm[aria-pressed=true]{background:var(--red);color:#fff}
 #dNotes{max-height:28%;overflow:auto;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}#dNotes:empty{display:none}
 #dNotes .nt{margin:8px 0}
 #dBody{flex:1;overflow:auto;padding:16px;overscroll-behavior:contain}
@@ -121,7 +121,7 @@ body.det.detmin #dTab{display:block}
 <aside id="notes" aria-label="Comments"><h3>Comments</h3><div class="flt" id="flt"><button data-f="open" aria-pressed="true">Open</button><button data-f="done" aria-pressed="false">Resolved</button><button data-f="all" aria-pressed="false">All</button></div><div id="saved"></div><div id="nl"></div>
   <div class="acts"><button class="pri" id="sWa">Send on WhatsApp</button><button id="sMail">Send by email</button><button id="sCopy">Copy all</button><button id="sFile">Save / load file</button></div></aside>
 <aside id="detail" aria-label="Page"><div class="dh"><div class="dt"><b id="dTitle"></b><span id="dPath"></span></div><button id="dWide" title="Bigger panel" aria-pressed="false">⤢</button><a id="dOpen" target="_blank" rel="noopener">Open page ↗</a><button id="dMin" title="Hide this panel ( ] )" aria-label="Hide panel">»</button><button id="dClose" title="Close (Esc)" aria-label="Close">×</button></div>
-<div class="dtabs"><button data-k="laptop" aria-pressed="true">Laptop</button><button data-k="phone" aria-pressed="false">Phone</button><button id="dCm" aria-pressed="false">✎ Comment</button></div>
+<div class="dtabs"><button data-k="laptop" aria-pressed="true">Laptop</button><button data-k="phone" aria-pressed="false">Phone</button><button id="dHide" title="Show or hide this page's comments" hidden></button><button id="dCm" aria-pressed="false">✎ Comment</button></div>
 <div id="dNotes"></div><div id="dBody"><div id="dStage"><iframe id="dFrame" title="Live page"></iframe><div id="dLayer" aria-hidden="true"></div></div></div></aside>
 <button id="dTab" title="Show the page panel ( ] )">‹ PAGE</button><div id="hint">Click anywhere on a screen to leave a comment · Esc to stop</div><div id="toast"></div><input type="file" id="fileIn" accept="application/json" hidden>
 <script>
@@ -302,7 +302,8 @@ body.det.detmin #dTab{display:block}
     if (b && b !== det.b) { det.b = b; select(b); } $('#dTitle').textContent = b ? b.s.title : (w.document.title || p); $('#dPath').textContent = p; $('#dOpen').href = w.location.href;
     w.addEventListener('scroll', drawLivePins, { passive: true }); w.addEventListener('resize', drawLivePins); setTimeout(drawLivePins, 600); drawLivePins(); });
   function drawLivePins() { layer.querySelectorAll('.pin').forEach((p) => p.remove()); const w = win(); if (!det) return; const mine = notes.map((n, i) => [n, i]).filter(([n]) => n.path === det.path);
-    $('#dNotes').innerHTML = mine.filter(([n]) => shown(n)).map(([n, i]) => card(n, i, `${n.kind} · ${Math.round(n.y)}% down`)).join('');
+    const vis = mine.filter(([n]) => shown(n)); $('#dNotes').innerHTML = vis.map(([n, i]) => card(n, i, `${n.kind} · ${Math.round(n.y)}% down`)).join('');
+    const hb = $('#dHide'), hid = document.body.classList.contains('dnhide'); hb.hidden = !vis.length; hb.textContent = `💬 ${vis.length} · ${hid ? 'Show' : 'Hide'}`; hb.setAttribute('aria-pressed', String(!hid));
     if (!w) return; const dh = w.document.documentElement.scrollHeight, sy = w.scrollY, sc = det.sc || 1, W0 = SIZE[det.kind][0];
     for (const [n, i] of mine) { if (n.kind !== det.kind || !shown(n)) continue; const top = (n.y / 100 * dh - sy) * sc, left = n.x / 100 * W0 * sc; if (top < -10 || top > stage.clientHeight + 30) continue;
       const p = document.createElement('div'); p.className = 'pin' + (n.done ? ' done' : ''); p.dataset.id = n.id; p.style.left = left + 'px'; p.style.top = top + 'px'; p.textContent = i + 1; p.title = n.text || n.link || 'attachment'; p.onclick = (e) => { e.stopPropagation(); openNote(n, p); }; layer.append(p); } }
@@ -312,6 +313,9 @@ body.det.detmin #dTab{display:block}
     if (n.kind !== det.kind) { openDetail(det.b, n.kind); setTimeout(go, 1500); } else go(); });
   document.querySelectorAll('#detail .dtabs [data-k]').forEach((t) => (t.onclick = () => { if (!det) return; const keep = det.b; det.kind = t.dataset.k; document.querySelectorAll('#detail .dtabs [data-k]').forEach((x) => x.setAttribute('aria-pressed', String(x === t))); fit(); const w = win(); if (w) w.location.reload(); }));
   $('#dClose').onclick = closeDetail;
+  // hide / show the page's comment list (pins stay on the page); remembered in this browser
+  if (localStorage.getItem('bm-canvas-dnotes') === '0') document.body.classList.add('dnhide');
+  $('#dHide').onclick = () => { const h = document.body.classList.toggle('dnhide'); localStorage.setItem('bm-canvas-dnotes', h ? '0' : '1'); drawLivePins(); requestAnimationFrame(fit); };
   const toggleRight = () => { if (!document.body.classList.contains('det')) return; document.body.classList.toggle('detmin'); setTimeout(() => { apply(); fit(); }, 30); };
   $('#dMin').onclick = toggleRight; $('#dTab').onclick = toggleRight;
   addEventListener('keydown', (e) => { if (e.target.closest('input,textarea')) return; if (e.key === '[') toggleLeft(); else if (e.key === ']') toggleRight(); else if ((e.metaKey || e.ctrlKey) && e.key === '\\') { e.preventDefault(); toggleLeft(); toggleRight(); } });
