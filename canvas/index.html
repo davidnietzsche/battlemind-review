@@ -93,7 +93,9 @@ body.detwide{--det:calc(100vw - var(--side) - 16px)}
 .flt{display:flex;gap:4px;padding:0 10px 10px}.flt button{flex:1;height:30px;border:0;border-radius:6px;background:var(--panel2);font-weight:600;font-size:12px}.flt button[aria-pressed=true]{background:#fff;color:#111}
 .nt{position:relative}.nt .rs{position:absolute;right:8px;top:8px;height:26px;padding:0 9px;border:0;border-radius:6px;background:#fff;color:#111;font-weight:700;font-size:12px}.nt .rs:hover{background:#D7000F;color:#fff}
 .nt.done .rs{background:var(--panel2);color:var(--tx)}.nt .h{padding-right:92px}.nt time{color:var(--mute);font-size:11px}
-#saved{color:var(--mute);font-size:11px;padding:0 14px 8px}
+#saved{color:var(--mute);font-size:11px;padding:0 14px 8px}#saved.off{color:#ffb020}
+.pop #pl{margin:6px 0 0}.pop .att{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.pop .up{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1.5px dashed #bbb;border-radius:7px;font-size:13px;font-weight:600;color:#444;cursor:pointer}.pop .up:hover{border-color:var(--red);color:var(--red)}.pop .chip{font-size:12px;padding:4px 8px;border-radius:6px;background:#f1f1f1;color:#333;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pop .chip.bad{background:#fde8e8;color:#b00}.pop .tip{font-size:11px;color:#888;margin-top:4px}
+.lk{display:block;margin-top:6px;font-size:13px;color:#ff6b74;word-break:break-all}.pop .lk{color:var(--red)}.th{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.th img,.th video{max-width:100%;max-height:160px;border-radius:6px;background:#000;display:block}.th a{display:block;max-width:100%}.pop .th img,.pop .th video{max-height:200px}
 /* collapse / expand both side panels (15 Dec) */
 #layers{transition:transform .2s}
 @media (min-width:821px){body.nolay{--side:0px}body.nolay #layers{transform:translateX(-100%)}}
@@ -212,13 +214,29 @@ body.det.detmin #dTab{display:block}
   mc.addEventListener('pointerdown', (e) => { const r = mc.getBoundingClientRect(), wx = (e.clientX - r.left) / MS, wy = (e.clientY - r.top) / MS; cx = vw() / 2 - wx * z; cy = vh() / 2 - wy * z; apply(); });
   // comments: kept in this browser; sent as one message
   let notes = []; try { notes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+  // shared comments: one database for everyone (bm-comments.bobwork.ai); this browser keeps a copy and anything not sent yet
+  const API = new URLSearchParams(location.search).get('api') || 'https://bm-comments.bobwork.ai/api/battlemind';
+  let online = null;
+  const api = async (m, p, body, type) => { const r = await fetch(API + p, { method: m, headers: body === undefined ? {} : { 'Content-Type': type || 'application/json' }, body: body === undefined ? undefined : type ? body : JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || 'error ' + r.status); e.status = r.status; throw e; } return j; };
+  const cache = () => { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch {} };
+  const status = () => { const el = $('#saved'), k = notes.filter((n) => !n.s).length; el.classList.toggle('off', online === false || k > 0);
+    el.textContent = online === false ? `Offline: ${notes.length} comment${notes.length === 1 ? '' : 's'} kept in this browser, sending when back` : k ? `${k} not sent yet, retrying` : notes.length ? `${notes.length} comment${notes.length === 1 ? '' : 's'} · shared, everyone with the link sees them` : online ? 'Comments are shared: everyone with the link sees them' : ''; };
+  const send = async (m, p, body) => { try { const r = await api(m, p, body); online = true; return r; } catch (e) { if (!e.status) online = false; toast('Not sent (' + e.message + '). Kept here, will retry.'); status(); return null; } };
+  let pulling = false;
+  async function pull() { if (pulling) return; pulling = true; try { const srv = await api('GET', '/notes'); online = true;
+      for (const n of notes.filter((n) => !n.s && !srv.some((x) => x.id === n.id))) { try { srv.push(await api('POST', '/notes', n)); } catch (e) { if (e.status === 400) n.bad = 1; } }
+      const pend = notes.filter((n) => !n.s && !n.bad && !srv.some((x) => x.id === n.id));
+      notes = srv.map((n) => ({ ...n, s: 1 })).concat(pend); cache(); render(); } catch { online = false; status(); } finally { pulling = false; } }
+  setInterval(() => { if (!document.hidden) pull(); }, 15000); addEventListener('visibilitychange', () => { if (!document.hidden) pull(); }); addEventListener('online', pull);
+  const attHtml = (n) => (n.link ? `<a class="lk" href="${esc(n.link)}" target="_blank" rel="noopener">🔗 ${esc(n.link.replace(/^https?:\/\//, '').slice(0, 70))}</a>` : '') + (n.files && n.files.length ? `<div class="th">${n.files.map((f) => String(f.type).startsWith('video/') ? `<video src="${esc(f.url)}" controls preload="metadata" playsinline></video>` : `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.name || 'screenshot')}" loading="lazy"></a>`).join('')}</div>` : '');
   // ask the browser to keep this site's storage (not cleared when space runs low)
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   let flt = 'open'; const shown = (n) => flt === 'all' || (flt === 'done' ? n.done : !n.done);
   const ago = (t) => { if (!t) return ''; const d = (Date.now() - new Date(t)) / 60000; return d < 1 ? 'just now' : d < 60 ? Math.round(d) + ' min ago' : d < 1440 ? Math.round(d / 60) + ' h ago' : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
-  const card = (n, i, label) => `<div class="nt${n.done ? ' done' : ''}" data-id="${n.id}"><button class="rs" data-rs="${n.id}">${n.done ? 'Reopen' : '✓ Resolve'}</button><div class="h"><i>${i + 1}</i>${label}${n.name ? ' · ' + esc(n.name) : ''}</div><p>${esc(n.text)}</p><time>${ago(n.at)}${n.done ? ' · resolved' + (n.doneAt ? ' ' + ago(n.doneAt) : '') : ''}</time></div>`;
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(notes)); $('#saved').textContent = `${notes.length} comment${notes.length === 1 ? '' : 's'} saved in this browser`; } catch { toast('Could not save. Use Save / load file to keep a copy.'); } render(); };
-  const resolve = (id) => { const n = notes.find((x) => x.id === id); if (!n) return; n.done = !n.done; n.doneAt = n.done ? new Date().toISOString() : null; save(); toast(n.done ? 'Resolved' : 'Reopened'); };
+  const card = (n, i, label) => `<div class="nt${n.done ? ' done' : ''}" data-id="${n.id}"><button class="rs" data-rs="${n.id}">${n.done ? 'Reopen' : '✓ Resolve'}</button><div class="h"><i>${i + 1}</i>${label}${n.name ? ' · ' + esc(n.name) : ''}</div>${n.text ? `<p>${esc(n.text)}</p>` : ''}${attHtml(n)}<time>${n.s ? '' : 'not sent yet · '}${ago(n.at)}${n.done ? ' · resolved' + (n.doneAt ? ' ' + ago(n.doneAt) : '') : ''}</time></div>`;
+  const save = () => { cache(); render(); };
+  const upd = (id, r) => { const n = notes.find((x) => x.id === id); if (n && r) { Object.assign(n, r, { s: 1 }); save(); } };
+  const resolve = async (id) => { const n = notes.find((x) => x.id === id); if (!n) return; n.done = !n.done; n.doneAt = n.done ? new Date().toISOString() : null; save(); toast(n.done ? 'Resolved' : 'Reopened'); if (n.s) upd(id, await send('PATCH', '/notes/' + id, { done: n.done })); else pull(); };
   document.addEventListener('click', (e) => { const r = e.target.closest('[data-rs]'); if (r) { e.stopPropagation(); resolve(r.dataset.rs); } }, true);
   $('#flt').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; flt = b.dataset.f; document.querySelectorAll('#flt [data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); });
   const setCm = (on) => { document.body.classList.toggle('cm', on); $('#bCm').setAttribute('aria-pressed', String(on)); };
@@ -227,36 +245,47 @@ body.det.detmin #dTab{display:block}
   const where = (n) => { const s = S.find((x) => x.path === n.path); return `${s ? s.title : n.path} · ${n.kind} · ${Math.round(n.y)}% down`; };
   function render() { document.querySelectorAll('.pin').forEach((p) => p.remove());
     notes.forEach((n, i) => { if (!shown(n)) return; const b = boards.find((x) => x.s.path === n.path); if (!b) return; const f = b.frames.find((q) => q.kind === n.kind), p = document.createElement('div'); p.className = 'pin' + (n.done ? ' done' : ''); p.dataset.id = n.id;
-      p.style.left = n.x + '%'; p.style.top = n.y + '%'; p.textContent = i + 1; p.title = n.text; p.addEventListener('pointerdown', (e) => e.stopPropagation()); p.onclick = (e) => { e.stopPropagation(); openNote(n, p); }; f.el.append(p); });
+      p.style.left = n.x + '%'; p.style.top = n.y + '%'; p.textContent = i + 1; p.title = n.text || n.link || 'attachment'; p.addEventListener('pointerdown', (e) => e.stopPropagation()); p.onclick = (e) => { e.stopPropagation(); openNote(n, p); }; f.el.append(p); });
     if (det) drawDetailPins();
     $('#nCount').textContent = notes.filter((n) => !n.done).length;
     const open = notes.filter((n) => !n.done).length, done = notes.length - open; $('#flt [data-f="open"]').textContent = `Open ${open}`; $('#flt [data-f="done"]').textContent = `Resolved ${done}`; $('#flt [data-f="all"]').textContent = `All ${notes.length}`;
     const list = notes.map((n, i) => [n, i]).filter(([n]) => shown(n));
     $('#nl').innerHTML = list.length ? list.map(([n, i]) => card(n, i, esc(where(n)))).join('') : `<p style="color:var(--mute);padding:8px 4px">${notes.length ? (flt === 'done' ? 'Nothing resolved yet.' : 'Everything is resolved.') : 'No comments yet. Press ✎ Comment, then click anywhere on a screen.'}</p>`;
-    $('#saved').textContent = notes.length ? `${notes.length} comment${notes.length === 1 ? '' : 's'} saved in this browser` : '';
+    status();
     document.querySelectorAll('#layers .it').forEach((it) => { const k = notes.filter((n) => n.path === it.dataset.path && !n.done).length, em = it.querySelector('em'); em.hidden = !k; em.textContent = k; }); apply(); }
-  $('#nl').addEventListener('click', (e) => { const d = e.target.closest('.nt'); if (!d) return; const n = notes.find((x) => x.id === d.dataset.id), b = boards.find((x) => x.s.path === n.path), f = b.frames.find((q) => q.kind === n.kind);
+  $('#nl').addEventListener('click', (e) => { if (e.target.closest('a,video')) return; const d = e.target.closest('.nt'); if (!d) return; const n = notes.find((x) => x.id === d.dataset.id), b = boards.find((x) => x.s.path === n.path), f = b.frames.find((q) => q.kind === n.kind);
     z = .6; cx = vw() / 2 - (f.x + f.w * n.x / 100) * z; cy = vh() / 2 - (f.y + f.h * n.y / 100) * z; select(b); apply(); const p = document.querySelector(`.pin[data-id="${n.id}"]`); if (p) { p.classList.add('hl'); setTimeout(() => p.classList.remove('hl'), 1600); } });
   let pop = null; const closePop = () => { if (pop) pop.remove(); pop = null; };
   const showPop = (html, px, py) => { closePop(); pop = document.createElement('div'); pop.className = 'pop'; pop.innerHTML = html; document.body.append(pop); const r = pop.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, px + 10)) + 'px'; pop.style.top = Math.max(52, Math.min(innerHeight - r.height - 8, py + 10)) + 'px'; return pop; };
   function placeAt(px, py) { const hit = boardAt(px, py); if (!hit) { toast('Click on a screen to comment'); return; } const { b, f, wx, wy } = hit; addNote(b.s.path, f.kind, (wx - f.x) / f.w * 100, (wy - f.y) / f.h * 100, px, py); }
   function addNote(path, kind, x, yy, px, py) {
-    const p = showPop(`<div class="who">${esc(where({ path, kind, y: yy }))}</div><input id="pn" placeholder="Your name" value="${esc(localStorage.getItem(NAMEKEY) || '')}" autocomplete="name"><textarea id="pt" placeholder="What should change here?"></textarea><div class="row"><button id="pc">Cancel</button><button class="pri" id="ps">Add comment</button></div>`, px, py);
+    const p = showPop(`<div class="who">${esc(where({ path, kind, y: yy }))}</div><input id="pn" placeholder="Your name" value="${esc(localStorage.getItem(NAMEKEY) || '')}" autocomplete="name"><textarea id="pt" placeholder="What should change here?"></textarea><input id="pl" type="url" placeholder="Reference link (optional)"><div class="att"><label class="up">📎 Screenshot or video<input id="pf" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple hidden></label></div><div class="tip">Tip: paste a screenshot straight in with ⌘V</div><div class="row"><button id="pc">Cancel</button><button class="pri" id="ps">Add comment</button></div>`, px, py);
+    const files = [], busy = new Set(), att = p.querySelector('.att');
+    const upload = async (f) => { const vid = f.type.startsWith('video/'), max = vid ? 80 : 15, chip = document.createElement('span'); chip.className = 'chip'; chip.textContent = '⏳ ' + (f.name || 'screenshot'); att.append(chip);
+      if (!/^(image\/(png|jpeg|webp|gif)|video\/(mp4|webm|quicktime))$/.test(f.type)) { chip.className = 'chip bad'; chip.textContent = '✕ ' + (f.name || 'file') + ': pictures or videos only'; return; }
+      if (f.size > max * 1048576) { chip.className = 'chip bad'; chip.textContent = `✕ ${f.name}: over ${max} MB`; return; }
+      const job = api('POST', '/upload', f, f.type); busy.add(job); try { const r = await job; files.push({ file: r.file, name: f.name || 'screenshot', type: r.type, url: r.url }); chip.textContent = '✓ ' + (f.name || 'screenshot'); } catch (e) { chip.className = 'chip bad'; chip.textContent = '✕ ' + (f.name || 'file') + ': ' + e.message; } finally { busy.delete(job); } };
+    p.querySelector('#pf').onchange = (e) => { [...e.target.files].forEach(upload); e.target.value = ''; };
+    p.addEventListener('paste', (e) => { const fs = [...(e.clipboardData?.files || [])]; if (fs.length) { e.preventDefault(); fs.forEach(upload); } });
     p.querySelector(localStorage.getItem(NAMEKEY) ? '#pt' : '#pn').focus(); p.querySelector('#pc').onclick = closePop;
-    p.querySelector('#ps').onclick = () => { const t = p.querySelector('#pt').value.trim(), nm = p.querySelector('#pn').value.trim(); if (!t) return p.querySelector('#pt').focus(); if (nm) localStorage.setItem(NAMEKEY, nm);
-      notes.push({ id: Math.random().toString(36).slice(2, 10), path, kind, x: +x.toFixed(2), y: +yy.toFixed(2), text: t, name: nm, at: new Date().toISOString() }); save(); closePop(); toast('Comment added'); }; }
-  function openNote(n, pinEl) { const r = pinEl.getBoundingClientRect(); const p = showPop(`<div class="who">${esc(where(n))}${n.name ? ' · ' + esc(n.name) : ''}</div><p>${esc(n.text)}</p><div class="row"><button class="del" id="pd">Delete</button><button id="pe">Edit</button><button class="pri" id="pr">${n.done ? 'Reopen' : 'Resolve'}</button></div>`, r.right, r.top);
-    p.querySelector('#pd').onclick = () => { if (confirm('Delete this comment?')) { notes = notes.filter((x) => x !== n); save(); closePop(); } }; p.querySelector('#pr').onclick = () => { closePop(); resolve(n.id); };
-    p.querySelector('#pe').onclick = () => { p.querySelector('p').outerHTML = `<textarea id="pt">${esc(n.text)}</textarea>`; const bt = p.querySelector('#pe'); bt.textContent = 'Save'; bt.className = 'pri'; bt.onclick = () => { n.text = p.querySelector('#pt').value.trim() || n.text; save(); closePop(); }; }; }
+    p.querySelector('#ps').onclick = async () => { const t = p.querySelector('#pt').value.trim(), nm = p.querySelector('#pn').value.trim(); let l = p.querySelector('#pl').value.trim();
+      if (l && !/^https?:\/\//i.test(l)) l = 'https://' + l; if (l) { try { new URL(l); } catch { toast('That link does not look right'); return p.querySelector('#pl').focus(); } }
+      if (busy.size) { const b = p.querySelector('#ps'); b.textContent = 'Uploading…'; b.disabled = true; await Promise.allSettled([...busy]); }
+      if (!t && !l && !files.length) { const b = p.querySelector('#ps'); b.textContent = 'Add comment'; b.disabled = false; return p.querySelector('#pt').focus(); } if (nm) localStorage.setItem(NAMEKEY, nm);
+      const n = { id: Math.random().toString(36).slice(2, 10), path, kind, x: +x.toFixed(2), y: +yy.toFixed(2), text: t, name: nm, link: l, files: files.slice(), at: new Date().toISOString() };
+      notes.push(n); save(); closePop(); const r = await send('POST', '/notes', n); if (r) { upd(n.id, r); toast('Comment added · everyone can see it'); } }; }
+  function openNote(n, pinEl) { const r = pinEl.getBoundingClientRect(); const p = showPop(`<div class="who">${esc(where(n))}${n.name ? ' · ' + esc(n.name) : ''}</div><p>${esc(n.text)}</p>${attHtml(n)}<div class="row"><button class="del" id="pd">Delete</button><button id="pe">Edit</button><button class="pri" id="pr">${n.done ? 'Reopen' : 'Resolve'}</button></div>`, r.right, r.top);
+    p.querySelector('#pd').onclick = async () => { if (!confirm('Delete this comment for everyone?')) return; closePop(); if (n.s && !(await send('DELETE', '/notes/' + n.id))) return; notes = notes.filter((x) => x.id !== n.id); save(); }; p.querySelector('#pr').onclick = () => { closePop(); resolve(n.id); };
+    p.querySelector('#pe').onclick = () => { p.querySelector('p').outerHTML = `<textarea id="pt">${esc(n.text)}</textarea>`; const bt = p.querySelector('#pe'); bt.textContent = 'Save'; bt.className = 'pri'; bt.onclick = async () => { const t = p.querySelector('#pt').value.trim(); closePop(); if (!t || t === n.text) return; n.text = t; save(); if (n.s) upd(n.id, await send('PATCH', '/notes/' + n.id, { text: t })); else pull(); }; }; }
   document.addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target) && !e.target.closest('.pin')) closePop(); }, true);
-  const digest = () => { const open = notes.filter((n) => !n.done); return `Battle Mind website: ${open.length} comment${open.length === 1 ? '' : 's'}\n${location.href.split('#')[0]}\n\n` + open.map((n, i) => `${i + 1}. ${where(n)}\n${n.text}${n.name ? `\n(${n.name})` : ''}`).join('\n\n'); };
+  const digest = () => { const open = notes.filter((n) => !n.done); return `Battle Mind website: ${open.length} comment${open.length === 1 ? '' : 's'}\n${location.href.split('#')[0]}\n\n` + open.map((n, i) => `${i + 1}. ${where(n)}\n${n.text}${n.link ? `\n${n.link}` : ''}${(n.files || []).map((f) => f.url ? `\n${f.url}` : '').join('')}${n.name ? `\n(${n.name})` : ''}`).join('\n\n'); };
   const toast = (t) => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => (el.style.display = 'none'), 1800); };
   $('#sWa').onclick = () => notes.some((n) => !n.done) ? open('https://wa.me/?text=' + encodeURIComponent(digest()), '_blank') : toast('No open comments yet');
   $('#sMail').onclick = () => notes.some((n) => !n.done) ? (location.href = 'mailto:?subject=' + encodeURIComponent('Battle Mind website comments') + '&body=' + encodeURIComponent(digest())) : toast('No open comments yet');
   $('#sCopy').onclick = async () => { try { await navigator.clipboard.writeText(digest()); toast('Copied'); } catch { toast('Copy did not work in this browser'); } };
   $('#sFile').onclick = () => { const p = showPop(`<div class="who">Pins included, so someone else can load them onto their board</div><div class="row" style="justify-content:stretch"><button class="pri" id="fx" style="flex:1">Save comments file</button><button id="fl" style="flex:1">Load a file</button></div>`, innerWidth - 340, 90);
     p.querySelector('#fx').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(notes, null, 1)], { type: 'application/json' })); a.download = 'battle-mind-comments.json'; a.click(); closePop(); }; p.querySelector('#fl').onclick = () => $('#fileIn').click(); };
-  $('#fileIn').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const add = JSON.parse(await f.text()); let k = 0; for (const n of add) if (n && n.id && !notes.some((x) => x.id === n.id) && S.some((s) => s.path === n.path)) { notes.push(n); k++; } save(); toast(k + ' comments loaded'); } catch { toast('That is not a comments file'); } closePop(); e.target.value = ''; };
+  $('#fileIn').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const add = JSON.parse(await f.text()); let k = 0; for (const n of add) if (n && n.id && !notes.some((x) => x.id === n.id) && S.some((s) => s.path === n.path)) { const c = { ...n }; delete c.s; notes.push(c); k++; } save(); pull(); toast(k + ' comments loaded'); } catch { toast('That is not a comments file'); } closePop(); e.target.value = ''; };
   // ---- the page panel: the live page, with comments pinned to the page ----
   let det = null; const fr = $('#dFrame'), stage = $('#dStage'), layer = $('#dLayer'), dBody = $('#dBody'); const SIZE = { laptop: [1440, 900], phone: [390, 844] };
   const pathOf = (loc) => { let p = decodeURIComponent(loc.pathname).replace(/^\/battlemind-review/, '').replace(/index\.html$/, ''); if (p.length > 1) p = p.replace(/\/$/, ''); return p || '/'; };
@@ -276,9 +305,9 @@ body.det.detmin #dTab{display:block}
     $('#dNotes').innerHTML = mine.filter(([n]) => shown(n)).map(([n, i]) => card(n, i, `${n.kind} · ${Math.round(n.y)}% down`)).join('');
     if (!w) return; const dh = w.document.documentElement.scrollHeight, sy = w.scrollY, sc = det.sc || 1, W0 = SIZE[det.kind][0];
     for (const [n, i] of mine) { if (n.kind !== det.kind || !shown(n)) continue; const top = (n.y / 100 * dh - sy) * sc, left = n.x / 100 * W0 * sc; if (top < -10 || top > stage.clientHeight + 30) continue;
-      const p = document.createElement('div'); p.className = 'pin' + (n.done ? ' done' : ''); p.dataset.id = n.id; p.style.left = left + 'px'; p.style.top = top + 'px'; p.textContent = i + 1; p.title = n.text; p.onclick = (e) => { e.stopPropagation(); openNote(n, p); }; layer.append(p); } }
+      const p = document.createElement('div'); p.className = 'pin' + (n.done ? ' done' : ''); p.dataset.id = n.id; p.style.left = left + 'px'; p.style.top = top + 'px'; p.textContent = i + 1; p.title = n.text || n.link || 'attachment'; p.onclick = (e) => { e.stopPropagation(); openNote(n, p); }; layer.append(p); } }
   const drawDetailPins = drawLivePins;
-  $('#dNotes').addEventListener('click', (e) => { const d = e.target.closest('.nt'); if (!d) return; const n = notes.find((x) => x.id === d.dataset.id);
+  $('#dNotes').addEventListener('click', (e) => { if (e.target.closest('a,video')) return; const d = e.target.closest('.nt'); if (!d) return; const n = notes.find((x) => x.id === d.dataset.id);
     const go = () => { const w = win(); if (!w) return; w.scrollTo({ top: n.y / 100 * w.document.documentElement.scrollHeight - (stage.clientHeight / (det.sc || 1)) / 2, behavior: 'smooth' }); setTimeout(() => { const p = layer.querySelector(`.pin[data-id="${n.id}"]`); if (p) { p.classList.add('hl'); setTimeout(() => p.classList.remove('hl'), 1600); } }, 700); };
     if (n.kind !== det.kind) { openDetail(det.b, n.kind); setTimeout(go, 1500); } else go(); });
   document.querySelectorAll('#detail .dtabs [data-k]').forEach((t) => (t.onclick = () => { if (!det) return; const keep = det.b; det.kind = t.dataset.k; document.querySelectorAll('#detail .dtabs [data-k]').forEach((x) => x.setAttribute('aria-pressed', String(x === t))); fit(); const w = win(); if (w) w.location.reload(); }));
@@ -297,7 +326,7 @@ body.det.detmin #dTab{display:block}
   // the board's comment mode also lets you comment on the live page
   new MutationObserver(syncDcm).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   // start: the page in the link, otherwise the top of the board at a readable size
-  render(); const m = /#p=([^&]+)/.exec(location.hash), b0 = m && boards.find((b) => b.s.path === decodeURIComponent(m[1]));
+  render(); pull(); const m = /#p=([^&]+)/.exec(location.hash), b0 = m && boards.find((b) => b.s.path === decodeURIComponent(m[1]));
   if (b0) { select(b0); zoomTo(b0); openDetail(b0, innerWidth <= 820 ? 'phone' : 'laptop'); } else { z = Math.min(.3, (vw() - 100) / (boards[0].w + BG + boards[1].w)); cx = 50; cy = 80; apply(); }
 })();
 </script>
