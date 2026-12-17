@@ -8,8 +8,9 @@
   const hero = $('.ab-hero'), top = $('.ab-top'), ppl = $$('.ab-p'), foc = $('.ab-foc');
   if (hero && ppl.length) { A.n = ppl.length; const tag = $('.ab-tag', foc); let px = 0, py = 0, raf = 0;
     const fit = () => { const W = top.clientWidth, H = top.clientHeight, ph = W <= 820;
-      const FW = ph ? Math.min(W * .34, 150) : Math.max(130, Math.min(W * .118, 196)), cx = W / 2, cy = H * (ph ? .4 : .37); A.box = { W, H, FW, cx, cy }; hero.style.setProperty('--ab-gap', Math.round(FW * 1.62 + 2 * Math.max(20, W * .022)) + 'px'); hero.style.setProperty('--ab-cy', Math.round(cy) + 'px');
+      const FW = ph ? Math.min(W * .4, 176) : Math.max(170, Math.min(W * .168, 276)), cx = W / 2, cy = H * (ph ? .42 : .4); A.box = { W, H, FW, cx, cy }; hero.style.setProperty('--ab-gap', Math.round(FW * 1.62 + 2 * Math.max(26, W * .036)) + 'px'); hero.style.setProperty('--ab-cy', Math.round(cy) + 'px');
       hero.style.setProperty('--drop', Math.round(H * 1.25) + 'px');
+      const h1 = $('h1', hero), hl = $('.ab-l', hero), hr = $('.ab-r', hero); if (h1 && hl && hr) { h1.style.fontSize = ''; if (!ph) { const gap = parseFloat(hero.style.getPropertyValue('--ab-gap')) || 0, col = (h1.clientWidth - gap) / 2, w = Math.max(hl.offsetWidth, hr.offsetWidth); if (w > col && col > 0) h1.style.fontSize = (parseFloat(getComputedStyle(h1).fontSize) * col / w * .985).toFixed(2) + 'px'; A.fs = h1.style.fontSize || 'css'; } }
       for (const im of ppl) { const d = im.dataset, w = +im.getAttribute('width'), h = +im.getAttribute('height'), s = FW / (d.fw * w);
         im.style.setProperty('--s', s.toFixed(4)); im.style.setProperty('--x', (cx - d.cx * w * s).toFixed(1) + 'px'); im.style.setProperty('--y', (cy - d.cy * h * s).toFixed(1) + 'px'); im.classList.add('rdy'); }
       place(); };
@@ -20,7 +21,9 @@
     const ready = (im) => im.complete && im.naturalWidth > 0;
     const next = () => { let j = A.i; for (let k = 1; k < A.n; k++) { const c = (A.i + k) % A.n; if (ready(ppl[c])) { j = c; break; } } if (j === A.i) return;   // only someone whose picture has arrived steps in
       ppl[A.i].classList.remove('on'); A.i = j; ppl[A.i].classList.add('on'); A.turns++; foc.classList.add('sw'); setTimeout(() => { place(); foc.classList.remove('sw'); }, 240); };
-    A.next = next; A.loaded = () => ppl.filter(ready).length; fit(); const all = () => ppl.forEach((im) => (im.loading = 'eager')); if (document.readyState === 'complete') all(); else addEventListener('load', all);   // the rest of the team loads once the page has addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    A.next = next; A.loaded = () => ppl.filter(ready).length; fit(); const all = () => ppl.forEach((im) => (im.loading = 'eager')); if (document.readyState === 'complete') all(); else addEventListener('load', all);   /* the rest of the team loads once the page has loaded */
+    /* 17 Dec: these two calls had been swallowed by the comment above since the first build, so the brackets did not follow a resized window */
+    addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     if (!RM) hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const r = hero.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5; if (!raf) raf = requestAnimationFrame(() => { raf = 0; move(); }); });
     if (!RM && !STILL && A.n > 1) { let on = true; new IntersectionObserver((es) => { on = es[0].isIntersecting; }).observe(hero); setInterval(() => { if (on && !document.hidden) next(); }, 2600); } }
   // ---- 2 the photos inside the red brackets

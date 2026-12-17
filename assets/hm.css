@@ -26,6 +26,8 @@ main p,main li,main dd,main dt,main blockquote{text-transform:none}
 main>section{position:relative}
 main>section:not(#hero):not(.hm-flat){border-radius:var(--hm-sr) var(--hm-sr) 0 0;margin-top:calc(-1*var(--hm-sr))}
 main>section:not(:last-of-type){padding-bottom:calc(var(--hm-pb,clamp(64px,7vw,116px)) + var(--hm-sr))!important}
+/* a list that holds in place sets its own height for the scroll it needs (px.js): padding inside it let go of the red frame early (pin-check, 17 Dec) */
+main>section.px-list.pin{padding-top:0!important;padding-bottom:0!important}
 
 /* ---------- 3. the banner ---------- */
 .hm-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--hm-stage);padding:clamp(48px,6.2vw,104px) var(--gx) calc(clamp(52px,6.2vw,104px) + var(--hm-sr))!important;min-height:min(78svh,760px);display:grid;align-items:center}
@@ -81,7 +83,7 @@ body .v4-open>h2,body .v4-open>h2.long{margin:0;max-width:20ch;font:500 clamp(32
 body .v4-open>h2.long{max-width:26ch;font-size:clamp(28px,3.1vw,48px)!important;line-height:1.08!important}
 body .v4-open>h2::after{content:"";display:block;width:64px;height:4px;margin-top:clamp(18px,2vw,30px);border-radius:4px;background:var(--hm-red)}
 body .v4-fill{justify-self:start;max-width:34ch;font:400 clamp(18px,1.5vw,22px)/1.45 var(--hm-t);letter-spacing:-.01em;color:var(--hm-grey)}
-.v4js body .v4-fill span,body .v4-fill span{color:#8A8D94}body .v4-fill span.on{color:var(--hm-ink)}
+.v4js body .v4-fill span,body .v4-fill span{color:#686C73}body .v4-fill span.on{color:var(--hm-ink)}
 body .v4-open:not(:has(.v4-fill)){grid-template-columns:minmax(0,1fr)}
 body .v4-open>.hm-ico{grid-column:1/-1;margin-bottom:calc(-1*clamp(8px,2vw,40px))}
 /* three short answers */
@@ -155,7 +157,7 @@ body .v3-bars.hm-flat,body .v3-bars+.v3-bars{padding-top:0}
 body .v3-bars h2{margin:0 0 clamp(24px,2.8vw,44px);font-size:clamp(30px,3.5vw,53px)!important;line-height:1.06!important;color:var(--hm-ink)}
 body .v3-bl{display:block;padding:0;border-radius:var(--hm-r);overflow:hidden;box-shadow:0 40px 70px -50px rgba(60,0,6,.55)}
 body .v3-bar:nth-child(n){--wf:1;width:100%!important;transition:none}body details.v3-bar{display:block}
-body .v3-bar:nth-child(3n+1){--bc:#EC1727;--fc:#fff}body .v3-bar:nth-child(3n+2){--bc:#8C000A;--fc:#fff}body .v3-bar:nth-child(3n+3){--bc:#2B2C31;--fc:#fff}
+body .v3-bar:nth-child(3n+1){--bc:#E4111F;--fc:#fff}body .v3-bar:nth-child(3n+2){--bc:#8C000A;--fc:#fff}body .v3-bar:nth-child(3n+3){--bc:#2B2C31;--fc:#fff}
 body .v3-bar>summary,body a.v3-bar{display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,1.6vw,24px);min-height:clamp(72px,5.6vw,88px);padding:14px clamp(18px,2vw,30px)}
 body .v3-bar i{order:5;margin-left:auto;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
 body .v3-bar>summary .hm-ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff}body .v3-bar>summary .hm-ico svg{width:23px;height:23px}
@@ -315,6 +317,56 @@ body .s2-rv figure{padding:clamp(22px,2.2vw,32px);border:0;border-radius:var(--h
 body .s2-rv figure:nth-child(even){background:var(--hm-stage-r)}
 body .s2-rv .st{color:#FFD9A0}body .s2-rv blockquote{color:#fff;font:600 clamp(18px,1.5vw,22px)/1.3 var(--hm-t);letter-spacing:-.02em}body .s2-rv figcaption{color:rgba(255,255,255,.9)}
 
+/* ================= ROUND 3: About, to Sue's five slides (26 Nov) and her notes of 10 Dec ================= */
+/* 1 the banner: a close portrait in thick white brackets between the two halves of the line */
+body.about .ab-hero{height:clamp(620px,calc(100svh - 76px),920px);border-radius:0;background:var(--hm-stage-c)}
+body.about .ab-hero h1{font:600 clamp(38px,5vw,82px)/1 var(--hm-t);letter-spacing:-.045em;text-transform:none}
+body.about .abk{width:26%;border-width:clamp(12px,1.5vw,24px);border-radius:12px;filter:drop-shadow(0 20px 22px rgba(60,0,6,.5))}
+body.about .ab-lead{max-width:25ch;bottom:calc(clamp(22px,3.6vh,44px) + var(--hm-sr));font:500 clamp(16px,1.25vw,19px)/1.45 var(--hm-t)}
+/* 2 "We've been there": two round shapes, not one rectangle; the stage red; a thicker frame */
+body.about.about.about .ab-been{gap:clamp(10px,1.2vw,18px);min-height:clamp(440px,40vw,600px);border-radius:0!important;overflow:visible;background:none}
+body.about .ab-bt{border-radius:var(--hm-r);overflow:hidden;background:var(--hm-stage)}
+body.about .ab-bt h2{font:500 clamp(36px,4.4vw,66px)/1 var(--hm-t)!important;letter-spacing:-.045em!important}
+body.about .ab-bt p{font:400 clamp(16px,1.25vw,19px)/1.5 var(--hm-t)}
+body.about .ab-bp{border-radius:var(--hm-r)}
+body.about .ab-foc2{width:min(46%,340px)}
+body.about .ab-foc2 .abk{width:24%;border-width:clamp(14px,1.7vw,27px);border-radius:12px}
+/* 3 "Our origin": centred words over the photo, the photo in a round frame so it stays sharp at its real size */
+body.about .ab-origin{text-align:center;background:#fff}
+body.about .ab-origin h2{font:500 clamp(40px,5.4vw,84px)/1 var(--hm-t)!important;letter-spacing:-.05em!important}
+body.about .ab-lede{max-width:34ch;margin:clamp(18px,2vw,30px) auto 0;font:500 clamp(21px,2.1vw,32px)/1.24 var(--hm-t)}
+body.about .ab-origin .ab-oc{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin:clamp(24px,2.8vw,44px) auto 0;text-align:left}
+body.about .ab-origin .ab-oc p{padding-top:0;border-top:0;font-size:16.5px;color:var(--hm-grey)}
+body.about .ab-origin .ab-ob{text-align:center;display:flex;justify-content:center}
+body.about .ab-of{width:min(1240px,calc(100% - 2*var(--gx)));max-width:none;margin:clamp(-110px,-7vw,-36px) auto 0;border-radius:var(--hm-r);overflow:hidden}
+/* 4 the two brands: round cards */
+body.about .ab-brands{background:var(--hm-stone)}
+body.about .ab-b{overflow:hidden;background:#fff}
+body.about .ab-bd h3{font-size:clamp(24px,2.2vw,32px)!important}
+/* 5 "How we work": dark cards with the home banner's objects, one lit in the stage red */
+body.about .ab-how{margin:calc(-1*var(--hm-sr)) 0 0;border-radius:var(--hm-sr) var(--hm-sr) 0 0;background:radial-gradient(60% 70% at 100% 0,rgba(215,0,15,.46),rgba(215,0,15,0) 60%),radial-gradient(50% 60% at 0 100%,rgba(140,0,10,.3),rgba(140,0,10,0) 62%),#0E0F12}body.about .ab-how::before{content:none}
+body.about .ab-how h2{font:500 clamp(30px,3.5vw,53px)/1.06 var(--hm-t)!important;letter-spacing:-.04em!important;color:#fff}
+body.about .ab-hc{list-style:none;margin:clamp(26px,3vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(clamp(150px,13vw,200px),auto) auto auto;gap:clamp(10px,1.2vw,18px)}
+body.about .ab-hc.n3{grid-template-columns:repeat(3,minmax(0,1fr))}body.about .ab-hc.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.about.about.about .ab-how.cards .ab-h{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-height:0;padding:clamp(20px,1.8vw,28px);border:0;border-radius:var(--hm-r)!important;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+body.about .ab-how.cards .ab-h::before{background:var(--hm-stage)}
+body.about .ab-how.cards .ab-h.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 40px 60px -40px rgba(215,0,15,.8)}
+body.about .ab-how.cards .ab-h img{width:clamp(76px,6.6vw,108px);height:clamp(76px,6.6vw,108px);margin:-4px 0 0 -6px;align-self:start}
+body.about .ab-how.cards .ab-h h3{display:block;align-self:end;min-height:0;margin:18px 0 0;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.3);font:600 clamp(19px,1.6vw,25px)/1.15 var(--hm-t)!important;letter-spacing:-.02em!important;text-transform:none!important;color:#fff}
+body.about .ab-how.cards .ab-h p{margin:14px 0 0;min-height:0;font:400 15.5px/1.55 var(--hm-t);color:rgba(255,255,255,.86)}
+body .sec.hm-cn .hm-cnl{max-width:60ch;margin:clamp(14px,1.6vw,22px) auto 0;color:#fff;font:400 clamp(16px,1.2vw,18px)/1.55 var(--hm-t);text-wrap:pretty}
+@media (max-width:1000px){body.about .ab-hc,body.about .ab-hc.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  body.about .ab-hero{height:auto}body.about .ab-hero h1{font-size:clamp(40px,12vw,60px)}body.about .ab-lead{max-width:none;bottom:auto;padding-bottom:calc(30px + var(--hm-sr))}
+  body.about.about.about .ab-been{min-height:0}
+  body.about .ab-origin .ab-oc{grid-template-columns:minmax(0,1fr)}
+  body.about .ab-of{width:calc(100% - 28px);margin-top:14px}
+}
+@media (max-width:560px){body.about .ab-hc,body.about .ab-hc.n3,body.about .ab-hc.n2{grid-template-columns:minmax(0,1fr)}
+  body.about .ab-hc{grid-auto-rows:auto}
+  body.about.about.about .ab-how.cards .ab-h{display:grid;grid-row:auto;grid-template-rows:none;grid-template-columns:72px minmax(0,1fr);column-gap:14px;min-height:0}
+  body.about .ab-how.cards .ab-h img{grid-row:1/3;width:72px;height:72px;margin:0}body.about .ab-how.cards .ab-h h3{margin:0}body.about .ab-how.cards .ab-h p{grid-column:2;min-height:0}}
+
 /* ---------- phones ---------- */
 @media (max-width:900px){
   .hm-hero{min-height:0;padding-top:clamp(34px,8vw,56px)!important}
@@ -337,7 +389,7 @@ body .s2-rv .st{color:#FFD9A0}body .s2-rv blockquote{color:#fff;font:600 clamp(1
 @media (max-width:900px){
   body .v3-posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}body .v3-posts b{font-size:17px}
   body .v3-lead{grid-template-columns:minmax(0,1fr);margin-left:16px;margin-right:16px}
-  body .v3-team{padding-left:14px;padding-right:14px}body .v3-team p{padding:7px 11px 8px;font-size:12.5px;border-radius:12px}body .v3-team b{font-size:15px}
+  body .v3-team{padding-left:14px;padding-right:14px}body .v3-team p{padding:7px 10px 8px;font-size:14px;line-height:1.25;border-radius:12px}body .v3-team b{font-size:15px}
   body .v3-logos{gap:8px;padding-left:12px;padding-right:12px}body .v3-logos li{padding:6px 16px 6px 6px;font-size:14.5px}body .v3-logos img{width:42px;height:42px;padding:5px}
   body .mq-tr li{width:80vw}
   body .v3-contact h1,body .v3-contact h1[data-long]{font-size:clamp(36px,10vw,52px)}
@@ -345,4 +397,9 @@ body .s2-rv .st{color:#FFD9A0}body .s2-rv blockquote{color:#fff;font:600 clamp(1
   body .s2-say p{font-size:clamp(22px,6vw,30px)}
 }
 @media (max-width:560px){body .v3-posts{grid-template-columns:minmax(0,1fr)}}
+/* Battle X on a phone: each service keeps its picture (they were hidden, leaving five blocks of words) */
+@media (max-width:760px){
+  body.bx.bx .bx-sg li a{grid-template-columns:76px minmax(0,1fr) 44px!important;grid-template-areas:"i t g" "i p p"!important;align-items:start}
+  body.bx .bx-sg .bx-sc{display:block;grid-area:i;width:76px;margin:0;border-radius:16px}
+}
 @media (prefers-reduced-motion:reduce){.hm-cnp img{animation:none}.hm-win img{transition:none}}

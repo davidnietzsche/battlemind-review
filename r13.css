@@ -937,3 +937,22 @@ footer li a{position:relative}footer li a::before{content:"";position:absolute;i
 @media (max-width:760px){p.fine{font-size:15px}}
 @media (max-width:760px){body p.fine{font-size:15px!important}}
 @media (max-width:760px){body .astk p.fine{font-size:15px!important}}
+
+/* ================= 17 Dec, Sue's three pins on the home page (canvas comments C17-1 and C17-3; C17-2 was the screenshot, see tools/canvas-shots.mjs) ================= */
+/* C17-3 "Make the red gradient between these two sections seamless" (analytics → Battle wins). They are one surface now: the light that opens Battle wins
+   starts inside the bottom of analytics (two halves of the same ellipse, measured in px so they meet), both fade to the same wine red along the join,
+   Battle wins has no rounded sheet top, and the thin arc fades out before the join so it is not cut by it. */
+html[data-look="stage"] .an{background:radial-gradient(84% 640px at 18% calc(100% - var(--sr)),#EA1420 0%,rgba(234,20,32,0) 58%),linear-gradient(0deg,#4A0308 0,#4A0308 var(--sr),rgba(74,3,8,0) 380px),var(--stage-r)}
+html[data-look="stage"] .cs{border-radius:0;background:radial-gradient(84% 640px at 18% 0,#EA1420 0%,rgba(234,20,32,0) 58%),linear-gradient(180deg,#4A0308 0,rgba(74,3,8,0) 250px),var(--st-dark),var(--st-base)}
+html[data-look="stage"] .an .arc.a1{-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,0) calc(min(92vw,1100px) - 62vw - var(--sr) - 6px));mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,0) calc(min(92vw,1100px) - 62vw - var(--sr) - 6px))}
+/* C17-1 "sizing fit of each character to container quite off". The three drawings have different shapes (the owl is tall, the chameleon and the robot are wide),
+   and one width for all made the owl look a third bigger. Each now covers the same area and they stand on one line. */
+@media (min-width:901px){
+  [data-cast="toy"] .acc .pch{align-items:flex-end;top:64px;bottom:122px}
+  [data-cast="toy"] .acc .pn[data-k="perf"] .pch img{max-width:min(74%,286px);max-height:100%}
+  [data-cast="toy"] .acc .pn[data-k="video"] .pch img{max-width:min(89%,344px);max-height:83%}
+  [data-cast="toy"] .acc .pn[data-k="web"] .pch img{max-width:min(85%,326px);max-height:87.5%}
+}
+/* phones: the small "That's a job for" label in the chat reply was 11.5px (mobile-check sees it only when the reply happens to be on screen) */
+@media (max-width:900px){.dgb.rp small{font-size:14px;letter-spacing:.06em}}
+

@@ -1,30 +1,30 @@
 [
  {
   "path": "/",
-  "title": "Home",
+  "title": "Battle Mind | Data-Intelligent Digital Marketing Agency in Kuala Lumpur",
   "laptop": {
    "src": "shots/home.laptop.jpg",
    "w": 1080,
-   "h": 7170
+   "h": 6040
   },
   "phone": {
    "src": "shots/home.phone.jpg",
    "w": 585,
-   "h": 12282
+   "h": 10654
   }
  },
  {
   "path": "/services",
-  "title": "Services (which service do I need?)",
+  "title": "Which Digital Marketing Service Do I Need?",
   "laptop": {
    "src": "shots/services.laptop.jpg",
    "w": 1080,
-   "h": 3740
+   "h": 3324
   },
   "phone": {
    "src": "shots/services.phone.jpg",
    "w": 585,
-   "h": 8236
+   "h": 7872
   }
  },
  {
@@ -33,12 +33,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing.laptop.jpg",
    "w": 1080,
-   "h": 7654
+   "h": 6460
   },
   "phone": {
    "src": "shots/services__performance-marketing.phone.jpg",
    "w": 585,
-   "h": 16006
+   "h": 16814
   }
  },
  {
@@ -47,12 +47,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__paid-advertising.laptop.jpg",
    "w": 1080,
-   "h": 5676
+   "h": 4774
   },
   "phone": {
    "src": "shots/services__performance-marketing__paid-advertising.phone.jpg",
    "w": 585,
-   "h": 12634
+   "h": 13116
   }
  },
  {
@@ -61,12 +61,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__paid-advertising__google-ads.laptop.jpg",
    "w": 1080,
-   "h": 6388
+   "h": 5644
   },
   "phone": {
    "src": "shots/services__performance-marketing__paid-advertising__google-ads.phone.jpg",
    "w": 585,
-   "h": 12532
+   "h": 13916
   }
  },
  {
@@ -75,12 +75,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__paid-advertising__meta-ads.laptop.jpg",
    "w": 1080,
-   "h": 7450
+   "h": 6540
   },
   "phone": {
    "src": "shots/services__performance-marketing__paid-advertising__meta-ads.phone.jpg",
    "w": 585,
-   "h": 15004
+   "h": 16008
   }
  },
  {
@@ -89,12 +89,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__paid-advertising__tiktok-and-xhs-ads.laptop.jpg",
    "w": 1080,
-   "h": 7198
+   "h": 6160
   },
   "phone": {
    "src": "shots/services__performance-marketing__paid-advertising__tiktok-and-xhs-ads.phone.jpg",
    "w": 585,
-   "h": 13958
+   "h": 14816
   }
  },
  {
@@ -103,12 +103,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__paid-advertising__marketplace-ads.laptop.jpg",
    "w": 1080,
-   "h": 5888
+   "h": 6024
   },
   "phone": {
    "src": "shots/services__performance-marketing__paid-advertising__marketplace-ads.phone.jpg",
    "w": 585,
-   "h": 13114
+   "h": 12208
   }
  },
  {
@@ -117,12 +117,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__ai-seo.laptop.jpg",
    "w": 1080,
-   "h": 7848
+   "h": 6986
   },
   "phone": {
    "src": "shots/services__performance-marketing__ai-seo.phone.jpg",
    "w": 585,
-   "h": 15178
+   "h": 16756
   }
  },
  {
@@ -131,12 +131,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__lead-generation.laptop.jpg",
    "w": 1080,
-   "h": 7454
+   "h": 6858
   },
   "phone": {
    "src": "shots/services__performance-marketing__lead-generation.phone.jpg",
    "w": 585,
-   "h": 15196
+   "h": 16832
   }
  },
  {
@@ -145,12 +145,12 @@
   "laptop": {
    "src": "shots/services__performance-marketing__tactical-campaigns.laptop.jpg",
    "w": 1080,
-   "h": 6726
+   "h": 5744
   },
   "phone": {
    "src": "shots/services__performance-marketing__tactical-campaigns.phone.jpg",
    "w": 585,
-   "h": 12670
+   "h": 13606
   }
  },
  {
@@ -159,12 +159,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content.laptop.jpg",
    "w": 1080,
-   "h": 8206
+   "h": 7128
   },
   "phone": {
    "src": "shots/services__creative-and-content.phone.jpg",
    "w": 585,
-   "h": 16966
+   "h": 17660
   }
  },
  {
@@ -173,12 +173,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content__social-media-management.laptop.jpg",
    "w": 1080,
-   "h": 7486
+   "h": 6426
   },
   "phone": {
    "src": "shots/services__creative-and-content__social-media-management.phone.jpg",
    "w": 585,
-   "h": 14388
+   "h": 15526
   }
  },
  {
@@ -187,12 +187,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content__video-production.laptop.jpg",
    "w": 1080,
-   "h": 8614
+   "h": 7492
   },
   "phone": {
    "src": "shots/services__creative-and-content__video-production.phone.jpg",
    "w": 585,
-   "h": 16750
+   "h": 18318
   }
  },
  {
@@ -201,12 +201,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content__kol-and-ugc-marketing.laptop.jpg",
    "w": 1080,
-   "h": 7270
+   "h": 6204
   },
   "phone": {
    "src": "shots/services__creative-and-content__kol-and-ugc-marketing.phone.jpg",
    "w": 585,
-   "h": 14582
+   "h": 15820
   }
  },
  {
@@ -215,12 +215,12 @@
   "laptop": {
    "src": "shots/services__creative-and-content__branding-and-creative.laptop.jpg",
    "w": 1080,
-   "h": 7944
+   "h": 6980
   },
   "phone": {
    "src": "shots/services__creative-and-content__branding-and-creative.phone.jpg",
    "w": 585,
-   "h": 15430
+   "h": 16654
   }
  },
  {
@@ -229,26 +229,26 @@
   "laptop": {
    "src": "shots/services__creative-and-content__aigc-ai-generated-content.laptop.jpg",
    "w": 1080,
-   "h": 5988
+   "h": 5132
   },
   "phone": {
    "src": "shots/services__creative-and-content__aigc-ai-generated-content.phone.jpg",
    "w": 585,
-   "h": 11814
+   "h": 12712
   }
  },
  {
   "path": "/services/web-development-and-digital-experience",
-  "title": "Web Development & Digital Experience (Battle X)",
+  "title": "BattleX: Full Stack Web & App Development",
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience.laptop.jpg",
    "w": 1080,
-   "h": 5714
+   "h": 4678
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience.phone.jpg",
    "w": 585,
-   "h": 14100
+   "h": 11338
   }
  },
  {
@@ -257,12 +257,12 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__website-and-e-commerce-development.laptop.jpg",
    "w": 1080,
-   "h": 8250
+   "h": 7300
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__website-and-e-commerce-development.phone.jpg",
    "w": 585,
-   "h": 17086
+   "h": 18650
   }
  },
  {
@@ -271,12 +271,12 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__app-development.laptop.jpg",
    "w": 1080,
-   "h": 7288
+   "h": 6514
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__app-development.phone.jpg",
    "w": 585,
-   "h": 14170
+   "h": 15644
   }
  },
  {
@@ -285,12 +285,12 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__hosting-and-maintenance.laptop.jpg",
    "w": 1080,
-   "h": 7018
+   "h": 6088
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__hosting-and-maintenance.phone.jpg",
    "w": 585,
-   "h": 13804
+   "h": 15088
   }
  },
  {
@@ -299,12 +299,12 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__ai-chatbot.laptop.jpg",
    "w": 1080,
-   "h": 8140
+   "h": 7176
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__ai-chatbot.phone.jpg",
    "w": 585,
-   "h": 15580
+   "h": 16970
   }
  },
  {
@@ -313,26 +313,26 @@
   "laptop": {
    "src": "shots/services__web-development-and-digital-experience__loyalty-and-retention.laptop.jpg",
    "w": 1080,
-   "h": 7458
+   "h": 6652
   },
   "phone": {
    "src": "shots/services__web-development-and-digital-experience__loyalty-and-retention.phone.jpg",
    "w": 585,
-   "h": 15022
+   "h": 16690
   }
  },
  {
   "path": "/work",
-  "title": "Work",
+  "title": "Battles we've won",
   "laptop": {
    "src": "shots/work.laptop.jpg",
    "w": 1080,
-   "h": 3894
+   "h": 3540
   },
   "phone": {
    "src": "shots/work.phone.jpg",
    "w": 585,
-   "h": 10272
+   "h": 8706
   }
  },
  {
@@ -341,12 +341,12 @@
   "laptop": {
    "src": "shots/work__yaki-soul.laptop.jpg",
    "w": 1080,
-   "h": 2676
+   "h": 2374
   },
   "phone": {
    "src": "shots/work__yaki-soul.phone.jpg",
    "w": 585,
-   "h": 5536
+   "h": 5046
   }
  },
  {
@@ -355,12 +355,12 @@
   "laptop": {
    "src": "shots/work__write-edge.laptop.jpg",
    "w": 1080,
-   "h": 2814
+   "h": 2486
   },
   "phone": {
    "src": "shots/work__write-edge.phone.jpg",
    "w": 585,
-   "h": 5428
+   "h": 5352
   }
  },
  {
@@ -369,12 +369,12 @@
   "laptop": {
    "src": "shots/work__bhpetrol.laptop.jpg",
    "w": 1080,
-   "h": 3188
+   "h": 2716
   },
   "phone": {
    "src": "shots/work__bhpetrol.phone.jpg",
    "w": 585,
-   "h": 7016
+   "h": 6778
   }
  },
  {
@@ -383,12 +383,12 @@
   "laptop": {
    "src": "shots/work__care-concierge.laptop.jpg",
    "w": 1080,
-   "h": 3172
+   "h": 2940
   },
   "phone": {
    "src": "shots/work__care-concierge.phone.jpg",
    "w": 585,
-   "h": 6382
+   "h": 6066
   }
  },
  {
@@ -397,12 +397,12 @@
   "laptop": {
    "src": "shots/work__luxe-living.laptop.jpg",
    "w": 1080,
-   "h": 3646
+   "h": 3196
   },
   "phone": {
    "src": "shots/work__luxe-living.phone.jpg",
    "w": 585,
-   "h": 8226
+   "h": 8188
   }
  },
  {
@@ -411,12 +411,12 @@
   "laptop": {
    "src": "shots/work__lalaport-bbcc.laptop.jpg",
    "w": 1080,
-   "h": 2948
+   "h": 2716
   },
   "phone": {
    "src": "shots/work__lalaport-bbcc.phone.jpg",
    "w": 585,
-   "h": 6104
+   "h": 5784
   }
  },
  {
@@ -425,26 +425,26 @@
   "laptop": {
    "src": "shots/resources__blog.laptop.jpg",
    "w": 1080,
-   "h": 2690
+   "h": 2968
   },
   "phone": {
    "src": "shots/resources__blog.phone.jpg",
    "w": 585,
-   "h": 4998
+   "h": 9568
   }
  },
  {
   "path": "/resources/blog/what-does-a-branding-agency-malaysia-actually-do-for-your-business-2050",
-  "title": "Blog post (every post uses this layout)",
+  "title": "What Does a Branding Agency Malaysia Actually Do for Your Business?",
   "laptop": {
    "src": "shots/resources__blog__what-does-a-branding-agency-malaysia-actually-do-for-your-business-2050.laptop.jpg",
    "w": 1080,
-   "h": 7314
+   "h": 7204
   },
   "phone": {
    "src": "shots/resources__blog__what-does-a-branding-agency-malaysia-actually-do-for-your-business-2050.phone.jpg",
    "w": 585,
-   "h": 16966
+   "h": 16468
   }
  },
  {
@@ -453,26 +453,26 @@
   "laptop": {
    "src": "shots/about__battle-group.laptop.jpg",
    "w": 1080,
-   "h": 5610
+   "h": 4990
   },
   "phone": {
    "src": "shots/about__battle-group.phone.jpg",
    "w": 585,
-   "h": 10688
+   "h": 10558
   }
  },
  {
   "path": "/about/our-team",
-  "title": "Our Team",
+  "title": "Meet your growth partners",
   "laptop": {
    "src": "shots/about__our-team.laptop.jpg",
    "w": 1080,
-   "h": 3626
+   "h": 3306
   },
   "phone": {
    "src": "shots/about__our-team.phone.jpg",
    "w": 585,
-   "h": 5926
+   "h": 5698
   }
  },
  {
@@ -481,21 +481,21 @@
   "laptop": {
    "src": "shots/about__careers.laptop.jpg",
    "w": 1080,
-   "h": 1476
+   "h": 1494
   },
   "phone": {
    "src": "shots/about__careers.phone.jpg",
    "w": 585,
-   "h": 2900
+   "h": 2938
   }
  },
  {
   "path": "/contact",
-  "title": "Contact",
+  "title": "Got 15 minutes? Let's talk",
   "laptop": {
    "src": "shots/contact.laptop.jpg",
    "w": 1080,
-   "h": 1348
+   "h": 1382
   },
   "phone": {
    "src": "shots/contact.phone.jpg",
@@ -509,12 +509,12 @@
   "laptop": {
    "src": "shots/sitemap.laptop.jpg",
    "w": 1080,
-   "h": 3082
+   "h": 2998
   },
   "phone": {
    "src": "shots/sitemap.phone.jpg",
    "w": 585,
-   "h": 12238
+   "h": 12234
   }
  }
 ]
