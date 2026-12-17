@@ -212,31 +212,26 @@ body.det.detmin #dTab{display:block}
     if (sel) { mx.fillStyle = '#FF3B46'; for (const f of sel.frames) mx.fillRect(f.x * MS, f.y * MS, Math.max(1, f.w * MS), Math.max(1, f.h * MS)); }
     mx.strokeStyle = '#fff'; mx.lineWidth = 1; mx.strokeRect(-cx / z * MS, -cy / z * MS, vw() / z * MS, vh() / z * MS); }
   mc.addEventListener('pointerdown', (e) => { const r = mc.getBoundingClientRect(), wx = (e.clientX - r.left) / MS, wy = (e.clientY - r.top) / MS; cx = vw() / 2 - wx * z; cy = vh() / 2 - wy * z; apply(); });
-  // comments: kept in this browser; sent as one message
-  let notes = []; try { notes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
-  // shared comments: one database for everyone (bm-comments.bobwork.ai); this browser keeps a copy and anything not sent yet
+  // comments: saved straight to one database (bm-comments.bobwork.ai). Read when the board opens, when you come back to the tab,
+  // and after each change. Nothing is kept in the browser and nothing runs in the background.
+  let notes = [];
   const API = new URLSearchParams(location.search).get('api') || 'https://bm-comments.bobwork.ai/api/battlemind';
   let online = null;
   const api = async (m, p, body, type) => { const r = await fetch(API + p, { method: m, headers: body === undefined ? {} : { 'Content-Type': type || 'application/json' }, body: body === undefined ? undefined : type ? body : JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || 'error ' + r.status); e.status = r.status; throw e; } return j; };
-  const cache = () => { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch {} };
-  const status = () => { const el = $('#saved'), k = notes.filter((n) => !n.s).length; el.classList.toggle('off', online === false || k > 0);
-    el.textContent = online === false ? `Offline: ${notes.length} comment${notes.length === 1 ? '' : 's'} kept in this browser, sending when back` : k ? `${k} not sent yet, retrying` : notes.length ? `${notes.length} comment${notes.length === 1 ? '' : 's'} · shared, everyone with the link sees them` : online ? 'Comments are shared: everyone with the link sees them' : ''; };
-  const send = async (m, p, body) => { try { const r = await api(m, p, body); online = true; return r; } catch (e) { if (!e.status) online = false; toast('Not sent (' + e.message + '). Kept here, will retry.'); status(); return null; } };
-  let pulling = false;
-  async function pull() { if (pulling) return; pulling = true; try { const srv = await api('GET', '/notes'); online = true;
-      for (const n of notes.filter((n) => !n.s && !srv.some((x) => x.id === n.id))) { try { srv.push(await api('POST', '/notes', n)); } catch (e) { if (e.status === 400) n.bad = 1; } }
-      const pend = notes.filter((n) => !n.s && !n.bad && !srv.some((x) => x.id === n.id));
-      notes = srv.map((n) => ({ ...n, s: 1 })).concat(pend); cache(); render(); } catch { online = false; status(); } finally { pulling = false; } }
-  setInterval(() => { if (!document.hidden) pull(); }, 15000); addEventListener('visibilitychange', () => { if (!document.hidden) pull(); }); addEventListener('online', pull);
+  const status = () => { const el = $('#saved'); el.classList.toggle('off', online === false);
+    el.textContent = online === false ? 'Cannot reach the comments database. Comments will not save until it is back.' : notes.length ? `${notes.length} comment${notes.length === 1 ? '' : 's'} · saved, everyone with the link sees them` : online ? 'Comments are saved for everyone with the link' : ''; };
+  const send = async (m, p, body) => { try { const r = await api(m, p, body); online = true; status(); return r; } catch (e) { if (!e.status) online = false; toast('Not saved (' + e.message + '). Please try again.'); status(); return null; } };
+  let pulling = false, saving = false;
+  async function pull() { if (pulling) return; pulling = true; try { notes = await api('GET', '/notes'); online = true; render(); } catch { online = false; status(); } finally { pulling = false; } }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+  // one time only: an older board kept comments in the browser. Send any that never reached the database, then clear that copy.
+  const flushOld = async () => { let old = null; try { old = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {} if (!Array.isArray(old)) return localStorage.removeItem(KEY);
+    for (const n of old.filter((n) => n && n.id && !n.s)) { const c = { ...n }; delete c.s; delete c.bad; try { await api('POST', '/notes', c); } catch (e) { if (!e.status) return; } } localStorage.removeItem(KEY); };
   const attHtml = (n) => (n.link ? `<a class="lk" href="${esc(n.link)}" target="_blank" rel="noopener">🔗 ${esc(n.link.replace(/^https?:\/\//, '').slice(0, 70))}</a>` : '') + (n.files && n.files.length ? `<div class="th">${n.files.map((f) => String(f.type).startsWith('video/') ? `<video src="${esc(f.url)}" controls preload="metadata" playsinline></video>` : `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.name || 'screenshot')}" loading="lazy"></a>`).join('')}</div>` : '');
-  // ask the browser to keep this site's storage (not cleared when space runs low)
-  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   let flt = 'open'; const shown = (n) => flt === 'all' || (flt === 'done' ? n.done : !n.done);
   const ago = (t) => { if (!t) return ''; const d = (Date.now() - new Date(t)) / 60000; return d < 1 ? 'just now' : d < 60 ? Math.round(d) + ' min ago' : d < 1440 ? Math.round(d / 60) + ' h ago' : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
-  const card = (n, i, label) => `<div class="nt${n.done ? ' done' : ''}" data-id="${n.id}"><button class="rs" data-rs="${n.id}">${n.done ? 'Reopen' : '✓ Resolve'}</button><div class="h"><i>${i + 1}</i>${label}${n.name ? ' · ' + esc(n.name) : ''}</div>${n.text ? `<p>${esc(n.text)}</p>` : ''}${attHtml(n)}<time>${n.s ? '' : 'not sent yet · '}${ago(n.at)}${n.done ? ' · resolved' + (n.doneAt ? ' ' + ago(n.doneAt) : '') : ''}</time></div>`;
-  const save = () => { cache(); render(); };
-  const upd = (id, r) => { const n = notes.find((x) => x.id === id); if (n && r) { Object.assign(n, r, { s: 1 }); save(); } };
-  const resolve = async (id) => { const n = notes.find((x) => x.id === id); if (!n) return; n.done = !n.done; n.doneAt = n.done ? new Date().toISOString() : null; save(); toast(n.done ? 'Resolved' : 'Reopened'); if (n.s) upd(id, await send('PATCH', '/notes/' + id, { done: n.done })); else pull(); };
+  const card = (n, i, label) => `<div class="nt${n.done ? ' done' : ''}" data-id="${n.id}"><button class="rs" data-rs="${n.id}">${n.done ? 'Reopen' : '✓ Resolve'}</button><div class="h"><i>${i + 1}</i>${label}${n.name ? ' · ' + esc(n.name) : ''}</div>${n.text ? `<p>${esc(n.text)}</p>` : ''}${attHtml(n)}<time>${ago(n.at)}${n.done ? ' · resolved' + (n.doneAt ? ' ' + ago(n.doneAt) : '') : ''}</time></div>`;
+  const resolve = async (id) => { const n = notes.find((x) => x.id === id); if (!n) return; const r = await send('PATCH', '/notes/' + id, { done: !n.done }); if (!r) return; Object.assign(n, r); render(); toast(n.done ? 'Resolved' : 'Reopened'); };
   document.addEventListener('click', (e) => { const r = e.target.closest('[data-rs]'); if (r) { e.stopPropagation(); resolve(r.dataset.rs); } }, true);
   $('#flt').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; flt = b.dataset.f; document.querySelectorAll('#flt [data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); });
   const setCm = (on) => { document.body.classList.toggle('cm', on); $('#bCm').setAttribute('aria-pressed', String(on)); };
@@ -273,11 +268,13 @@ body.det.detmin #dTab{display:block}
       if (busy.size) { const b = p.querySelector('#ps'); b.textContent = 'Uploading…'; b.disabled = true; await Promise.allSettled([...busy]); }
       if (!t && !l && !files.length) { const b = p.querySelector('#ps'); b.textContent = 'Add comment'; b.disabled = false; return p.querySelector('#pt').focus(); } if (nm) localStorage.setItem(NAMEKEY, nm);
       const n = { id: Math.random().toString(36).slice(2, 10), path, kind, x: +x.toFixed(2), y: +yy.toFixed(2), text: t, name: nm, link: l, files: files.slice(), at: new Date().toISOString() };
-      notes.push(n); save(); closePop(); const r = await send('POST', '/notes', n); if (r) { upd(n.id, r); toast('Comment added · everyone can see it'); } }; }
+      const b = p.querySelector('#ps'); b.textContent = 'Saving…'; b.disabled = true; saving = true; const r = await send('POST', '/notes', n); saving = false;
+      if (!r) { b.textContent = 'Add comment'; b.disabled = false; return; }
+      notes.push(r); render(); closePop(); toast('Comment saved · everyone can see it'); }; }
   function openNote(n, pinEl) { const r = pinEl.getBoundingClientRect(); const p = showPop(`<div class="who">${esc(where(n))}${n.name ? ' · ' + esc(n.name) : ''}</div><p>${esc(n.text)}</p>${attHtml(n)}<div class="row"><button class="del" id="pd">Delete</button><button id="pe">Edit</button><button class="pri" id="pr">${n.done ? 'Reopen' : 'Resolve'}</button></div>`, r.right, r.top);
-    p.querySelector('#pd').onclick = async () => { if (!confirm('Delete this comment for everyone?')) return; closePop(); if (n.s && !(await send('DELETE', '/notes/' + n.id))) return; notes = notes.filter((x) => x.id !== n.id); save(); }; p.querySelector('#pr').onclick = () => { closePop(); resolve(n.id); };
-    p.querySelector('#pe').onclick = () => { p.querySelector('p').outerHTML = `<textarea id="pt">${esc(n.text)}</textarea>`; const bt = p.querySelector('#pe'); bt.textContent = 'Save'; bt.className = 'pri'; bt.onclick = async () => { const t = p.querySelector('#pt').value.trim(); closePop(); if (!t || t === n.text) return; n.text = t; save(); if (n.s) upd(n.id, await send('PATCH', '/notes/' + n.id, { text: t })); else pull(); }; }; }
-  document.addEventListener('pointerdown', (e) => { if (pop && !pop.contains(e.target) && !e.target.closest('.pin')) closePop(); }, true);
+    p.querySelector('#pd').onclick = async () => { if (!confirm('Delete this comment for everyone?')) return; closePop(); if (!(await send('DELETE', '/notes/' + n.id))) return; notes = notes.filter((x) => x.id !== n.id); render(); }; p.querySelector('#pr').onclick = () => { closePop(); resolve(n.id); };
+    p.querySelector('#pe').onclick = () => { p.querySelector('p').outerHTML = `<textarea id="pt">${esc(n.text)}</textarea>`; const bt = p.querySelector('#pe'); bt.textContent = 'Save'; bt.className = 'pri'; bt.onclick = async () => { const t = p.querySelector('#pt').value.trim(); if (!t || t === n.text) return closePop(); bt.textContent = 'Saving…'; bt.disabled = true; saving = true; const r = await send('PATCH', '/notes/' + n.id, { text: t }); saving = false; if (!r) { bt.textContent = 'Save'; bt.disabled = false; return; } Object.assign(n, r); render(); closePop(); }; }; }
+  document.addEventListener('pointerdown', (e) => { if (pop && !saving && !pop.contains(e.target) && !e.target.closest('.pin')) closePop(); }, true);
   const digest = () => { const open = notes.filter((n) => !n.done); return `Battle Mind website: ${open.length} comment${open.length === 1 ? '' : 's'}\n${location.href.split('#')[0]}\n\n` + open.map((n, i) => `${i + 1}. ${where(n)}\n${n.text}${n.link ? `\n${n.link}` : ''}${(n.files || []).map((f) => f.url ? `\n${f.url}` : '').join('')}${n.name ? `\n(${n.name})` : ''}`).join('\n\n'); };
   const toast = (t) => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => (el.style.display = 'none'), 1800); };
   $('#sWa').onclick = () => notes.some((n) => !n.done) ? open('https://wa.me/?text=' + encodeURIComponent(digest()), '_blank') : toast('No open comments yet');
@@ -285,7 +282,7 @@ body.det.detmin #dTab{display:block}
   $('#sCopy').onclick = async () => { try { await navigator.clipboard.writeText(digest()); toast('Copied'); } catch { toast('Copy did not work in this browser'); } };
   $('#sFile').onclick = () => { const p = showPop(`<div class="who">Pins included, so someone else can load them onto their board</div><div class="row" style="justify-content:stretch"><button class="pri" id="fx" style="flex:1">Save comments file</button><button id="fl" style="flex:1">Load a file</button></div>`, innerWidth - 340, 90);
     p.querySelector('#fx').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(notes, null, 1)], { type: 'application/json' })); a.download = 'battle-mind-comments.json'; a.click(); closePop(); }; p.querySelector('#fl').onclick = () => $('#fileIn').click(); };
-  $('#fileIn').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const add = JSON.parse(await f.text()); let k = 0; for (const n of add) if (n && n.id && !notes.some((x) => x.id === n.id) && S.some((s) => s.path === n.path)) { const c = { ...n }; delete c.s; notes.push(c); k++; } save(); pull(); toast(k + ' comments loaded'); } catch { toast('That is not a comments file'); } closePop(); e.target.value = ''; };
+  $('#fileIn').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const add = JSON.parse(await f.text()); let k = 0; for (const n of add) if (n && n.id && !notes.some((x) => x.id === n.id) && S.some((s) => s.path === n.path)) { const c = { ...n }; delete c.s; const r = await send('POST', '/notes', c); if (r) { notes.push(r); k++; } } render(); toast(k + ' comments saved'); } catch { toast('That is not a comments file'); } closePop(); e.target.value = ''; };
   // ---- the page panel: the live page, with comments pinned to the page ----
   let det = null; const fr = $('#dFrame'), stage = $('#dStage'), layer = $('#dLayer'), dBody = $('#dBody'); const SIZE = { laptop: [1440, 900], phone: [390, 844] };
   const pathOf = (loc) => { let p = decodeURIComponent(loc.pathname).replace(/^\/battlemind-review/, '').replace(/index\.html$/, ''); if (p.length > 1) p = p.replace(/\/$/, ''); return p || '/'; };
@@ -330,7 +327,7 @@ body.det.detmin #dTab{display:block}
   // the board's comment mode also lets you comment on the live page
   new MutationObserver(syncDcm).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   // start: the page in the link, otherwise the top of the board at a readable size
-  render(); pull(); const m = /#p=([^&]+)/.exec(location.hash), b0 = m && boards.find((b) => b.s.path === decodeURIComponent(m[1]));
+  render(); flushOld().then(pull); const m = /#p=([^&]+)/.exec(location.hash), b0 = m && boards.find((b) => b.s.path === decodeURIComponent(m[1]));
   if (b0) { select(b0); zoomTo(b0); openDetail(b0, innerWidth <= 820 ? 'phone' : 'laptop'); } else { z = Math.min(.3, (vw() - 100) / (boards[0].w + BG + boards[1].w)); cx = 50; cy = 80; apply(); }
 })();
 </script>
