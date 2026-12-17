@@ -133,7 +133,8 @@ body :is(.v4-shout,.v4-dg,.v4-pa,.v4-path) .v4-tx,body :is(.v4-dg,.v4-pa) :is(h3
 .hm-wins{background:radial-gradient(46% 60% at 100% 30%,rgba(215,0,15,.14),rgba(215,0,15,0) 70%),radial-gradient(40% 50% at 0% 0%,rgba(255,63,31,.07),rgba(255,63,31,0) 70%),#FBF8F4;padding:clamp(56px,6vw,96px) var(--gx);--hm-pb:clamp(56px,6vw,96px)}
 .hm-wr>h2{margin:0 0 clamp(22px,2.6vw,40px);font-size:clamp(26px,2.7vw,40px);line-height:1.12;color:var(--hm-ink)}
 .hm-wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
-.hm-wins.n2 .hm-wg{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-wins.n1 .hm-wg{grid-template-columns:minmax(0,1fr)}
+.hm-wins.n2 .hm-wg{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:901px){.hm-wins.n3 .hm-win:first-child:nth-last-child(3n+1),.hm-wins.n3 .hm-win:last-child:nth-child(3n+1){grid-column:span 2}}.hm-wins.n1 .hm-wg{grid-template-columns:minmax(0,1fr)}
 .hm-win{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;gap:24px;min-height:clamp(300px,27vw,430px);padding:clamp(20px,2vw,30px);border-radius:var(--hm-r);color:#fff;text-decoration:none;background:#2A0508}
 .hm-wins.n1 .hm-win{min-height:clamp(300px,30vw,460px)}
 .hm-win img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--hm-ease)}
@@ -153,12 +154,14 @@ body .v3-bars{background:#fff;color:var(--hm-ink);padding:clamp(60px,6.6vw,108px
 body .v3-bars.hm-flat,body .v3-bars+.v3-bars{padding-top:0}
 body .v3-bars h2{margin:0 0 clamp(24px,2.8vw,44px);font-size:clamp(30px,3.5vw,53px)!important;line-height:1.06!important;color:var(--hm-ink)}
 body .v3-bl{display:block;padding:0;border-radius:var(--hm-r);overflow:hidden;box-shadow:0 40px 70px -50px rgba(60,0,6,.55)}
-body .v3-bar:nth-child(n){--wf:1;display:block;width:100%!important;transition:none}
+body .v3-bar:nth-child(n){--wf:1;width:100%!important;transition:none}body details.v3-bar{display:block}
 body .v3-bar:nth-child(3n+1){--bc:#EC1727;--fc:#fff}body .v3-bar:nth-child(3n+2){--bc:#8C000A;--fc:#fff}body .v3-bar:nth-child(3n+3){--bc:#2B2C31;--fc:#fff}
 body .v3-bar>summary,body a.v3-bar{display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,1.6vw,24px);min-height:clamp(72px,5.6vw,88px);padding:14px clamp(18px,2vw,30px)}
-body .v3-bar i{order:-1;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+body .v3-bar i{order:5;margin-left:auto;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+body .v3-bar>summary .hm-ico{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff}body .v3-bar>summary .hm-ico svg{width:23px;height:23px}
+body .v3-bar>summary .v3-bs+i{margin-left:0}
 body .v3-bar i::before,body .v3-bar i::after{left:12px;top:19px;width:16px;height:2px}
-body .v3-bar i.go{order:3;margin-left:auto}body .v3-bar i.go::before{left:14px;top:16px;width:11px}body .v3-bar i.go::after{left:14px;top:23px;width:11px}
+body .v3-bar i.go{order:5;margin-left:auto}body .v3-bar i.go::before{left:14px;top:16px;width:11px}body .v3-bar i.go::after{left:14px;top:23px;width:11px}
 body .v3-bt{font:800 clamp(16px,1.25vw,19px)/1.15 var(--hm-t);letter-spacing:0;text-transform:uppercase;max-width:22ch}
 body .v3-bt.lg{text-transform:none;font-weight:700;letter-spacing:-.01em;max-width:34ch}
 body .v3-bs{display:block;margin-left:auto;max-width:min(54ch,48%);font:500 15px/1.35 var(--hm-t);text-align:right;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -212,9 +215,9 @@ body .v4-open.has3>ul.v4-trio>li::before{content:none}
 .hm-rv figcaption b{display:block;font-weight:700;font-size:16px}
 
 /* ---------- 9. the closing box: the home page's, on every page ---------- */
-body .sec.cnx.hm-cn,body.about .sec.cnx.hm-cn{position:relative;isolation:isolate;overflow:hidden;margin:0;margin-top:calc(-1*var(--hm-sr));text-align:center;border-radius:var(--hm-sr) var(--hm-sr) 0 0;padding:clamp(64px,6.4vw,110px) 0 calc(clamp(70px,7.4vw,124px) + var(--hm-sr))!important;background:var(--hm-stage-c)!important}
-body .sec.cnx.hm-cn .wrap{position:relative;z-index:2}
-body main .sec.cnx.hm-cn h2,body:is(.bx,.sv2,.about) main .sec.cnx.hm-cn h2{max-width:17ch;margin:0 auto;font:500 clamp(34px,4.3vw,62px)/1.04 var(--hm-t)!important;letter-spacing:-.045em!important;text-transform:none!important;text-wrap:balance;color:#fff}
+body .sec.cnx.hm-cn,body.about .sec.cnx.hm-cn,body .sec.v3-roles.hm-cn{position:relative;isolation:isolate;overflow:hidden;margin:0;margin-top:calc(-1*var(--hm-sr));text-align:center;border-radius:var(--hm-sr) var(--hm-sr) 0 0;padding:clamp(64px,6.4vw,110px) 0 calc(clamp(70px,7.4vw,124px) + var(--hm-sr))!important;background:var(--hm-stage-c)!important}
+body .sec.hm-cn .wrap{position:relative;z-index:2}
+body main .sec.hm-cn h2,body:is(.bx,.sv2,.about) main .sec.cnx.hm-cn h2{max-width:17ch;margin:0 auto;font:500 clamp(34px,4.3vw,62px)/1.04 var(--hm-t)!important;letter-spacing:-.045em!important;text-transform:none!important;text-wrap:balance;color:#fff}
 body .sec.cnx.hm-cn .gbox{max-width:680px;margin:clamp(22px,2.6vw,38px) auto 0;text-align:left;border-radius:34px;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.7),0 50px 80px -40px rgba(30,0,3,.8);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
 body .sec.cnx.hm-cn .cnn{margin-left:auto;margin-right:auto}
 .hm-arc{position:absolute;z-index:0;left:50%;top:44%;translate:-50% 0;width:min(120vw,1500px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);pointer-events:none;box-shadow:0 0 12px rgba(255,190,195,.75),0 0 40px rgba(255,70,85,.55),inset 0 0 12px rgba(255,190,195,.6),inset 0 0 40px rgba(255,70,85,.4)}
@@ -226,6 +229,91 @@ body .sec.cnx.hm-cn .cnn{margin-left:auto;margin-right:auto}
 @keyframes hmfloat{to{transform:translateY(-14px)}}
 /* the footer is a sheet too */
 footer.foot{position:relative;z-index:1;border-radius:var(--hm-sr) var(--hm-sr) 0 0;margin-top:calc(-1*var(--hm-sr));background:#fff}
+
+/* ================= ROUND 2: the other page types ================= */
+/* the first block of a page is never a sheet */
+main>section:is(.v3-hero,.v3-contact,.bx-hero,.s2-hero,.ab-hero,.hm-hero){margin-top:0!important;border-radius:0!important}
+body .v3-bars a.v3-bar .v3-bt{font:700 clamp(19px,1.7vw,26px)/1.15 var(--hm-t);letter-spacing:-.02em;text-transform:none;max-width:none}
+
+/* ---- Work: logos as the home page's white rounds, reviews as its red cards ---- */
+body .v3-logos{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:calc(-1*var(--hm-sr));padding:clamp(48px,5vw,84px) var(--gx) calc(clamp(48px,5vw,84px) + var(--hm-sr));border-radius:var(--hm-sr) var(--hm-sr) 0 0;background:var(--hm-cream)}
+body .v3-logos li{gap:12px;padding:8px 24px 8px 8px;border-radius:999px;background:#fff;font:600 16.5px/1.2 var(--hm-t);color:var(--hm-ink);box-shadow:0 12px 26px -20px rgba(40,10,10,.45)}
+body .v3-logos img{width:54px;height:54px;padding:7px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:inset 0 0 0 1px rgba(14,15,18,.08)}
+body .v3-mq{background:var(--hm-stone);color:var(--hm-ink);padding:clamp(60px,6.4vw,104px) 0;--hm-pb:clamp(60px,6.4vw,104px)}
+body .v3-mq h2{margin:0 var(--gx) clamp(26px,3vw,48px);color:var(--hm-ink);font:500 clamp(30px,3.5vw,53px)/1.06 var(--hm-t)!important;letter-spacing:-.04em!important;text-transform:none!important}
+body .mq-row+.mq-row{margin-top:clamp(12px,1.4vw,22px)}
+body .mq-tr li{width:clamp(300px,27vw,410px);margin-right:clamp(12px,1.4vw,22px);padding:clamp(22px,2.2vw,32px);border:0;border-radius:var(--hm-r);background:var(--hm-stage);color:#fff}
+body .mq-tr li:nth-child(even){background:var(--hm-stage-r)}
+body .mq-st{color:#FFD9A0;font-size:16px}
+body .mq-pl{font:600 clamp(20px,1.75vw,26px)/1.2 var(--hm-t);letter-spacing:-.025em;text-transform:none}
+body .v3-mq blockquote{color:rgba(255,255,255,.92);font-size:15.5px}
+body .mq-who{font-family:var(--hm-t)}
+/* a case study: the photo keeps the right, the stage red the left */
+body .v3-hero.with-ph::after{background:linear-gradient(90deg,rgba(168,0,14,.94) 0%,rgba(130,0,11,.72) 28%,rgba(60,2,6,.1) 60%),linear-gradient(0deg,rgba(24,2,6,.66) 0%,rgba(24,2,6,0) 42%)}
+body .v3-fig b{font-family:var(--hm-cap)}
+
+/* ---- Team: round photos, the name on a white tag in the text face ---- */
+body .v3-team{position:relative;z-index:1;gap:clamp(10px,1.2vw,18px);margin-top:calc(-1*var(--hm-sr));padding:clamp(28px,3vw,48px) var(--gx) calc(clamp(40px,4.4vw,72px) + var(--hm-sr));border-radius:var(--hm-sr) var(--hm-sr) 0 0;background:var(--hm-stone)}
+body .v3-team li{border-radius:var(--hm-r);background:#E4E2DE}
+body .v3-team p{left:clamp(10px,1vw,16px);bottom:clamp(10px,1vw,16px);padding:10px 16px 11px;border-radius:16px;background:#fff;color:var(--hm-grey);font:500 14px/1.25 var(--hm-t);box-shadow:0 14px 26px -16px rgba(0,0,0,.5)}
+body .v3-team b{font:700 clamp(17px,1.4vw,21px)/1.15 var(--hm-t);letter-spacing:-.02em;text-transform:none;color:var(--hm-ink)}
+body .v3-strip{position:relative;margin-top:calc(-1*var(--hm-sr))}
+
+/* ---- Careers: the roles band is its closing box ---- */
+body .sec.v3-roles.hm-cn .lede{max-width:40ch;margin:clamp(14px,1.6vw,22px) auto 0;color:#fff;font:500 clamp(18px,1.5vw,22px)/1.4 var(--hm-t)}
+body .sec.v3-roles.hm-cn .v3-rb{margin:clamp(20px,2.2vw,32px) 0 0;display:flex;justify-content:center}
+body .sec.v3-roles.hm-cn a.row{color:#fff;border-color:rgba(255,255,255,.4);text-align:left}
+body .sec.v3-roles.hm-cn{padding-bottom:calc(clamp(90px,10vw,170px) + var(--hm-sr))!important;padding-top:clamp(80px,9vw,150px)}
+
+/* ---- Contact ---- */
+body .v3-contact{background:var(--hm-stage);padding-bottom:calc(clamp(56px,6vw,100px) + var(--hm-sr))!important;align-items:center;position:relative;isolation:isolate}
+body .v3-contact h1,body .v3-contact h1[data-long]{max-width:14ch;font:600 clamp(40px,5vw,80px)/1 var(--hm-t);letter-spacing:-.045em;text-transform:none}
+body .v3-ways{display:grid;gap:6px}
+body .v3-ways a{display:flex;align-items:center;gap:14px;padding:6px 0;font:600 clamp(18px,1.6vw,24px)/1.2 var(--hm-t);letter-spacing:-.02em}
+body .v3-ways .hm-ico{width:48px;height:48px;background:rgba(255,255,255,.16);color:#fff}
+body .v3-contact .form{border-radius:var(--hm-r);box-shadow:0 50px 80px -44px rgba(30,0,3,.8)}
+body .v3-contact .form :is(input:not([type=radio]),textarea,select){border-radius:14px!important}
+body .v3-contact .form .chip span{border-radius:999px}
+
+/* ---- Blog: a lead story on a round card, then pictures in three columns ---- */
+body .v3-lead{position:relative;z-index:1;margin:calc(-1*var(--hm-sr) - clamp(16px,2.6vw,44px)) var(--gx) 0;border-radius:var(--hm-r);overflow:hidden;grid-template-columns:1.2fr 1fr;background:var(--hm-ink);box-shadow:0 50px 80px -50px rgba(40,0,6,.6)}
+body .v3-lead img{min-height:clamp(280px,30vw,480px)}
+body .v3-lead div{align-self:center}
+body .v3-lead h2{font:500 clamp(26px,2.8vw,44px)/1.1 var(--hm-t)!important;letter-spacing:-.04em!important;color:#fff}
+body .v3-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.4vw,56px) clamp(16px,1.8vw,28px);padding:clamp(44px,5vw,80px) var(--gx) calc(clamp(40px,4.4vw,72px) + var(--hm-sr))}
+body .v3-posts li{border:0}body .v3-posts li[hidden]{display:none}
+body .v3-posts a{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0}
+body .v3-posts :is(img,a>span:first-child){width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--hm-r);margin-bottom:16px;background:#E4E2DE}
+body .v3-posts time{order:1;margin-bottom:8px;font:500 14px/1.2 var(--hm-t);color:var(--hm-grey);display:block}
+body .v3-posts b{order:2;font:600 clamp(19px,1.5vw,23px)/1.22 var(--hm-t);letter-spacing:-.025em}
+body .v3-more:not([hidden]){display:flex;justify-content:center;margin-top:calc(-1*var(--hm-sr));padding:0 var(--gx) calc(clamp(48px,5vw,84px) + var(--hm-sr))}
+/* a post: date and title centred on the stage red, the picture laid over its foot, the words in one calm column */
+.hm-hero.post{display:block;min-height:0;text-align:center;background:var(--hm-stage-c);padding:clamp(48px,6vw,96px) var(--gx) clamp(56px,6vw,96px)!important}
+.hm-hero.post.pic{padding-bottom:clamp(150px,18vw,290px)!important}
+.hm-pt{max-width:1000px;margin:0 auto}
+.hm-hero.post .hm-kick{font-size:16px;opacity:.92}.hm-hero.post .hm-kick i{margin:0 10px;font-style:normal}
+.hm-hero.post h1.lg{max-width:24ch;margin:0 auto;font-size:clamp(32px,3.7vw,58px);line-height:1.06}
+.hm-hero.post .hm-line{max-width:58ch;margin-left:auto;margin-right:auto;font-size:clamp(17px,1.3vw,20px);font-weight:400}
+.hm-pc{position:relative;z-index:2;max-width:calc(1060px + 2*var(--gx));margin:calc(-1*clamp(110px,14vw,230px)) auto 0;padding:0 var(--gx)}
+.hm-pc img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--hm-r);box-shadow:0 50px 90px -50px rgba(40,0,6,.7)}
+body .hm-pb{padding-top:clamp(36px,4vw,64px)}
+body .hm-pb .prose{font-size:18px;line-height:1.7}
+body .hm-pb .prose :is(h2,h3){margin-top:1.7em}
+body .hm-pb .prose img{border-radius:24px}
+body .kr-l img{border-radius:calc(var(--hm-r) - 10px)}
+
+/* ---- Battle X, the marketplace page, About: round again (a 1 Dec rule squared them) ---- */
+body.bx.bx.bx :is(.bx-sg,.bx-dc,.bx-needs,.bx-table,.bx-call,.bx-form,.bx-nl li,.bx-hg li),body.sv2.sv2.sv2 :is(.s2-panel,.s2-vg>div,.s2-pa,.s2-path,.s2-win a),body.about.about.about :is(.ab-been,.ab-b,.ab-how,.ab-h){border-radius:var(--hm-r)!important}
+body.sv2.sv2.sv2 .s2-pt button{border-radius:999px!important}
+body.bx .bx-sg{overflow:hidden}
+body .v3-hero.with-ph{background:var(--hm-stage)}
+body .s2-more.hm-sib{background:var(--hm-cream);padding:clamp(30px,3.4vw,54px) 0;--hm-pb:clamp(30px,3.4vw,54px)}
+/* Sue, 17 Dec, on the marketplace page: "Too much text to all be header" */
+body .s2-say p{max-width:34ch;font:500 clamp(24px,2.7vw,42px)/1.18 var(--hm-t);letter-spacing:-.035em}
+body .s2-rv .wrap{gap:clamp(12px,1.4vw,22px)}
+body .s2-rv figure{padding:clamp(22px,2.2vw,32px);border:0;border-radius:var(--hm-r);background:var(--hm-stage);color:#fff}
+body .s2-rv figure:nth-child(even){background:var(--hm-stage-r)}
+body .s2-rv .st{color:#FFD9A0}body .s2-rv blockquote{color:#fff;font:600 clamp(18px,1.5vw,22px)/1.3 var(--hm-t);letter-spacing:-.02em}body .s2-rv figcaption{color:rgba(255,255,255,.9)}
 
 /* ---------- phones ---------- */
 @media (max-width:900px){
@@ -246,4 +334,15 @@ footer.foot{position:relative;z-index:1;border-radius:var(--hm-sr) var(--hm-sr) 
   body main .sec.cnx.hm-cn h2{font-size:clamp(32px,9vw,44px)!important}
   .hm-cnp .l2,.hm-cnp .r2,.hm-cnp .l3,.hm-cnp .r3{display:none}.hm-cnp .l1{left:-5%;top:1%;width:72px}.hm-cnp .r1{right:-3%;top:2%;width:58px}
 }
+@media (max-width:900px){
+  body .v3-posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}body .v3-posts b{font-size:17px}
+  body .v3-lead{grid-template-columns:minmax(0,1fr);margin-left:16px;margin-right:16px}
+  body .v3-team{padding-left:14px;padding-right:14px}body .v3-team p{padding:7px 11px 8px;font-size:12.5px;border-radius:12px}body .v3-team b{font-size:15px}
+  body .v3-logos{gap:8px;padding-left:12px;padding-right:12px}body .v3-logos li{padding:6px 16px 6px 6px;font-size:14.5px}body .v3-logos img{width:42px;height:42px;padding:5px}
+  body .mq-tr li{width:80vw}
+  body .v3-contact h1,body .v3-contact h1[data-long]{font-size:clamp(36px,10vw,52px)}
+  .hm-hero.post h1.lg{font-size:clamp(28px,7.6vw,40px)}.hm-pc{padding:0 16px}
+  body .s2-say p{font-size:clamp(22px,6vw,30px)}
+}
+@media (max-width:560px){body .v3-posts{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.hm-cnp img{animation:none}.hm-win img{transition:none}}
