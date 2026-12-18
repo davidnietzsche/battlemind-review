@@ -231,7 +231,7 @@ body.det.detmin #dTab{display:block}
     el.textContent = online === false ? 'Cannot reach the comments database. Comments will not save until it is back.' : tops().length ? `${tops().length} comment${tops().length === 1 ? '' : 's'} · saved, everyone with the link sees them` : online ? 'Comments are saved for everyone with the link' : ''; };
   const send = async (m, p, body) => { try { const r = await api(m, p, body); online = true; status(); return r; } catch (e) { if (!e.status) online = false; toast('Not saved (' + e.message + '). Please try again.'); status(); return null; } };
   let pulling = false, saving = false;
-  async function pull() { if (pulling) return; pulling = true; try { notes = await api('GET', '/notes'); online = true; render(); } catch { online = false; status(); } finally { pulling = false; } }
+  async function pull() { if (pulling) return; pulling = true; try { notes = await api('GET', '/notes?threads=1');   /* threads=1: the server keeps replies back from a page that does not ask (an old tab drew them as new comments) */ online = true; render(); } catch { online = false; status(); } finally { pulling = false; } }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
   // one time only: an older board kept comments in the browser. Send any that never reached the database, then clear that copy.
   const flushOld = async () => { let old = null; try { old = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {} if (!Array.isArray(old)) return localStorage.removeItem(KEY);
