@@ -259,7 +259,7 @@ body .v3-team{position:relative;z-index:1;gap:clamp(10px,1.2vw,18px);margin-top:
 body .v3-team li{border-radius:var(--hm-r);background:#E4E2DE}
 body .v3-team p{left:clamp(10px,1vw,16px);bottom:clamp(10px,1vw,16px);padding:10px 16px 11px;border-radius:16px;background:#fff;color:var(--hm-grey);font:500 14px/1.25 var(--hm-t);box-shadow:0 14px 26px -16px rgba(0,0,0,.5)}
 body .v3-team b{font:700 clamp(17px,1.4vw,21px)/1.15 var(--hm-t);letter-spacing:-.02em;text-transform:none;color:var(--hm-ink)}
-body .v3-strip{position:relative;margin-top:calc(-1*var(--hm-sr))}
+body .v3-strip{position:relative}
 
 /* ---- Careers: the roles band is its closing box ---- */
 body .sec.v3-roles.hm-cn .lede{max-width:40ch;margin:clamp(14px,1.6vw,22px) auto 0;color:#fff;font:500 clamp(18px,1.5vw,22px)/1.4 var(--hm-t)}
@@ -311,7 +311,11 @@ body.bx .bx-sg{overflow:hidden}
 body .v3-hero.with-ph{background:var(--hm-stage)}
 body .s2-more.hm-sib{background:var(--hm-cream);padding:clamp(30px,3.4vw,54px) 0;--hm-pb:clamp(30px,3.4vw,54px)}
 /* Sue, 17 Dec, on the marketplace page: "Too much text to all be header" */
-body .s2-say p{max-width:34ch;font:500 clamp(24px,2.7vw,42px)/1.18 var(--hm-t);letter-spacing:-.035em}
+/* the Web Development page's list carries its introduction under the heading (17 Dec) */
+body .px-in{margin:0 0 clamp(12px,2svh,26px);max-width:60ch;font:400 clamp(15px,1.1vw,16px)/1.5 var(--hm-t);color:#55585F}
+body .px-list.pin.tight .px-in{display:none}
+/* 17 Dec, Sue's pin on Marketplace Ads: "Too much text to all be header". 34 words were set at 39px. Now an opening paragraph, not a headline. */
+body .s2-say p{max-width:46ch;font:500 clamp(20px,1.8vw,27px)/1.34 var(--hm-t);letter-spacing:-.02em}
 body .s2-rv .wrap{gap:clamp(12px,1.4vw,22px)}
 body .s2-rv figure{padding:clamp(22px,2.2vw,32px);border:0;border-radius:var(--hm-r);background:var(--hm-stage);color:#fff}
 body .s2-rv figure:nth-child(even){background:var(--hm-stage-r)}
@@ -367,6 +371,34 @@ body .sec.hm-cn .hm-cnl{max-width:60ch;margin:clamp(14px,1.6vw,22px) auto 0;colo
   body.about.about.about .ab-how.cards .ab-h{display:grid;grid-row:auto;grid-template-rows:none;grid-template-columns:72px minmax(0,1fr);column-gap:14px;min-height:0}
   body.about .ab-how.cards .ab-h img{grid-row:1/3;width:72px;height:72px;margin:0}body.about .ab-how.cards .ab-h h3{margin:0}body.about .ab-how.cards .ab-h p{grid-column:2;min-height:0}}
 
+/* ================= ROUND 5 (17 Dec night): three spots the eye-check of all 37 page pictures found ================= */
+/* 1 case study numbers: plain red figures on cream → the home page's number cards (Sue, point 6: "Data numbers contained in images") */
+body ul.v3-nums{display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,18px);max-width:1320px;margin:0 auto;padding:clamp(40px,4.6vw,72px) var(--gut,24px) calc(clamp(28px,3vw,48px) + var(--hm-sr));background:var(--hm-cream);box-shadow:0 0 0 100vmax var(--hm-cream);clip-path:inset(0 -100vmax)}
+body .v3-nums li{flex:1 1 260px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(210px,19vw,280px);padding:clamp(20px,2vw,30px);border-radius:var(--hm-r);background:var(--hm-stage);color:#fff}
+body .v3-nums li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hm-grain);opacity:.07;pointer-events:none}
+body .v3-nums li::after{content:"";position:absolute;z-index:-1;right:clamp(10px,1.4vw,22px);top:clamp(10px,1.4vw,22px);width:clamp(74px,7.4vw,112px);aspect-ratio:1;background:url(/battlemind-review/assets2/chart_r.webp) center/contain no-repeat;filter:drop-shadow(0 16px 14px rgba(40,0,4,.45));transform:rotate(6deg)}
+body .v3-nums li:nth-child(3n+1)::after{background-image:url(/battlemind-review/assets2/megaphone_w.webp);transform:rotate(-8deg)}
+body .v3-nums li:nth-child(3n+2){background:#fff;color:var(--hm-ink);box-shadow:inset 0 0 0 1px rgba(14,15,18,.08)}
+body .v3-nums li:nth-child(3n+2)::after{background-image:url(/battlemind-review/assets2/cursor_k.webp);filter:drop-shadow(0 16px 14px rgba(14,15,18,.22))}
+body .v3-nums li:nth-child(3n+3){background:radial-gradient(70% 80% at 100% 0,rgba(215,0,15,.5),rgba(215,0,15,0) 62%),#16171B}
+body .v3-nums li:nth-child(3n+3)::after{background-image:url(/battlemind-review/assets2/heart_r.webp)}
+body .v3-nums li b{font-size:clamp(52px,6vw,96px);color:#fff}
+body .v3-nums li:nth-child(3n+2) b{color:var(--hm-red)}
+body .v3-nums li.lg{flex:1.7 1 400px}body .v3-nums li.lg b{font-size:clamp(34px,4vw,60px)!important}
+body .v3-nums li span{margin-top:8px;font:500 clamp(15px,1.15vw,17px)/1.35 var(--hm-t);max-width:26ch}
+body .v3-nums li small{color:inherit}
+body .v3-nums li:only-child{flex:0 1 620px}
+/* 2 photo strips (team page, case study gallery): edge-to-edge squares → round tiles on the page's grid */
+body .v3-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px);max-width:1320px;margin:0 auto;padding:0 var(--gut,24px) calc(clamp(40px,5vw,80px) + var(--hm-sr));background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+body .v3-strip img{border-radius:var(--hm-r);aspect-ratio:4/3;object-position:50% 28%}
+/* 3 the contact form's dropdowns were the only square boxes in the form */
+body .v3-contact .form .dd-b{border-radius:14px!important}body .v3-contact .form .dd-l{border-radius:14px!important;overflow:hidden}
+@media (max-width:760px){
+  body .v3-nums li,body .v3-nums li.lg,body .v3-nums li:only-child{flex:1 1 100%;min-height:170px}
+  body .v3-nums li b{font-size:clamp(46px,14vw,64px)}body .v3-nums li.lg b{font-size:min(8.6vw,40px)!important}
+  body .v3-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* ---------- phones ---------- */
 @media (max-width:900px){
   .hm-hero{min-height:0;padding-top:clamp(34px,8vw,56px)!important}
@@ -394,7 +426,7 @@ body .sec.hm-cn .hm-cnl{max-width:60ch;margin:clamp(14px,1.6vw,22px) auto 0;colo
   body .mq-tr li{width:80vw}
   body .v3-contact h1,body .v3-contact h1[data-long]{font-size:clamp(36px,10vw,52px)}
   .hm-hero.post h1.lg{font-size:clamp(28px,7.6vw,40px)}.hm-pc{padding:0 16px}
-  body .s2-say p{font-size:clamp(22px,6vw,30px)}
+  body .s2-say p{font-size:clamp(19px,5vw,22px)}
 }
 @media (max-width:560px){body .v3-posts{grid-template-columns:minmax(0,1fr)}}
 /* Battle X on a phone: each service keeps its picture (they were hidden, leaving five blocks of words) */

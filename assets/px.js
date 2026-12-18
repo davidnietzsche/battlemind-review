@@ -33,9 +33,12 @@
     const i = e >= .5 ? x + 1 : x; if (L._on !== i) { L._on = i; L.querySelectorAll('.px-row').forEach((r) => r.classList.toggle('on', +r.dataset.i === i)); } }
   function lay() { for (const L of lists) { const rows = [...L.querySelectorAll('.px-row')], ol = L.querySelector('.px-rows'), win = L.querySelector('.px-win');
       const want = !!win && !PH.matches && !RM.matches && rows.length > 1 && innerHeight >= 460;
-      L.classList.toggle('pin', want); L.style.height = ''; L._pin = null; L._on = null; if (ol) ol.style.transform = ''; L.querySelectorAll('.px-f').forEach((f) => { f.style.clipPath = ''; });
+      L.classList.toggle('pin', want); if (!want) L.classList.remove('tight'); L.style.height = ''; L._pin = null; L._on = null; if (ol) ol.style.transform = ''; L.querySelectorAll('.px-f').forEach((f) => { f.style.clipPath = ''; });
       if (!want) { L.querySelectorAll('.px-f').forEach((f) => f.classList.toggle('on', +f.dataset.i === 0)); continue; }
       const nh = Math.round(nav ? nav.getBoundingClientRect().height : 0); L.style.setProperty('--nh', nh + 'px'); win.scrollTop = 0;
+      // 17 Dec: a list can carry an introduction under its heading (.px-in, the Web Development page). On a short window that left less room than the tallest
+      // name needs, and the name was cut. The introduction steps aside there (.tight in hm.css) so every name fits; it is back as soon as there is room.
+      L.classList.remove('tight'); if (L.querySelector('.px-in') && Math.max(...rows.map((r) => r.offsetHeight)) > win.clientHeight) L.classList.add('tight');
       const n = rows.length, cs = rows.map((r) => r.offsetTop + r.offsetHeight / 2), HOLD = Math.round(Math.max(260, Math.min(460, innerHeight * .5)));
       const M = cs.slice(1).map((c, i) => Math.round(Math.max(120, (c - cs[i]) * 1.25))), g = []; let at = HOLD; M.forEach((m) => { g.push(at); at += m + HOLD; });
       L.style.height = Math.round(innerHeight - nh + at) + 'px';
