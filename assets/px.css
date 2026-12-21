@@ -213,6 +213,19 @@
 .sq .mcard{padding:4cqw;border-radius:5cqw;background:linear-gradient(150deg,#16171B,#3A0206);color:#fff;box-shadow:0 3cqw 6cqw -2cqw rgba(30,0,3,.9)}.sq .mcard .pts{display:inline-block;margin-top:1cqw;font:800 10cqw/1 var(--h,inherit);letter-spacing:-.04em}.sq .mcard .pl{margin-left:1.6cqw;font:600 3cqw/1 var(--h,inherit);opacity:.7}
 .sq .stamps{display:grid;grid-template-columns:repeat(8,1fr);gap:1.2cqw;margin-top:3cqw}.sq .stamps i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 .4cqw rgba(255,255,255,.4)}.sc.play .stamps i:nth-child(-n+6){animation:pxstamp .3s ease-out calc(1s + var(--j) * .25s) both}@keyframes pxstamp{from{scale:1.6}to{background:#D7000F;box-shadow:none}}
 .sc.rm .g9 .t,.sc.rm .gen .t{background:var(--bg);clip-path:none}.sc.rm .clip,.sc.rm .sw i,.sc.rm .pc,.sc.rm .msg,.sc.rm .as.a1,.sc.rm .as.a2{transform:none}.sc.rm .as.a1,.sc.rm .as.a2{display:none}.sc.rm .pg .hb,.sc.rm .pg .hh,.sc.rm .ticks i{transform:none}.sc.rm .stamps i:nth-child(-n+6){background:#D7000F}
+/* 19 Dec: real-looking pictures in the scenes' boxes (px.js, P). The box keeps its own motion; the picture wipes in with it, never fades. */
+.sq .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;max-width:none}
+.sq .g9 .t,.sq .gen .t,.sq .edit .scr,.sq .clip,.sq .kol .av,.sq .ig-h .av,.sq .mk i{position:relative;overflow:hidden}
+@keyframes pxwipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.sc.play .g9 .t .pi{animation:pxwipe .35s ease-out calc(.6s + var(--j) * .18s) both}
+/* video: the screen shows the frame of the clip under the playhead, and each frame drifts closer while it is on */
+.sq .edit .scr .fr:not(:first-child){visibility:hidden}
+@keyframes pxcut{0%{visibility:visible;scale:1}20%{visibility:hidden;scale:1.07}100%{visibility:hidden;scale:1.07}}
+.sc.play .edit .scr .fr{animation:pxcut 4s linear calc(1.6s + var(--j) * .8s) infinite}
+@keyframes pxgone{to{visibility:hidden}}.sc.play .edit .scr .play{animation:pxgone .01s linear 1.6s both}
+.sq .edit .scr::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(20,3,6,0) 55%,rgba(20,3,6,.35))}.sq .edit .scr .play{z-index:1;filter:drop-shadow(0 .6cqw 1.6cqw rgba(0,0,0,.55))}
+.sq .vid.ugc .play{filter:drop-shadow(0 .6cqw 1.6cqw rgba(0,0,0,.55))}
+.sq .mk i{height:10.4cqw}.sc.play .mk .pi{animation:pxwipe .45s ease-out calc(1.3s + var(--j) * .16s) both}
 .sq .kol .av{display:block}.sq .msg.u{width:58%}.sq .msg.u:nth-child(3){width:42%}
 /* a service with no sub-services: its banner shows its own scene on the right instead of a person */
 .px-hero.scn .px-giant{right:46%}
