@@ -284,3 +284,24 @@
 .px-list.pin .px-row:last-child .px-kids{padding-bottom:clamp(28px,7svh,84px)}
 .px-list.pin .px-n{font-size:clamp(40px,min(6.2vw,11.5svh),108px)}
 .px-list.pin .px-f{transition:none}   /* the frame wipes with the scroll (px.js), not on a clock */
+/* 21 Dec: pictures in the other 13 scenes (tools/scene-pics.py). Same boxes and motion; u = a picture holder that no older rule touches */
+.sq u{display:block;text-decoration:none;position:relative;overflow:hidden}
+.sq .post .img,.sq .pd .im,.sq .tk .av,.sq .pg .hh,.sq .pc,.sq .as .hh,.sq .as .tiles i{position:relative;overflow:hidden}
+.sq .res .rw{padding-left:15.4cqw;min-height:12cqw}.sq .res .th{position:absolute;left:2.4cqw;top:2.2cqw;bottom:2.2cqw;width:10.4cqw;border-radius:2cqw}
+.sq .ai .srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin-top:2.2cqw}.sq .ai .srcs u{aspect-ratio:1.25;border-radius:1.2cqw}
+.sq .tk .av{width:5.6cqw;height:5.6cqw}.sq .tk{padding:1.5cqw 2cqw}
+.sq .mgr .mr{grid-template-columns:26cqw 1fr 5.6cqw}.sq .mgr .th{width:5.6cqw;height:5.6cqw;border-radius:1.4cqw}
+.sq .kv{aspect-ratio:1;rotate:var(--t);border-radius:4cqw;overflow:hidden;background:#5A1018;box-shadow:0 0 0 .8cqw #fff,0 3cqw 6cqw -2cqw rgba(30,0,3,.85)}
+.sq .up .shot{position:absolute;right:3cqw;top:3cqw;width:27cqw;aspect-ratio:1.9;border-radius:2.4cqw}
+.sq .msg .ph{aspect-ratio:2.3;border-radius:1.8cqw;margin-bottom:1.6cqw}
+.sq .vid .play{filter:drop-shadow(0 .6cqw 1.6cqw rgba(0,0,0,.55))}.sq .vid .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,3,6,0) 60%,rgba(20,3,6,.4))}
+.sq .pg .row{align-items:start;padding:0;border:0}.sq .pg .row .pc{display:block;width:100%;height:auto;aspect-ratio:3/4}
+/* 21 Dec, David: "i dont want photos only ya ... so its more attractive". No picture sits still: each drifts and pushes in slowly while its scene plays (the video screen already cuts frames) */
+@keyframes pxkb{from{scale:1;translate:0 0}to{scale:1.16;translate:-2.5% -2%}}
+.sc.play .pi:not(.fr){animation:pxkb 6s ease-in-out calc(2s + var(--j,0) * .25s) infinite alternate}
+.sc.play .g9 .t .pi{animation:pxwipe .35s ease-out calc(.6s + var(--j) * .18s) both,pxkb 6s ease-in-out calc(2.4s + var(--j) * .3s) infinite alternate}
+.sc.play .mk .pi{animation:pxwipe .45s ease-out calc(1.3s + var(--j) * .16s) both,pxkb 6s ease-in-out calc(2.4s + var(--j) * .3s) infinite alternate}
+/* a video box plays: three frames of one clip, cut one after the other */
+.sq .vid .fr:not(:first-child){visibility:hidden}
+@keyframes pxcut3{0%{visibility:visible}33.33%{visibility:hidden}100%{visibility:hidden}}
+.sc.play .vid .fr{animation:pxcut3 3.3s linear calc(1.4s + var(--j) * 1.1s) infinite}
