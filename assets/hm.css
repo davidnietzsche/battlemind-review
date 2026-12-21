@@ -435,3 +435,20 @@ body .v3-contact .form .dd-b{border-radius:14px!important}body .v3-contact .form
   body.bx .bx-sg .bx-sc{display:block;grid-area:i;width:76px;margin:0;border-radius:16px}
 }
 @media (prefers-reduced-motion:reduce){.hm-cnp img{animation:none}.hm-win img{transition:none}}
+
+/* 22 Dec, David on an open bar (TikTok & XHS Ads, "The bigger picture"): "this is too much text and why is there a white line below it".
+   1. The white line: the panel's bottom margin fell out of the bar, so the page's white showed under it. The bar now contains it.
+   2. The text sat in the left half as one grey block beside an empty half. On a laptop the heading takes the left column in large type and the copy the right;
+      the first paragraph is the lead (larger, ink), the rest is quieter with a thin rule between paragraphs. No words removed. */
+body details.v3-bar[open]{display:flow-root}
+@media (min-width:900px){
+body .v3-bars .v3-bd:has(>h3):has(>.v3-in){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:clamp(36px,5.5vw,96px);align-items:start}
+body .v3-bars .v3-bd:has(>h3):has(>.v3-in)>*{grid-column:1/-1}
+body .v3-bars .v3-bd:has(>h3):has(>.v3-in)>h3{grid-column:1;margin:0;max-width:16ch;font-size:clamp(30px,3vw,46px)!important;line-height:1.04!important;letter-spacing:-.025em}
+body .v3-bars .v3-bd:has(>h3):has(>.v3-in)>p.v3-tag{grid-column:1;margin:14px 0 0;max-width:28ch}
+body .v3-bars .v3-bd:has(>h3):has(>.v3-in)>.v3-in{grid-column:2;grid-row:1/span 2;max-width:none}
+body .v3-bars .v3-bd:has(>h3):has(>.v3-in)>.v3-in~*{margin-top:clamp(8px,1vw,16px)}
+}
+body .v3-bars .v3-bd>.v3-in>p{max-width:62ch;margin:0;font-size:16px;line-height:1.6;color:#4A4448}
+body .v3-bars .v3-bd>.v3-in>p+p{margin-top:16px;padding-top:16px;border-top:1px solid rgba(20,3,6,.1)}
+body .v3-bars .v3-bd>.v3-in>p:first-child{font-size:clamp(19px,1.55vw,24px);line-height:1.38;letter-spacing:-.01em;color:var(--hm-ink);font-weight:500}
