@@ -490,3 +490,68 @@ body .v3-bars .v3-bar:nth-child(5n+1){--bc:#E4111F}
 body .v3-bars .v3-bar .v3-bs,body .v3-bars .v3-bd>.v3-in>p,body .v3-bars .v3-bd p.v3-tag{opacity:1}
 body .v3-bars .v3-bar>summary,body .v3-bars a.v3-bar{min-height:clamp(80px,6.4vw,94px)}
 body .v3-bars a.v3-bar .v3-bt{text-transform:none;font-weight:700}
+
+/* ---------- 22 Dec (D22-3), David: "go for huge, but use bmc elements". Blog list: a big short title, one lead story across the page, plain-word
+   tabs, covers in mixed sizes. Covers are the home page's 3D objects on cream, red or dark; events keep their real photo ---------- */
+.bl-top{padding:clamp(36px,4.6vw,76px) var(--gx) clamp(26px,3vw,48px);background:#fff}
+.bl-top h1{margin:0;font:800 clamp(72px,12vw,196px)/.86 var(--hm-t)!important;letter-spacing:-.06em!important;text-transform:none!important;color:var(--hm-ink)}
+.bl-top p{margin:clamp(16px,1.8vw,28px) 0 0;max-width:34ch;font:600 clamp(18px,1.7vw,26px)/1.22 var(--hm-t);letter-spacing:-.02em;color:var(--hm-ink)}
+.bl-list{padding:0 var(--gx) clamp(64px,7vw,120px);background:#fff}
+.bl-list a{color:inherit;text-decoration:none;display:block}
+.bl-cv{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:var(--hm-r);aspect-ratio:4/3;isolation:isolate}
+.bl-cv.g-cream{background:#F1EDE6}.bl-cv.g-red{background:radial-gradient(80% 90% at 24% 6%,#F01724 0%,#C4000E 48%,#7E0009 100%)}.bl-cv.g-dark{background:radial-gradient(80% 90% at 24% 0%,#3B3C44 0%,#1B1C20 62%,#0E0F12 100%)}
+.bl-cv img.o{width:auto;height:64%;max-width:70%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(20,0,3,.32));transition:transform .6s var(--hm-ease);transform:rotate(-4deg)}
+.bl-cv img:is(.s1,.s2){position:absolute;width:auto;height:34%;object-fit:contain;filter:blur(2.5px) drop-shadow(0 18px 16px rgba(20,0,3,.25));z-index:-1;transition:transform .8s var(--hm-ease)}
+.bl-cv img.s1{left:9%;top:12%;transform:rotate(-16deg)}.bl-cv img.s2{right:8%;bottom:10%;height:42%;transform:rotate(14deg)}
+.bl-cv.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--hm-ease)}
+@media (hover:hover){a:hover>.bl-cv img.o{transform:rotate(3deg) translateY(-8px) scale(1.07)}a:hover>.bl-cv img.s1{transform:rotate(-8deg) translate(10px,6px)}a:hover>.bl-cv img.s2{transform:rotate(6deg) translate(-10px,-6px)}a:hover>.bl-cv.ph img{transform:scale(1.04)}}
+.bl-m{margin:0 0 8px;font:600 14px/1.3 var(--hm-t);color:var(--hm-red)}.bl-m i{font-style:normal;color:var(--hm-grey)}
+.bl-lead>.bl-cv{aspect-ratio:1200/460}.bl-lead>.bl-cv img.o{height:72%}
+.bl-lt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(28px,4vw,72px);align-items:end;padding-top:clamp(18px,1.8vw,28px)}
+.bl-lt .bl-m{grid-column:1/-1}
+.bl-lt h2{margin:0;font:800 clamp(32px,4.2vw,68px)/.98 var(--hm-t)!important;letter-spacing:-.045em!important;text-transform:none!important;color:var(--hm-ink);text-wrap:balance}
+.bl-lt .bl-x{margin:0;font:500 clamp(16px,1.25vw,19px)/1.45 var(--hm-t);color:var(--hm-grey)}
+.bl-tabs{display:flex;gap:clamp(20px,2.4vw,36px);margin:clamp(48px,5.6vw,96px) 0 clamp(26px,2.8vw,44px);border-bottom:1px solid rgba(14,15,18,.14)}
+.bl-tabs button{appearance:none;border:0;background:none;padding:0 0 14px;margin-bottom:-1px;font:700 clamp(16px,1.3vw,19px)/1 var(--hm-t);letter-spacing:-.01em;color:var(--hm-grey);cursor:pointer;border-bottom:3px solid transparent}
+.bl-tabs button[aria-pressed=true]{color:var(--hm-ink);border-bottom-color:var(--hm-red)}
+.bl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(40px,4.4vw,72px) clamp(16px,1.8vw,28px)}
+.bl-c{grid-column:span 2;margin:0;padding:0}.bl-c[hidden]{display:none}.bl-c.h{grid-column:span 3}.bl-c.w{grid-column:1/-1}
+.bl-c.t .bl-cv{aspect-ratio:1/1}.bl-c.w .bl-cv{aspect-ratio:1200/380}.bl-c.w .bl-cv img.o{height:74%}
+.bl-ct{display:block;padding-top:clamp(14px,1.4vw,20px)}
+.bl-ct b{display:block;font:700 clamp(19px,1.55vw,24px)/1.16 var(--hm-t);letter-spacing:-.025em;color:var(--hm-ink);text-wrap:balance}
+.bl-c:is(.h,.w) .bl-ct b{font-size:clamp(23px,2.3vw,36px);line-height:1.06;letter-spacing:-.035em;font-weight:800;max-width:22ch}
+.bl-ct .bl-x{display:none;margin-top:10px;font:500 16px/1.45 var(--hm-t);color:var(--hm-grey);max-width:52ch}
+.bl-c:is(.h,.w) .bl-ct .bl-x{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bl-c.w .bl-ct{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(28px,4vw,72px);align-items:end}.bl-c.w .bl-ct .bl-m{grid-column:1/-1}.bl-c.w .bl-ct .bl-x{margin:0}
+.bl-more{margin-top:clamp(40px,4.4vw,72px)}
+@media (max-width:760px){
+  .bl-top h1{font-size:clamp(64px,24vw,104px)!important}
+  .bl-lead>.bl-cv,.bl-c.w .bl-cv{aspect-ratio:4/3}.bl-lt,.bl-c.w .bl-ct{grid-template-columns:minmax(0,1fr);row-gap:10px}
+  .bl-tabs{overflow-x:auto}
+  .bl-grid{row-gap:28px}.bl-c.h{grid-column:1/-1}
+  .bl-c.t{grid-column:1/-1;padding-top:28px;border-top:1px solid rgba(14,15,18,.12)}.bl-c.t a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}.bl-c.t .bl-cv{border-radius:18px}.bl-c.t .bl-ct{padding:0}.bl-c.t .bl-ct b{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.bl-cv img{transition:none}}
+.bl-cv img.o{position:absolute;inset:15% 14% 17%;width:72%!important;height:68%!important;max-width:none}
+.bl-lead>.bl-cv img.o,.bl-c.w .bl-cv img.o{inset:11% 30% 13%;width:40%!important;height:76%!important}
+.bl-cv img:is(.s1,.s2){width:auto!important;height:34%!important}.bl-cv img.s2{height:42%!important}
+.bl-lt h2{font-weight:800!important}
+body .bl-list .bl-lt h2{font-weight:800!important}
+/* blog post (D22-3): cover first, then a very big title, a bold summary and one row of facts; a narrow reading column */
+.bp-top{padding:clamp(16px,1.6vw,24px) var(--gx) 0;background:#fff}
+.bp-cv .bl-cv{aspect-ratio:1200/520}.bp-cv .bl-cv img.o{inset:10% 30% 12%;width:40%!important;height:78%!important}
+.bp-crumb{display:flex;gap:10px;align-items:baseline;margin:clamp(20px,2.2vw,34px) 0 clamp(14px,1.6vw,22px);font:700 15px/1.3 var(--hm-t);color:var(--hm-ink)}.bp-crumb a{color:var(--hm-red);text-decoration:none}.bp-crumb i{font-style:normal;color:var(--hm-grey)}.bp-crumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--hm-grey)}
+body .bp-top h1{margin:0;max-width:18ch;font:800 clamp(40px,6.6vw,108px)/.94 var(--hm-t)!important;letter-spacing:-.055em!important;text-transform:none!important;color:var(--hm-ink);text-wrap:balance}
+.bp-sum{margin:clamp(18px,2vw,32px) 0 0;max-width:40ch;font:700 clamp(19px,1.9vw,30px)/1.18 var(--hm-t);letter-spacing:-.03em;color:var(--hm-ink)}
+.bp-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;margin-top:clamp(30px,3.6vw,60px);padding:18px 0;border-top:1px solid rgba(14,15,18,.14);border-bottom:1px solid rgba(14,15,18,.14);font:500 15px/1.3 var(--hm-t);color:var(--hm-grey)}
+.bp-row p{margin:0}.bp-cat{font-weight:700;color:var(--hm-red)}.bp-who b{color:var(--hm-ink)}.bp-who i{font-style:normal}
+.bp-share{justify-self:end;display:flex;gap:16px}.bp-share a{color:var(--hm-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.bp-top+section.sec{padding-top:clamp(36px,4.4vw,72px)}
+.bl-kr .bl-c{grid-column:span 2}
+@media (max-width:760px){.bp-cv .bl-cv{aspect-ratio:4/3}.bp-cv .bl-cv img.o{inset:12% 14% 14%;width:72%!important;height:74%!important}body .bp-top h1{font-size:clamp(36px,10.5vw,56px)!important}.bp-row{grid-template-columns:minmax(0,1fr);gap:8px}.bp-share{justify-self:start}.bl-kr .bl-c{grid-column:1/-1}}
+main:has(.bp-top) .crumbs,main:has(.bl-top) .crumbs,body:has(.bp-top) .crumbs,body:has(.bl-top) .crumbs{display:none}
+body .bp-top+section.sec{margin-top:0!important;padding-top:clamp(36px,4.4vw,72px)!important;background:#fff!important;border-radius:0!important}
+/* D22-3, after the phone check: the tabs are 44px to tap; the crumb never cuts a title (it wraps on a laptop, and on a phone it is "Blog" alone) */
+.bl-tabs button{min-height:44px;padding:12px 0 14px}
+.bp-crumb{flex-wrap:wrap}.bp-crumb span{white-space:normal;overflow:visible}
+@media (max-width:760px){.bp-crumb span,.bp-crumb i{display:none}.bp-crumb a{display:inline-block;padding:12px 0;min-height:44px}}
