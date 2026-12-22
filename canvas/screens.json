@@ -425,12 +425,12 @@
   "laptop": {
    "src": "shots/resources__blog.laptop.jpg",
    "w": 1080,
-   "h": 2968
+   "h": 4832
   },
   "phone": {
    "src": "shots/resources__blog.phone.jpg",
    "w": 585,
-   "h": 9568
+   "h": 9370
   }
  },
  {
@@ -439,12 +439,12 @@
   "laptop": {
    "src": "shots/resources__blog__what-does-a-branding-agency-malaysia-actually-do-for-your-business-2050.laptop.jpg",
    "w": 1080,
-   "h": 7204
+   "h": 7608
   },
   "phone": {
    "src": "shots/resources__blog__what-does-a-branding-agency-malaysia-actually-do-for-your-business-2050.phone.jpg",
    "w": 585,
-   "h": 16468
+   "h": 17338
   }
  },
  {
