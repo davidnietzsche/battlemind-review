@@ -452,3 +452,41 @@ body .v3-bars .v3-bd:has(>h3):has(>.v3-in)>.v3-in~*{margin-top:clamp(8px,1vw,16p
 body .v3-bars .v3-bd>.v3-in>p{max-width:62ch;margin:0;font-size:16px;line-height:1.6;color:#4A4448}
 body .v3-bars .v3-bd>.v3-in>p+p{margin-top:16px;padding-top:16px;border-top:1px solid rgba(20,3,6,.1)}
 body .v3-bars .v3-bd>.v3-in>p:first-child{font-size:clamp(19px,1.55vw,24px);line-height:1.38;letter-spacing:-.01em;color:var(--hm-ink);font-weight:500}
+
+/* ---------- 22 Dec (D22-2), David: "put the option back to block first that,s what they want". The collapsibles are the home page's Battle wins
+   blocks again: flat, square, each its own width, five colours, the + on the left, and an open block keeps its own colour (no white sheet) ---------- */
+body .v3-bars .v3-bl{display:flex;flex-direction:column;align-items:flex-start;border-radius:0;overflow:visible;box-shadow:none}
+body .v3-bars .v3-bar:nth-child(n){width:calc(100%*var(--wf))!important;border-radius:0;transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 18px 30px -22px rgba(20,0,3,.55)}
+body .v3-bars .v3-bar:nth-child(5n+1){--wf:.833;--bc:#EC2427;--fc:#fff;--tc:#fff}
+body .v3-bars .v3-bar:nth-child(5n+2){--wf:.64;--bc:#980000;--fc:#fff;--tc:#fff}
+body .v3-bars .v3-bar:nth-child(5n+3){--wf:1;--bc:#434343;--fc:#fff;--tc:#fff}
+body .v3-bars .v3-bar:nth-child(5n+4){--wf:.75;--bc:#F5F6F5;--fc:#C8000D;--tc:#16171A}
+body .v3-bars .v3-bar:nth-child(5n+5){--wf:.926;--bc:#B7B7B7;--fc:#16171A;--tc:#16171A}
+body .v3-bars .v3-bar[open]:nth-child(n){width:100%!important}
+body .v3-bars details.v3-bar[open]{background:var(--bc)}
+body .v3-bars .v3-bar>summary,body .v3-bars a.v3-bar{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:start;gap:4px clamp(12px,1.2vw,18px);min-height:clamp(92px,8.2vw,118px);padding:clamp(16px,1.5vw,22px) clamp(18px,1.6vw,24px)}
+body .v3-bars .v3-bar>summary .hm-ico{display:none}
+body .v3-bars .v3-bar i,body .v3-bars .v3-bar i.go{order:0;grid-column:1;grid-row:1/span 2;margin:0;width:36px;height:36px}
+body .v3-bars .v3-bar i::before,body .v3-bars .v3-bar i::after{left:10px;top:17px}
+body .v3-bars .v3-bar .v3-bt,body .v3-bars a.v3-bar .v3-bt{grid-column:2;font:800 clamp(19px,1.75vw,26px)/1.08 var(--hm-t);letter-spacing:-.01em;text-transform:uppercase;max-width:none;padding-top:5px}
+body .v3-bars .v3-bar .v3-bt.lg{text-transform:none;font-weight:700}
+body .v3-bars .v3-bar[open]>summary .v3-bt{font-size:clamp(19px,1.75vw,26px)}
+body .v3-bars .v3-bar .v3-bs{grid-column:2;margin:0;max-width:none;text-align:left;font:500 14px/1.35 var(--hm-t);opacity:.85;color:var(--tc)}
+body .v3-bars .v3-bar[open]>summary .v3-bs{visibility:visible;display:none}
+body .v3-bars .v3-bd{margin:0;border-radius:0;background:transparent;color:var(--tc);padding:clamp(10px,1.4vw,22px) clamp(18px,1.6vw,24px) clamp(30px,3.4vw,54px)}
+body .v3-bars .v3-bd :is(h3,h4,.v3-h4,.v3-mh,p,li,summary,a:not(.btn)){color:inherit}
+body .v3-bars .v3-bd>.v3-in>p{color:inherit;opacity:.92}
+body .v3-bars .v3-bd>.v3-in>p:first-child{color:inherit;opacity:1}
+body .v3-bars .v3-bd>.v3-in>p+p{border-top-color:color-mix(in srgb,currentColor 26%,transparent)}
+body .v3-bars .v3-bd p.v3-tag{color:inherit;opacity:.8}
+body .v3-bars .v3-bd .v3-it>li{border-radius:0;background:#fff;color:#16171A}
+@media (max-width:899px){
+  body .v3-bars .v3-bar:nth-child(n){--wf:1}body .v3-bars .v3-bar:nth-child(5n+1){--wf:.95}body .v3-bars .v3-bar:nth-child(5n+2){--wf:.86}body .v3-bars .v3-bar:nth-child(5n+4){--wf:.93}
+  body .v3-bars .v3-bar>summary,body .v3-bars a.v3-bar{min-height:76px}
+}
+@media (prefers-reduced-motion:reduce){body .v3-bars .v3-bar:nth-child(n){transition:none}}
+/* D22-2, after the first check run: the red block a shade deeper so its small line reads (4.5:1), blocks a little lower, link blocks keep sentence case */
+body .v3-bars .v3-bar:nth-child(5n+1){--bc:#E4111F}
+body .v3-bars .v3-bar .v3-bs,body .v3-bars .v3-bd>.v3-in>p,body .v3-bars .v3-bd p.v3-tag{opacity:1}
+body .v3-bars .v3-bar>summary,body .v3-bars a.v3-bar{min-height:clamp(80px,6.4vw,94px)}
+body .v3-bars a.v3-bar .v3-bt{text-transform:none;font-weight:700}
